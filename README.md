@@ -28,8 +28,11 @@ packages, and the static landing site live here.
 
 `site/` is static; it ships to Vercel (project `hardline-webpage`,
 [`https://hardline-webpage.vercel.app`](https://hardline-webpage.vercel.app)).
-Pushes to `main` auto-deploy. Custom domains, DNS and the App Store
-privacy-policy URL are owner actions — see
+Pushes to `main` auto-deploy to production; any other pushed branch
+auto-deploys a **live preview** at
+`https://hardline-webpage-git-<branch>-luisejrobles-projects.vercel.app`
+(public, no auth) and comments on PRs. Custom domains, DNS and the App
+Store privacy-policy URL are owner actions — see
 [`docs/marketing/hosting.md`](./docs/marketing/hosting.md).
 
 ## Rules
