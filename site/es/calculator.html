@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de fecha final de 75 Hard — Hardline</title>
+<meta name="description" content="Elige tu fecha de inicio del Día 1 y obtén tu fecha final del Día 75, además de una cuenta atrás de días. Cálculo de días naturales, explicado en texto.">
+<link rel="canonical" href="https://hardline75.com/es/calculator.html">
+<link rel="alternate" hreflang="en" href="https://hardline75.com/calculator.html">
+<link rel="alternate" hreflang="es" href="https://hardline75.com/es/calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://hardline75.com/calculator.html">
+<style>
+  :root {
+    color-scheme: light;
+    --primary: #0066cc;
+    --primary-focus: #0071e3;
+    --ink: #1d1d1f;
+    --ink-muted-48: #7a7a7a;
+    --hairline: #e0e0e0;
+    --canvas: #ffffff;
+    --parchment: #f5f5f7;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+  }
+  a { color: var(--primary); }
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--primary-focus);
+    outline-offset: 2px;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  header.site {
+    border-bottom: 1px solid var(--hairline);
+    padding: 20px 0;
+  }
+  .brand {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.231px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  header.site nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    display: flex;
+    gap: 24px;
+  }
+  header.site nav a { text-decoration: none; }
+  main { padding: 64px 0 80px; }
+  h1 {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.28px;
+    margin-bottom: 12px;
+  }
+  .intro { margin-bottom: 40px; }
+  .field {
+    margin: 0 0 32px;
+  }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.29;
+    letter-spacing: -0.224px;
+    margin-bottom: 8px;
+  }
+  .field input[type="date"] {
+    width: 100%;
+    max-width: 320px;
+    height: 44px;
+    padding: 0 20px;
+    font-family: inherit;
+    font-size: 17px;
+    letter-spacing: -0.374px;
+    color: var(--ink);
+    background: var(--canvas);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 9999px;
+  }
+  .result {
+    border-top: 1px solid var(--hairline);
+    padding-top: 32px;
+  }
+  .result p.lead {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .result .finish-date {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.28px;
+    color: var(--ink);
+  }
+  .result .countdown {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.374px;
+    margin-top: 8px;
+  }
+  .result .countdown.done { color: var(--primary); }
+  details {
+    margin-top: 40px;
+    border-top: 1px solid var(--hairline);
+    padding-top: 24px;
+  }
+  details summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.29;
+    letter-spacing: -0.224px;
+  }
+  details p { margin: 16px 0; }
+  details .note { color: var(--ink-muted-48); font-size: 14px; }
+  footer.site {
+    background: var(--parchment);
+    padding: 40px 0;
+    font-size: 12px;
+    line-height: 1.43;
+    letter-spacing: -0.12px;
+    color: var(--ink-muted-48);
+  }
+  footer.site p { margin: 0 0 8px; }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--canvas);
+    color: var(--primary);
+    padding: 8px 16px;
+    z-index: 10;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Hardline</a>
+    <nav aria-label="Navegación del sitio">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="../compare.html">Comparar</a></li>
+        <li><a href="calculator.html" aria-current="page">Calculadora de fecha final</a></li>
+        <li><a href="../calculator.html" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <h1>Calculadora de fecha final de 75 Hard</h1>
+    <p class="intro">Elige la fecha en que empiezas y obtén la fecha en que terminas. El Día 1 es tu fecha de inicio; el Día 75 cae 74 días naturales después. Sin cuenta, nada sale de esta página — el cálculo corre en tu navegador.</p>
+
+    <form>
+      <p class="field">
+        <label for="start-date">Fecha de inicio (este es el Día 1)</label>
+        <input type="date" id="start-date" name="start-date" autocomplete="off">
+      </p>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="lead">Tu fecha final (Día 75)</h2>
+      <p class="finish-date" id="finish-date">Elige una fecha de inicio arriba.</p>
+      <p class="countdown" id="countdown" hidden></p>
+    </section>
+
+    <details>
+      <summary>Cómo funciona el conteo</summary>
+      <p>El reto de 75 días cuenta días naturales: la fecha que eliges es el Día 1, y el Día 75 cae 74 días después. Cada fecha intermedia es un día del reto, así que empezar el 2026-01-01 termina el 2026-03-16.</p>
+      <p>La cuenta atrás de arriba compara esa fecha final con la fecha de hoy, en la zona horaria de tu navegador, e informa los días naturales completos que faltan.</p>
+      <p class="note">Esta página cuenta días naturales sin más. La app Hardline te permite elegir cuándo termina tu día (21:00&ndash;06:00) para que los días de un turno nocturno cuenten donde deben; ese ajuste afecta el registro en la app, no las fechas de esta página.</p>
+    </details>
+
+    <noscript>
+      <p>Esta calculadora necesita JavaScript para rellenar las fechas, pero la regla que sigue es lo bastante simple para hacerla a mano: el Día 1 es tu fecha de inicio, y la fecha final es 74 días después — el Día 75. Una fecha de inicio del 2026-01-01 termina el 2026-03-16. Para hallar tu fecha final sin JavaScript, suma 74 días naturales a tu fecha de inicio. La cuenta atrás es el número de días naturales completos entre hoy y esa fecha final; cuando las dos fechas coinciden, el Día 75 es hoy.</p>
+    </noscript>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Hardline es un rastreador para iPhone de 75 Hard y sus variantes. Rastrear es gratis; un solo pago desbloquea lo compartible. No está afiliado a Andy Frisella / 44Seven Media ni cuenta con su respaldo.</p>
+    <p>Última actualización: <time datetime="2026-12-06">6 de diciembre de 2026</time></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var input = document.getElementById('start-date');
+  var finishEl = document.getElementById('finish-date');
+  var countdownEl = document.getElementById('countdown');
+
+  function parseLocalDate(value) {
+    var parts = value.split('-').map(Number);
+    var date = new Date(2000, parts[1] - 1, parts[2]);
+    date.setFullYear(parts[0]);
+    return date;
+  }
+
+  function addDays(date, days) {
+    var result = new Date(date);
+    result.setDate(result.getDate() + days);
+    return result;
+  }
+
+  function todayMidnight() {
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return now;
+  }
+
+  function formatDate(date) {
+    return date.toLocaleDateString('es', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
+    });
+  }
+
+  function showEmpty() {
+    finishEl.textContent = 'Elige una fecha de inicio arriba.';
+    countdownEl.hidden = true;
+    countdownEl.classList.remove('done');
+  }
+
+  function update() {
+    if (!input.value) {
+      showEmpty();
+      return;
+    }
+
+    var start = parseLocalDate(input.value);
+    if (isNaN(start.getTime())) {
+      showEmpty();
+      return;
+    }
+
+    // El Día 1 = fecha de inicio, así que el Día 75 = inicio + 74 días
+    var finish = addDays(start, 74);
+    finishEl.textContent = formatDate(finish);
+
+    var daysLeft = Math.round((finish - todayMidnight()) / 86400000);
+    countdownEl.hidden = false;
+    if (daysLeft > 1) {
+      countdownEl.textContent = 'Faltan ' + daysLeft + ' días.';
+      countdownEl.classList.remove('done');
+    } else if (daysLeft === 1) {
+      countdownEl.textContent = 'Falta 1 día.';
+      countdownEl.classList.remove('done');
+    } else if (daysLeft === 0) {
+      countdownEl.textContent = 'El Día 75 es hoy.';
+      countdownEl.classList.add('done');
+    } else {
+      var daysPast = -daysLeft;
+      countdownEl.textContent = daysPast === 1
+        ? 'La fecha final fue hace 1 día.'
+        : 'La fecha final fue hace ' + daysPast + ' días.';
+      countdownEl.classList.remove('done');
+    }
+  }
+
+  input.addEventListener('input', update);
+  input.addEventListener('change', update);
+  update();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "dateModified": "2026-12-06",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuándo es el Día 75 del reto 75 Hard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El Día 1 es la fecha en que empiezas, así que el Día 75 cae 74 días naturales después. Por ejemplo, una fecha de inicio del 2026-01-01 termina el 2026-03-16."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo cuenta los 75 días esta calculadora?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cuenta días naturales sin más. La fecha que eliges es el Día 1; la fecha final es 74 días después. La cuenta atrás compara esa fecha final con la fecha de hoy en la zona horaria de tu navegador e informa los días naturales completos que faltan."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
