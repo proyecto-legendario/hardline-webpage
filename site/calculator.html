@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>75 Hard finish date calculator — Hardline</title>
+<meta name="description" content="Pick your Day 1 start date and get your Day 75 finish date plus a day countdown. Plain calendar-day math, explained in text.">
+<link rel="canonical" href="/calculator.html">
+<style>
+  :root {
+    color-scheme: light;
+    --primary: #0066cc;
+    --primary-focus: #0071e3;
+    --ink: #1d1d1f;
+    --ink-muted-48: #7a7a7a;
+    --hairline: #e0e0e0;
+    --canvas: #ffffff;
+    --parchment: #f5f5f7;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+  }
+  a { color: var(--primary); }
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--primary-focus);
+    outline-offset: 2px;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  header.site {
+    border-bottom: 1px solid var(--hairline);
+    padding: 20px 0;
+  }
+  .brand {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.231px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  header.site nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    display: flex;
+    gap: 24px;
+  }
+  header.site nav a { text-decoration: none; }
+  main { padding: 64px 0 80px; }
+  h1 {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.28px;
+    margin-bottom: 12px;
+  }
+  .intro { margin-bottom: 40px; }
+  .field {
+    margin: 0 0 32px;
+  }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.29;
+    letter-spacing: -0.224px;
+    margin-bottom: 8px;
+  }
+  .field input[type="date"] {
+    width: 100%;
+    max-width: 320px;
+    height: 44px;
+    padding: 0 20px;
+    font-family: inherit;
+    font-size: 17px;
+    letter-spacing: -0.374px;
+    color: var(--ink);
+    background: var(--canvas);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 9999px;
+  }
+  .result {
+    border-top: 1px solid var(--hairline);
+    padding-top: 32px;
+  }
+  .result p.lead {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .result .finish-date {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.28px;
+    color: var(--ink);
+  }
+  .result .countdown {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.374px;
+    margin-top: 8px;
+  }
+  .result .countdown.done { color: var(--primary); }
+  details {
+    margin-top: 40px;
+    border-top: 1px solid var(--hairline);
+    padding-top: 24px;
+  }
+  details summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.29;
+    letter-spacing: -0.224px;
+  }
+  details p { margin: 16px 0; }
+  details .note { color: var(--ink-muted-48); font-size: 14px; }
+  footer.site {
+    background: var(--parchment);
+    padding: 40px 0;
+    font-size: 12px;
+    line-height: 1.43;
+    letter-spacing: -0.12px;
+    color: var(--ink-muted-48);
+  }
+  footer.site p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Hardline</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/compare.html">Compare</a></li>
+        <li><a href="/calculator.html" aria-current="page">Finish date calculator</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>75 Hard finish date calculator</h1>
+    <p class="intro">Pick the date you start, get the date you finish. Day 1 is your start date; Day 75 is 74 calendar days later. No account, nothing leaves this page — the math runs in your browser.</p>
+
+    <form>
+      <p class="field">
+        <label for="start-date">Start date (this is Day 1)</label>
+        <input type="date" id="start-date" name="start-date" autocomplete="off">
+      </p>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="lead">Your finish date (Day 75)</h2>
+      <p class="finish-date" id="finish-date">Choose a start date above.</p>
+      <p class="countdown" id="countdown" hidden></p>
+    </section>
+
+    <details>
+      <summary>How the count works</summary>
+      <p>The 75-day challenge counts calendar days: the date you pick is Day 1, and Day 75 falls 74 days after it. Every date in between is one day of the challenge, so a start on 2026-01-01 finishes on 2026-03-16.</p>
+      <p>The countdown above compares that finish date with today's date, in your browser's own time zone, and reports whole calendar days remaining.</p>
+      <p class="note">This page counts plain calendar days. The Hardline app lets you set when your day ends (21:00&ndash;06:00) so night-shift days count where they should; that setting affects tracking in the app, not the dates here.</p>
+    </details>
+
+    <noscript>
+      <p>This calculator needs JavaScript to fill in the dates, but the rule it follows is simple enough to do by hand: Day 1 is your start date, and the finish date is 74 days later — Day 75. A start date of 2026-01-01 finishes on 2026-03-16. To find your finish date without JavaScript, add 74 calendar days to your start date. The countdown is the number of whole calendar days between today and that finish date; when the two dates match, Day 75 is today.</p>
+    </noscript>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Hardline is an iPhone tracker for 75 Hard and its variants. Free to track, one-time unlock for sharing. Not affiliated with or endorsed by Andy Frisella / 44Seven Media.</p>
+    <p>Last updated: 2026-12-06</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var input = document.getElementById('start-date');
+  var finishEl = document.getElementById('finish-date');
+  var countdownEl = document.getElementById('countdown');
+
+  function parseLocalDate(value) {
+    var parts = value.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  function addDays(date, days) {
+    var result = new Date(date);
+    result.setDate(result.getDate() + days);
+    return result;
+  }
+
+  function todayMidnight() {
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return now;
+  }
+
+  function formatDate(date) {
+    return date.toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
+    });
+  }
+
+  function showEmpty() {
+    finishEl.textContent = 'Choose a start date above.';
+    countdownEl.hidden = true;
+    countdownEl.classList.remove('done');
+  }
+
+  function update() {
+    if (!input.value) {
+      showEmpty();
+      return;
+    }
+
+    var start = parseLocalDate(input.value);
+    if (isNaN(start.getTime())) {
+      showEmpty();
+      return;
+    }
+
+    // Day 1 = start date, so Day 75 = start + 74 days
+    var finish = addDays(start, 74);
+    finishEl.textContent = formatDate(finish);
+
+    var daysLeft = Math.round((finish - todayMidnight()) / 86400000);
+    countdownEl.hidden = false;
+    if (daysLeft > 1) {
+      countdownEl.textContent = daysLeft + ' days to go.';
+      countdownEl.classList.remove('done');
+    } else if (daysLeft === 1) {
+      countdownEl.textContent = '1 day to go.';
+      countdownEl.classList.remove('done');
+    } else if (daysLeft === 0) {
+      countdownEl.textContent = 'Day 75 is today.';
+      countdownEl.classList.add('done');
+    } else {
+      var daysPast = -daysLeft;
+      countdownEl.textContent = daysPast === 1
+        ? 'The finish date was 1 day ago.'
+        : 'The finish date was ' + daysPast + ' days ago.';
+      countdownEl.classList.remove('done');
+    }
+  }
+
+  input.addEventListener('input', update);
+  input.addEventListener('change', update);
+  update();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "dateModified": "2026-12-06",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When is Day 75 of 75 Hard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Day 1 is the date you start, so Day 75 falls 74 calendar days later. For example, a start date of 2026-01-01 finishes on 2026-03-16."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this calculator count the 75 days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It counts plain calendar days. The date you pick is Day 1; the finish date is 74 days after it. The countdown compares that finish date with today's date in your browser's time zone and reports whole calendar days remaining."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I miss a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the strict rule, a missed day restarts the challenge at Day 1. The Hardline app keeps every past attempt archived, never deleted, so a restart starts a new attempt instead of erasing history."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
