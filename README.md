@@ -1,0 +1,38 @@
+# hardline-webpage
+
+Marketing and landing home for **Hardline** — the 75 Hard tracker you buy
+once. No subscription, no account, no data leaves the phone. English and
+Spanish.
+
+This repo holds every marketing and landing effort for the iOS app
+([75-hard-challenge](https://github.com/proyecto-legendario/75-hard-challenge)).
+The app repo stays product-only; marketing strategy, store/ads copy
+packages, and the static landing site live here.
+
+## Layout
+
+- `site/` — the agent-ready static landing site (EN + ES). Hand-written
+  HTML + CSS, vanilla JS for the finish-date calculator only. Machine
+  readable files at the root: `llms.txt`, `pricing.txt`, `robots.txt`,
+  `sitemap.xml`. Deployed on Vercel.
+- `docs/marketing/` — the living marketing docs:
+  [`strategy-map.md`](./docs/marketing/strategy-map.md) (channels, money
+  model, runway) and [`search-demand.md`](./docs/marketing/search-demand.md)
+  (measured demand, keyword tiers), plus raw trend exports in `data/`.
+- `.agents/product-marketing.md` — the product-marketing context doc;
+  every other deliverable reads it.
+- `docs/plans/` — numbered plans for this repo, same conventions as the
+  app repo.
+
+## Deploying
+
+`site/` is static; it ships to Vercel (project `hardline-webpage`).
+Custom domains, DNS and the App Store privacy-policy URL are owner
+actions — see `docs/marketing/hosting.md` when it exists.
+
+## Rules
+
+- Writing is English-only in docs; the site serves EN + ES pages.
+- No backend, no analytics, no tracking scripts — static files only.
+- No "75 hard" phrase in domains or claims beyond factual references
+  (trademark owned by 44Seven Media).
