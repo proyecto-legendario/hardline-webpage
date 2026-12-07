@@ -10,15 +10,35 @@
 <link rel="alternate" hreflang="es" href="https://hardline75.com/es/calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://hardline75.com/calculator.html">
 <style>
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/inter-latin.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  }
+
+  /* Setenta5 palette: near-black canvas, orange accent; fonts self-hosted (/fonts). */
   :root {
-    color-scheme: light;
-    --primary: #0066cc;
-    --primary-focus: #0071e3;
-    --ink: #1d1d1f;
-    --ink-muted-48: #7a7a7a;
-    --hairline: #e0e0e0;
-    --canvas: #ffffff;
-    --parchment: #f5f5f7;
+    color-scheme: dark;
+    --primary: #FF6A2B;
+    --primary-focus: #FF8A57;
+    --ink: #F4F4F5;
+    --ink-muted-48: #8E8E96;
+    --hairline: #26262C;
+    --canvas: #0D0D0F;
+    --parchment: #121215;
+    --field: #17171B;
+    --control-line: #3A3A42;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html {
@@ -28,13 +48,14 @@
   body {
     background: var(--canvas);
     color: var(--ink);
-    font-family: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 17px;
     font-weight: 400;
-    line-height: 1.47;
-    letter-spacing: -0.374px;
+    line-height: 1.55;
+    letter-spacing: 0;
   }
   a { color: var(--primary); }
+  a:hover { color: var(--primary-focus); }
   a:focus-visible,
   input:focus-visible {
     outline: 2px solid var(--primary-focus);
@@ -50,10 +71,10 @@
     padding: 20px 0;
   }
   .brand {
-    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: 0.231px;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-decoration: none;
     color: var(--ink);
   }
@@ -64,14 +85,20 @@
     display: flex;
     gap: 24px;
   }
-  header.site nav a { text-decoration: none; }
+  header.site nav a {
+    color: #C9C9CF;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  header.site nav a:hover,
+  header.site nav a[aria-current="page"] { color: var(--ink); }
   main { padding: 64px 0 80px; }
   h1 {
-    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
-    font-size: clamp(28px, 5vw, 40px);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.28px;
+    font-family: var(--display);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     margin-bottom: 12px;
   }
   .intro { margin-bottom: 40px; }
@@ -93,10 +120,9 @@
     padding: 0 20px;
     font-family: inherit;
     font-size: 17px;
-    letter-spacing: -0.374px;
     color: var(--ink);
-    background: var(--canvas);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: var(--field);
+    border: 1px solid var(--control-line);
     border-radius: 9999px;
   }
   .result {
@@ -104,25 +130,24 @@
     padding-top: 32px;
   }
   .result p.lead {
-    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-family: var(--display);
     font-size: 24px;
-    font-weight: 300;
+    font-weight: 500;
     line-height: 1.5;
     margin-bottom: 8px;
   }
   .result .finish-date {
-    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
-    font-size: clamp(28px, 5vw, 40px);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.28px;
-    color: var(--ink);
+    font-family: var(--display);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--primary);
   }
   .result .countdown {
     font-size: 17px;
     font-weight: 600;
     line-height: 1.24;
-    letter-spacing: -0.374px;
     margin-top: 8px;
   }
   .result .countdown.done { color: var(--primary); }
@@ -152,6 +177,7 @@
   details .note { color: var(--ink-muted-48); font-size: 14px; }
   footer.site {
     background: var(--parchment);
+    border-top: 1px solid var(--hairline);
     padding: 40px 0;
     font-size: 12px;
     line-height: 1.43;
