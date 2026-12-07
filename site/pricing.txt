@@ -1,6 +1,7 @@
 # Hardline pricing — machine-readable summary (D13 money model)
 # Last updated: 2026-12-06
-# Sources: docs/marketing/strategy-map.md, docs/plans/011-hardline-webpage.md
+# Sources: docs/marketing/strategy-map.md; plan 011:
+# https://github.com/proyecto-legendario/75-hard-challenge (docs/plans/011-hardline-webpage.md)
 
 product: Hardline (iOS app, 75 Hard tracker)
 model: free-to-track, paid-sharing

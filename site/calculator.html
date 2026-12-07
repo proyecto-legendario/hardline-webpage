@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>75 Hard finish date calculator — Hardline</title>
 <meta name="description" content="Pick your Day 1 start date and get your Day 75 finish date plus a day countdown. Plain calendar-day math, explained in text.">
-<link rel="canonical" href="/calculator.html">
+<link rel="canonical" href="https://hardline75.com/calculator.html">
 <style>
   :root {
     color-scheme: light;
@@ -143,9 +143,20 @@
     color: var(--ink-muted-48);
   }
   footer.site p { margin: 0 0 8px; }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--canvas);
+    color: var(--primary);
+    padding: 8px 16px;
+    z-index: 10;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="/index.html">Hardline</a>
@@ -159,7 +170,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
     <h1>75 Hard finish date calculator</h1>
     <p class="intro">Pick the date you start, get the date you finish. Day 1 is your start date; Day 75 is 74 calendar days later. No account, nothing leaves this page — the math runs in your browser.</p>
@@ -205,7 +216,9 @@
 
   function parseLocalDate(value) {
     var parts = value.split('-').map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2]);
+    var date = new Date(2000, parts[1] - 1, parts[2]);
+    date.setFullYear(parts[0]);
+    return date;
   }
 
   function addDays(date, days) {
@@ -298,14 +311,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It counts plain calendar days. The date you pick is Day 1; the finish date is 74 days after it. The countdown compares that finish date with today's date in your browser's time zone and reports whole calendar days remaining."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if I miss a day?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Under the strict rule, a missed day restarts the challenge at Day 1. The Hardline app keeps every past attempt archived, never deleted, so a restart starts a new attempt instead of erasing history."
       }
     }
   ]

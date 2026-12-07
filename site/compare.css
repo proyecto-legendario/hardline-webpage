@@ -38,6 +38,19 @@ body {
   padding: 0 22px;
 }
 
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--canvas);
+  color: var(--primary);
+  padding: 8px 16px;
+  z-index: 10;
+}
+
+.skip-link:focus { left: 8px; top: 8px; }
+
 /* Global nav */
 .global-nav {
   background: #000000;
