@@ -38,9 +38,9 @@ flowchart LR
     end
 
     subgraph C["Funnel"]
-        I["Install\n(free)"]
-        T["10-day trial\nfull app"]
-        P["One-time purchase"]
+        I["Install\n(free tracking)"]
+        U["Unlock-conversion\nper install cohort"]
+        P["One-time unlock\n(sharing)"]
     end
 
     AS --> ASO --> I
@@ -50,7 +50,7 @@ flowchart LR
     AI --> ASO
     R --> ASO
     R --> L
-    I --> T --> P
+    I --> U --> P
 ```
 
 Two different AI games, both played:
@@ -86,7 +86,7 @@ gantt
     Reddit participation (continuous)     :b2, 2026-12-26, 38d
 
     section Read and decide
-    ASA first read (CPA, trial conv.)     :c1, 2027-01-10, 5d
+    ASA first read (CPA, unlock conv.)    :c1, 2027-01-10, 5d
     Kill / scale decision                 :milestone, 2027-01-15, 0d
     Monthly AI prompt check               :c2, 2027-01-15, 7d
 ```
@@ -146,17 +146,17 @@ conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
   official app" ($4.99), not against $39.99/year. The considerations
   below apply to whatever number ships.
 
-  $19.99 vs $29.99, the considerations:
+  Within the $9.99–$14.99 range, the considerations:
 
-  - **Anchor**: the official app is $39.99/yr. $29.99 once still reads
-    "cheaper than one year of the official app"; $19.99 leaves money on
-    the table from buyers who would have paid $30.
+  - **Anchor**: the free app changes the anchor — the unlock competes
+    against "one month of the official app" ($4.99), not against
+    $39.99/year. Even $14.99 once reads cheaper than three months of it.
   - **Apple's cut**: 30 %, or 15 % under the App Store Small Business
-    Program (under $1 M/yr). Net: $13.99 vs $16.99 at $19.99, $20.99 vs
-    $25.49 at $29.99.
+    Program (under $1 M/yr). Net: $6.99–$10.49 at 30 %, $8.49–$12.74 at
+    15 %.
   - **ASA headroom**: every net dollar raises the max-profitable-CPI line
-    proportionally — $29.99 buys ~50 % more installs at the same trial
-    conversion.
+    proportionally — $14.99 buys ~50 % more installs than $9.99 at the
+    same unlock conversion.
   - **Direction of change**: raising later is safe (a non-consumable
     purchase stays with existing buyers); cutting later reads as a fire
     sale. When unsure, start high.
@@ -175,7 +175,8 @@ conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
 
 ## Open owner decisions
 
-1. Price point ($19.99 vs $29.99) — set in App Store Connect.
+1. Price point within the $9.99–$14.99 range — set in App Store
+   Connect; changeable there at any time.
 2. ASA daily budget for the peak window.
 3. Landing domain — scanned Dec 2026, registry-verified: **free** —
    `hardline75.com`, `hardlinetracker.com`, `hardline.fit`; taken —

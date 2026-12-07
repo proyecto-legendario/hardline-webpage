@@ -35,15 +35,16 @@ xychart-beta
     title "Cost to track one 75-day run, USD (listings checked Dec 2026)"
     x-axis [Hardline, Official, BeHard, Coty, Reset75, Her 75]
     y-axis "USD, one 75-day run" 0 --> 100
-    bar [19.99, 14.97, 32.48, 42.69, 53.39, 85.49]
+    bar [14.99, 14.97, 32.48, 42.69, 53.39, 85.49]
 ```
 
 Assumptions behind the bars: 75 days ≈ 10.7 weeks; weekly apps charged at
 10.7 × the weekly rate (Reset75 $4.99/wk, Coty $3.99/wk, Her 75 $7.99/wk);
 BeHard 2.5 × $12.99/mo; official app 3 × $4.99/mo; Hardline one-time
-$19.99 — and **every run after the first is $0**, which none of the bars
-show. Official wins a single run on price; the wedge against it is no
-subscription, no account, on-device data, and Spanish UI.
+$14.99, the top of its suggested $9.99–$14.99 range (final price set in
+App Store Connect) — and **every run after the first is $0**, which none
+of the bars show. Official wins a single run on price; the wedge against
+it is no subscription, no account, on-device data, and Spanish UI.
 
 ## Seasonality (measured)
 
