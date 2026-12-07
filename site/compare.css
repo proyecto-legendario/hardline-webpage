@@ -1,16 +1,37 @@
-/* Hardline compare page — Apple-style design system (see DESIGN.md).
+/* Hardline compare page — Setenta5 palette: near-black canvas, orange
+   accent, Space Grotesk headlines, Inter body (fonts self-hosted, /fonts).
    Self-contained: no shared stylesheet, no build step, no scripts. */
 
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
 :root {
-  --primary: #0066cc;
-  --primary-focus: #0071e3;
-  --ink: #1d1d1f;
-  --ink-muted-80: #333333;
-  --ink-muted-48: #7a7a7a;
-  --hairline: #e0e0e0;
-  --canvas: #ffffff;
-  --parchment: #f5f5f7;
-  --on-dark: #ffffff;
+  color-scheme: dark;
+  --primary: #FF6A2B;
+  --primary-focus: #FF8A57;
+  --ink: #F4F4F5;
+  --ink-muted-80: #B4B4BC;
+  --ink-muted-48: #8E8E96;
+  --hairline: #26262C;
+  --canvas: #0D0D0F;
+  --parchment: #121215;
+  --card: #17171B;
+  --track: #26262C;
+  --nav-link: #C9C9CF;
+  --on-dark: #F4F4F5;
 }
 
 * {
@@ -25,10 +46,10 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 17px;
-  line-height: 1.47;
-  letter-spacing: -0.374px;
+  line-height: 1.55;
+  letter-spacing: 0;
   font-weight: 400;
 }
 
@@ -56,12 +77,12 @@ body {
 
 /* Global nav */
 .global-nav {
-  background: #000000;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
   color: var(--on-dark);
-  font-size: 12px;
-  letter-spacing: -0.12px;
-  line-height: 44px;
-  height: 44px;
+  font-size: 14px;
+  line-height: 56px;
+  height: 57px;
 }
 
 .global-nav .wrap {
@@ -71,13 +92,15 @@ body {
 }
 
 .global-nav .brand {
-  font-weight: 600;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
   color: var(--on-dark);
   text-decoration: none;
 }
 
 .global-nav a.link {
-  color: #cccccc;
+  color: var(--nav-link);
   text-decoration: none;
   transition: color 0.15s ease;
 }
@@ -100,10 +123,11 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(34px, 6vw, 40px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.28px;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: clamp(34px, 6vw, 48px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   margin: 0 0 16px;
 }
 
@@ -129,18 +153,20 @@ section {
 }
 
 h2 {
-  font-size: clamp(28px, 4.5vw, 34px);
-  font-weight: 600;
-  line-height: 1.19;
-  letter-spacing: -0.374px;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: clamp(28px, 4.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   margin: 0 0 10px;
 }
 
 h3 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 21px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.19;
-  letter-spacing: 0.231px;
+  letter-spacing: -0.01em;
   margin: 0 0 8px;
 }
 
@@ -150,6 +176,10 @@ p {
 
 a {
   color: var(--primary);
+}
+
+a:hover {
+  color: var(--primary-focus);
 }
 
 p a,
@@ -238,7 +268,7 @@ table.prices tbody tr.ours td {
   width: 100%;
   max-width: 260px;
   height: 10px;
-  background: var(--parchment);
+  background: var(--track);
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -254,8 +284,12 @@ tr.ours .runbar .fill {
   background: var(--ink);
 }
 
+tr.ours .runbar {
+  background: var(--canvas);
+}
+
 .runbar .fill.muted {
-  background: #a1a1a6;
+  background: #4A4A52;
 }
 
 /* Cards row (Hardline facts) */
@@ -267,9 +301,10 @@ tr.ours .runbar .fill {
 }
 
 .card {
+  background: var(--card);
   border: 1px solid var(--hairline);
-  border-radius: 18px;
-  padding: 24px;
+  border-radius: 20px;
+  padding: 28px;
 }
 
 .card h3 {
@@ -283,6 +318,7 @@ tr.ours .runbar .fill {
 /* Footer */
 footer {
   background: var(--parchment);
+  border-top: 1px solid var(--hairline);
   color: var(--ink-muted-80);
   padding: 64px 0 40px;
   font-size: 12px;

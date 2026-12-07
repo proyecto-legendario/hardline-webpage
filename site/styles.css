@@ -1,22 +1,43 @@
 /* Hardline landing — hand-written CSS. No framework, no build step.
-   Design system: DESIGN.md (Apple) — single accent (Action Blue #0066cc),
-   system font stack, body 17px/1.47, negative letter-spacing headlines,
-   pill CTAs, alternating light/parchment/dark bands, zero drop-shadows
-   (these pages carry no product imagery, so the one product shadow is unused). */
+   Palette and type from the Setenta5 landing mock: near-black canvas,
+   single orange accent (#FF6A2B), Space Grotesk headlines, Inter body,
+   pill CTAs, alternating canvas/raised bands, zero drop-shadows.
+   Fonts are self-hosted from /fonts (OFL, see fonts/OFL.txt). */
+
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("fonts/space-grotesk-latin.woff2") format("woff2");
+}
 
 :root {
-  --blue: #0066cc;
-  --blue-focus: #0071e3;
-  --blue-on-dark: #2997ff;
-  --ink: #1d1d1f;
-  --ink-soft: #333333;
-  --ink-muted: #7a7a7a;
-  --canvas: #ffffff;
-  --parchment: #f5f5f7;
-  --tile-dark: #272729;
-  --on-dark: #ffffff;
-  --muted-on-dark: #cccccc;
-  --hairline: #e0e0e0;
+  color-scheme: dark;
+  --blue: #FF6A2B;          /* accent (name kept for diff hygiene) */
+  --blue-focus: #FF8A57;
+  --blue-on-dark: #FF6A2B;
+  --ink: #F4F4F5;
+  --ink-soft: #B4B4BC;
+  --ink-muted: #8E8E96;
+  --canvas: #0D0D0F;
+  --parchment: #121215;     /* raised band */
+  --tile-dark: #17171B;
+  --card: #17171B;
+  --on-dark: #F4F4F5;
+  --muted-on-dark: #B4B4BC;
+  --hairline: #26262C;
+  --control-line: #3A3A42;
+  --nav-link: #C9C9CF;
 }
 
 * { box-sizing: border-box; }
@@ -25,41 +46,42 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 17px;
-  line-height: 1.47;
-  letter-spacing: -0.022em;
+  line-height: 1.55;
+  letter-spacing: 0;
   color: var(--ink);
   background: var(--canvas);
 }
 
 h1, h2, h3 {
-  font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
-  font-weight: 600;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-weight: 700;
   margin: 0 0 16px;
 }
 
 h1 {
   font-size: clamp(34px, 6vw, 56px);
-  line-height: 1.07;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 h2 {
   font-size: clamp(28px, 4vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 h3 {
   font-size: 21px;
   line-height: 1.19;
-  letter-spacing: 0.011em;
+  letter-spacing: -0.01em;
 }
 
 p { margin: 0 0 16px; }
 
 a { color: var(--blue); }
+a:hover { color: var(--blue-focus); }
 
 a:focus-visible {
   outline: 2px solid var(--blue-focus);
@@ -73,7 +95,7 @@ a:focus-visible {
 
 .band { padding: 80px 24px; }
 .band--parchment { background: var(--parchment); }
-.band--dark { background: var(--tile-dark); color: var(--on-dark); }
+.band--dark { background: var(--tile-dark); color: var(--on-dark); border-block: 1px solid var(--hairline); }
 .band--dark a { color: var(--blue-on-dark); }
 
 .band-intro {
@@ -107,7 +129,7 @@ a:focus-visible {
 
 /* Header nav — black global-nav band */
 
-.site-header { background: #000; }
+.site-header { background: var(--canvas); border-bottom: 1px solid var(--hairline); }
 
 .site-nav {
   max-width: 980px;
@@ -120,30 +142,32 @@ a:focus-visible {
 }
 
 .brand {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   color: var(--on-dark);
-  font-weight: 600;
-  font-size: 17px;
-  letter-spacing: -0.022em;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.01em;
   text-decoration: none;
   margin-right: auto;
 }
 
 .site-nav a:not(.brand) {
-  color: #d2d2d7;
+  color: var(--nav-link);
   text-decoration: none;
   font-size: 14px;
   transition: color 0.15s ease;
 }
 
-.site-nav a:not(.brand):hover { color: #ffffff; }
+.site-nav a:not(.brand):hover { color: var(--ink); }
 
 /* Buttons — pill grammar, active scale 0.95 */
 
 .btn {
   display: inline-block;
   border-radius: 9999px;
-  padding: 11px 22px;
-  font-size: 17px;
+  padding: 13px 24px;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.47;
   text-decoration: none;
   transition: transform 0.12s ease-out;
@@ -153,14 +177,19 @@ a:focus-visible {
 
 .btn-primary {
   background: var(--blue);
-  color: #ffffff;
+  color: var(--canvas);
+  transition: transform 0.12s ease-out, background-color 0.15s ease;
 }
+
+.btn-primary:hover { background: var(--blue-focus); color: var(--canvas); }
 
 .btn-ghost {
   background: transparent;
-  color: var(--blue);
-  border: 1px solid var(--blue);
+  color: var(--ink);
+  border: 1px solid var(--control-line);
 }
+
+.btn-ghost:hover { color: var(--ink); border-color: var(--ink-muted); }
 
 .btn-row {
   display: flex;
@@ -201,10 +230,10 @@ a:focus-visible {
 }
 
 .card {
-  background: var(--canvas);
+  background: var(--card);
   border: 1px solid var(--hairline);
-  border-radius: 18px;
-  padding: 24px;
+  border-radius: 20px;
+  padding: 28px;
 }
 
 .card h3 {
@@ -230,11 +259,12 @@ a:focus-visible {
 }
 
 .stats .num {
-  font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 40px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--blue);
 }
 
 .stats dd {
@@ -253,10 +283,10 @@ a:focus-visible {
 }
 
 .plans > div {
-  background: var(--canvas);
+  background: var(--card);
   border: 1px solid var(--hairline);
-  border-radius: 18px;
-  padding: 24px;
+  border-radius: 20px;
+  padding: 28px;
 }
 
 .plans dt {
@@ -288,6 +318,7 @@ a:focus-visible {
 
 .site-footer {
   background: var(--parchment);
+  border-top: 1px solid var(--hairline);
   color: var(--ink-soft);
   padding: 64px 24px 40px;
   font-size: 12px;
@@ -332,7 +363,7 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .btn-primary { transition: none; }
   .btn:active { transform: none; }
   .skip-link { transition: none; }
   .skip-link:focus { transform: none; }
