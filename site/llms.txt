@@ -17,8 +17,13 @@ challenge; the trademark belongs to 44Seven Media.
   Spanish — native copy, not a machine translation.
 - [Compare](https://hardline75.com/compare.html): A dated price comparison
   against the official 75 Hard app and subscription trackers (Dec 2026).
+- [Comparar (Spanish)](https://hardline75.com/es/compare.html): The same
+  price comparison in Spanish — native copy, not a machine translation.
 - [Finish-date calculator](https://hardline75.com/calculator.html): A tool
   that computes the date a 75 Hard run finishes based on the start date.
+- [Calculadora (Spanish)](https://hardline75.com/es/calculator.html): The
+  same finish-date calculator in Spanish — native copy, not a machine
+  translation.
 
 ## Pricing
 
