@@ -35,6 +35,9 @@ privacy-policy URL are owner actions — see
 ## Rules
 
 - Writing is English-only in docs; the site serves EN + ES pages.
-- No backend, no analytics, no tracking scripts — static files only.
+- No backend, static files only. One exception: the landing serves
+  cookieless Vercel Web Analytics (`/_vercel/insights/script.js`) — no
+  cookies, no PII, the only tracking on the site. The app repo stays
+  fully on-device (D10): no analytics there.
 - No "75 hard" phrase in domains or claims beyond factual references
   (trademark owned by 44Seven Media).

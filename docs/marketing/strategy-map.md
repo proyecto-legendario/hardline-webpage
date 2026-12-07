@@ -96,7 +96,7 @@ gantt
 | Channel            | Role                        | Cost            | Effort              |
 | ------------------ | --------------------------- | --------------- | ------------------- |
 | ASO                | every surface feeds it      | free            | one focused pass    |
-| Landing + llms.txt | **shipped** — live at `https://hardline-webpage.vercel.app` (custom domain pending owner purchase); repo: [`hardline-webpage`](https://github.com/proyecto-legendario/hardline-webpage) | ~free (Vercel hobby) | biggest build unit — done |
+| Landing + llms.txt | **shipped** — live at `https://hardline-webpage.vercel.app` (custom domain pending owner purchase); repo: [`hardline-webpage`](https://github.com/proyecto-legendario/hardline-webpage); Vercel Web Analytics live | ~free (Vercel hobby) | biggest build unit — done |
 | Apple Search Ads   | the only paid channel       | $20–30/day      | low, after keywords |
 | r/75HARD           | AI corpus + direct installs | free            | 20 min/week floor   |
 | AI-answer presence | cited → recommended         | free            | monthly check       |
@@ -171,6 +171,7 @@ conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
 | Install → unlock conversion | measured per cohort, feeds the gate |
 | ASA CPI vs gate             | kill / scale at Jan 15              |
 | AI shortlist rate (monthly) | 10–15 prompts × 3–5 runs            |
+| Landing pageviews (Vercel Web Analytics) | monthly read alongside the AI-prompt check; hobby event cap — truncated beyond, accept |
 | App Store rating            | honest reviews only, never fake     |
 
 ## Open owner decisions
