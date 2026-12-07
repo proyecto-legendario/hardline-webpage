@@ -21,6 +21,8 @@
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
@@ -86,17 +88,22 @@ a:focus-visible {
 
 .band--dark .band-intro { color: var(--muted-on-dark); }
 
+/* Skip link — hidden above the viewport edge, slides in on focus.
+   Movement rides transform (GPU), never the left/top layout props. */
+
 .skip-link {
   position: absolute;
-  left: -9999px;
-  top: 0;
+  left: 8px;
+  top: 8px;
+  transform: translateY(calc(-100% - 16px));
   background: var(--canvas);
   color: var(--blue);
   padding: 8px 16px;
   z-index: 10;
+  transition: transform 0.15s ease-out;
 }
 
-.skip-link:focus { left: 8px; top: 8px; }
+.skip-link:focus { transform: translateY(0); }
 
 /* Header nav — black global-nav band */
 
@@ -125,6 +132,7 @@ a:focus-visible {
   color: #d2d2d7;
   text-decoration: none;
   font-size: 14px;
+  transition: color 0.15s ease;
 }
 
 .site-nav a:not(.brand):hover { color: #ffffff; }
@@ -138,7 +146,7 @@ a:focus-visible {
   font-size: 17px;
   line-height: 1.47;
   text-decoration: none;
-  transition: transform 0.1s ease;
+  transition: transform 0.12s ease-out;
 }
 
 .btn:active { transform: scale(0.95); }
@@ -323,6 +331,9 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .btn { transition: none; }
   .btn:active { transform: none; }
+  .skip-link { transition: none; }
+  .skip-link:focus { transform: none; }
 }
