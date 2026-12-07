@@ -1,0 +1,328 @@
+/* Hardline landing — hand-written CSS. No framework, no build step.
+   Design system: DESIGN.md (Apple) — single accent (Action Blue #0066cc),
+   system font stack, body 17px/1.47, negative letter-spacing headlines,
+   pill CTAs, alternating light/parchment/dark bands, zero drop-shadows
+   (these pages carry no product imagery, so the one product shadow is unused). */
+
+:root {
+  --blue: #0066cc;
+  --blue-focus: #0071e3;
+  --blue-on-dark: #2997ff;
+  --ink: #1d1d1f;
+  --ink-soft: #333333;
+  --ink-muted: #7a7a7a;
+  --canvas: #ffffff;
+  --parchment: #f5f5f7;
+  --tile-dark: #272729;
+  --on-dark: #ffffff;
+  --muted-on-dark: #cccccc;
+  --hairline: #e0e0e0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+h1, h2, h3 {
+  font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+h1 {
+  font-size: clamp(34px, 6vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 21px;
+  line-height: 1.19;
+  letter-spacing: 0.011em;
+}
+
+p { margin: 0 0 16px; }
+
+a { color: var(--blue); }
+
+a:focus-visible {
+  outline: 2px solid var(--blue-focus);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.band { padding: 80px 24px; }
+.band--parchment { background: var(--parchment); }
+.band--dark { background: var(--tile-dark); color: var(--on-dark); }
+.band--dark a { color: var(--blue-on-dark); }
+
+.band-intro {
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0;
+  max-width: 60ch;
+  margin-bottom: 40px;
+  color: var(--ink-soft);
+}
+
+.band--dark .band-intro { color: var(--muted-on-dark); }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--canvas);
+  color: var(--blue);
+  padding: 8px 16px;
+  z-index: 10;
+}
+
+.skip-link:focus { left: 8px; top: 8px; }
+
+/* Header nav — black global-nav band */
+
+.site-header { background: #000; }
+
+.site-nav {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  color: var(--on-dark);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.022em;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.site-nav a:not(.brand) {
+  color: #d2d2d7;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.site-nav a:not(.brand):hover { color: #ffffff; }
+
+/* Buttons — pill grammar, active scale 0.95 */
+
+.btn {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 11px 22px;
+  font-size: 17px;
+  line-height: 1.47;
+  text-decoration: none;
+  transition: transform 0.1s ease;
+}
+
+.btn:active { transform: scale(0.95); }
+
+.btn-primary {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+}
+
+.btn-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 32px 0 12px;
+}
+
+/* Hero — positioning answer block */
+
+.hero { padding: 96px 24px 80px; }
+
+.lede {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0;
+  max-width: 62ch;
+  margin: 0;
+}
+
+.hero-note {
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Feature cards — white utility cards on parchment, hairline border, no shadow */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.card h3 {
+  font-size: 17px;
+  letter-spacing: -0.022em;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.43;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Proof stats — dark band, numbers as text */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 24px;
+  margin: 0;
+}
+
+.stats .num {
+  font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.stats dd {
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--muted-on-dark);
+  margin: 8px 0 0;
+}
+
+/* Pricing plans */
+
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.plans > div {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.plans dt {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.022em;
+  margin-bottom: 8px;
+}
+
+.plans dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--ink-soft);
+}
+
+/* FAQ */
+
+.faq dt {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.022em;
+  margin-top: 24px;
+}
+
+.faq dd { margin: 8px 0 0; }
+
+/* Footer */
+
+.site-footer {
+  background: var(--parchment);
+  color: var(--ink-soft);
+  padding: 64px 24px 40px;
+  font-size: 12px;
+  line-height: 1.43;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.footer-links a { color: var(--ink-soft); }
+
+.disclaimer {
+  max-width: 80ch;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.updated { color: var(--ink-muted); margin-bottom: 12px; }
+
+.site-footer p:last-child { margin-bottom: 0; }
+
+/* Responsive */
+
+@media (max-width: 834px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .band { padding: 48px 20px; }
+  .hero { padding: 64px 20px 48px; }
+  .cards, .plans, .stats { grid-template-columns: 1fr; }
+  .lede { font-size: 21px; }
+  .site-nav { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:active { transform: none; }
+}
