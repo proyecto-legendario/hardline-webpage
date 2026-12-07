@@ -28,7 +28,7 @@ packages, and the static landing site live here.
 
 `site/` is static; it ships to Vercel (project `hardline-webpage`).
 Custom domains, DNS and the App Store privacy-policy URL are owner
-actions — see `docs/marketing/hosting.md` when it exists.
+actions — see [`docs/marketing/hosting.md`](./docs/marketing/hosting.md).
 
 ## Rules
 
