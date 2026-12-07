@@ -1,0 +1,25 @@
+# Hardline pricing — machine-readable summary (D13 money model)
+# Last updated: 2026-12-06
+# Sources: docs/marketing/strategy-map.md, docs/plans/011-hardline-webpage.md
+
+product: Hardline (iOS app, 75 Hard tracker)
+model: free-to-track, paid-sharing
+subscription: none
+trial: none
+account_required: false
+data_storage: on-device only
+
+free_forever:
+  - daily tracking of all challenge tasks
+  - streaks, history and archived attempts
+  - widgets
+  - export/import
+
+unlock:
+  type: one-time non-consumable purchase
+  gates: sharing — progress-photo, milestone and grid share cards; duo challenges later
+  price_range_usd: 9.99-14.99
+  price_note: suggested range; final price is set in App Store Connect
+  currency: USD
+
+disclaimer: Hardline is not affiliated with the 75 Hard challenge or with Andy Frisella / 44Seven Media.
