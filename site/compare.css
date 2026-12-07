@@ -1,0 +1,297 @@
+/* Hardline compare page — Apple-style design system (see DESIGN.md).
+   Self-contained: no shared stylesheet, no build step, no scripts. */
+
+:root {
+  --primary: #0066cc;
+  --primary-focus: #0071e3;
+  --ink: #1d1d1f;
+  --ink-muted-80: #333333;
+  --ink-muted-48: #7a7a7a;
+  --hairline: #e0e0e0;
+  --canvas: #ffffff;
+  --parchment: #f5f5f7;
+  --on-dark: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  font-weight: 400;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* Global nav */
+.global-nav {
+  background: #000000;
+  color: var(--on-dark);
+  font-size: 12px;
+  letter-spacing: -0.12px;
+  line-height: 44px;
+  height: 44px;
+}
+
+.global-nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.global-nav .brand {
+  font-weight: 600;
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
+.global-nav a.link {
+  color: #cccccc;
+  text-decoration: none;
+}
+
+.global-nav a.link[aria-current="page"] {
+  color: var(--on-dark);
+}
+
+.global-nav a.link:hover {
+  color: var(--on-dark);
+}
+
+.global-nav .spacer {
+  flex: 1;
+}
+
+/* Hero */
+.hero {
+  padding: 80px 0 48px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.28px;
+  margin: 0 0 16px;
+}
+
+.hero .lead {
+  font-size: clamp(21px, 3.4vw, 24px);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--ink-muted-80);
+  margin: 0 0 12px;
+  max-width: 46em;
+}
+
+.hero .dateline {
+  color: var(--ink-muted-48);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+}
+
+/* Sections */
+section {
+  padding: 48px 0;
+}
+
+h2 {
+  font-size: clamp(28px, 4.5vw, 34px);
+  font-weight: 600;
+  line-height: 1.19;
+  letter-spacing: -0.374px;
+  margin: 0 0 10px;
+}
+
+h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.19;
+  letter-spacing: 0.231px;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+a {
+  color: var(--primary);
+}
+
+p a,
+li a {
+  text-decoration: none;
+}
+
+p a:hover,
+li a:hover {
+  text-decoration: underline;
+}
+
+.note {
+  color: var(--ink-muted-48);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+  line-height: 1.43;
+}
+
+/* Price table */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.prices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  letter-spacing: -0.224px;
+  line-height: 1.43;
+  min-width: 720px;
+}
+
+table.prices caption {
+  text-align: left;
+  color: var(--ink-muted-48);
+  font-size: 12px;
+  padding: 0 0 10px;
+  letter-spacing: -0.12px;
+}
+
+table.prices th,
+table.prices td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--hairline);
+  padding: 14px 16px 14px 0;
+}
+
+table.prices thead th {
+  color: var(--ink-muted-80);
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+}
+
+table.prices td.num,
+table.prices th.num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+table.prices td.app {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+table.prices td.app .sub {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-muted-48);
+  font-size: 12px;
+  white-space: normal;
+}
+
+table.prices tbody tr.ours td {
+  background: var(--parchment);
+}
+
+/* Cost bars */
+.runbar {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  max-width: 260px;
+  height: 10px;
+  background: var(--parchment);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.runbar .fill {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 9999px;
+}
+
+tr.ours .runbar .fill {
+  background: var(--ink);
+}
+
+.runbar .fill.muted {
+  background: #a1a1a6;
+}
+
+/* Cards row (Hardline facts) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.card {
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  margin-bottom: 0;
+}
+
+/* Footer */
+footer {
+  background: var(--parchment);
+  color: var(--ink-muted-80);
+  padding: 64px 0 40px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -0.12px;
+}
+
+footer .legal {
+  color: var(--ink-muted-48);
+  margin-top: 16px;
+}
+
+footer p {
+  margin-bottom: 8px;
+}
+
+footer a {
+  color: var(--ink-muted-80);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 56px 0 32px;
+  }
+
+  section {
+    padding: 32px 0;
+  }
+}
