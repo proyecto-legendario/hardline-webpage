@@ -26,9 +26,11 @@ packages, and the static landing site live here.
 
 ## Deploying
 
-`site/` is static; it ships to Vercel (project `hardline-webpage`).
-Custom domains, DNS and the App Store privacy-policy URL are owner
-actions — see [`docs/marketing/hosting.md`](./docs/marketing/hosting.md).
+`site/` is static; it ships to Vercel (project `hardline-webpage`,
+[`https://hardline-webpage.vercel.app`](https://hardline-webpage.vercel.app)).
+Pushes to `main` auto-deploy. Custom domains, DNS and the App Store
+privacy-policy URL are owner actions — see
+[`docs/marketing/hosting.md`](./docs/marketing/hosting.md).
 
 ## Rules
 

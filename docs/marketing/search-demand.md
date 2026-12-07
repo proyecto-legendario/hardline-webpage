@@ -170,4 +170,9 @@ rate ("cited 3/5"). One run is an anecdote, not a measurement.
    scores per keyword.
 4. Once the landing is live: Search Console (submit to Bing and Brave too —
    ChatGPT and Claude search those indexes) + the Generative AI performance
-   report.
+   report. **Live since Dec 2026 at
+   [`https://hardline-webpage.vercel.app`](https://hardline-webpage.vercel.app)**
+   — add the property (URL-prefix type works for a *.vercel.app host), submit
+   `https://hardline-webpage.vercel.app/sitemap.xml`; when the owner buys
+   `hardline75.com`, add the domain property and resubmit the sitemap at the
+   new host.

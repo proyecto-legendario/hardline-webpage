@@ -96,7 +96,7 @@ gantt
 | Channel            | Role                        | Cost            | Effort              |
 | ------------------ | --------------------------- | --------------- | ------------------- |
 | ASO                | every surface feeds it      | free            | one focused pass    |
-| Landing + llms.txt | Google + AI answers         | ~free (hosting) | biggest build unit  |
+| Landing + llms.txt | **shipped** — live at `https://hardline-webpage.vercel.app` (custom domain pending owner purchase); repo: [`hardline-webpage`](https://github.com/proyecto-legendario/hardline-webpage) | ~free (Vercel hobby) | biggest build unit — done |
 | Apple Search Ads   | the only paid channel       | $20–30/day      | low, after keywords |
 | r/75HARD           | AI corpus + direct installs | free            | 20 min/week floor   |
 | AI-answer presence | cited → recommended         | free            | monthly check       |
