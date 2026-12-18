@@ -35,6 +35,10 @@ Three dependencies, all required before the chain works:
 - Plan 008 **not started** in the app repo.
 - Unlock price **decided: $9.99** (owner call, Dec 17, 2026). The
   "start high" suggestion in `strategy-map.md` was not taken.
+- Domains **purchased: `hardline75.com` (canonical) +
+  `hardlinetracker.com` (301)**, Dec 17, 2026 ($23.80/yr). DNS attach,
+  redirect and Search Console are the remaining owner steps in
+  [`hosting.md`](./hosting.md) sections 3 and 6.
 
 ## Breakeven math at $9.99
 
@@ -67,6 +71,12 @@ repo · **[app repo]** = work in the app repo.
 
 ### Dec 17–22
 
+- **[owner]** Attach the purchased domains per
+  [`hosting.md`](./hosting.md) section 3: add `hardline75.com` +
+  `www.hardline75.com` to the Vercel project, then set
+  `hardlinetracker.com` to 301 → `hardline75.com`. Then Search Console
+  domain property + sitemap (section 6). No `site/` swap needed — the
+  canonical matches the placeholders already in the site.
 - **[app repo]** Ship plan 008 (free-core-paid-sharing): paywall sits at
   sharing; the 10-day trial gate is gone.
 - **[owner]** Create the non-consumable unlock IAP at $9.99 in App Store

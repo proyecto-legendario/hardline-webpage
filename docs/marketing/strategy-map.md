@@ -186,26 +186,18 @@ conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
    $12.99 example. Changeable in App Store Connect at any time without
    an app update.
 2. ASA daily budget for the peak window.
-3. Landing domain — scanned Dec 2026, registry-verified: **free** —
-   `hardline75.com`, `hardlinetracker.com`, `hardline.fit`; taken —
-   `hardline.com`, `hardline.app`, `hardline.io`, `hardline.co`,
-   `hardline.mx` (expires 2027-11-20). `hardline.es` was unverifiable from
-   the CLI — check at a registrar. Buying (~$60/yr for the three) goes
-   through the owner's registrar; `hardlinetracker.com` is the
-   SEO-flavored candidate ("75 hard tracker" is the noun searchers use),
-   `hardline75.com` the brand-flavored one. Anything containing the
-   trademarked phrase "75 hard" is out: UDRP bait (44Seven Media owns it).
-
-   Second scan (75-keyword space): `75hardtracker.com` free but
-   **skipped — exact TM phrase**. Defensible and free:
-   `75daychallenge.io` (descriptive English, ~$40/yr, worth it only as a
-   keyword landing), `75soft.io` (community variant, only if a dedicated
-   75 Soft landing gets built). Everything else — `75hardchallenge.*`,
-   `hard75.*`, `seventyfivehard.com`, `75daychallenge.com`/`.app`,
-   `75challenge.*`, `challenge75.com`, `75tracker.com`, `75day.app`,
-   `75softchallenge.com`, `75soft.app`, `75medium.app` — taken.
-   Final buy list: `hardline75.com`, `hardlinetracker.com`,
-   `hardline.fit`, optional `75daychallenge.io`; ≤ $100/yr all in.
+3. Landing domain — **decided and purchased Dec 17, 2026**:
+   `hardline75.com` (canonical, $11.90/yr) and `hardlinetracker.com`
+   (301 → canonical, $11.90/yr). Vercel-verified pricing; both live in
+   the owner's account. Remaining owner steps in
+   [`hosting.md`](./hosting.md): DNS attach, redirect, Search Console —
+   the site was built with `hardline75.com` placeholders, so no
+   `site/` swap is needed. Skipped: `hardline.fit` (TLD not carried by
+   the Vercel check; third-priority brand alt — registrar check only if
+   wanted later) and `75daychallenge.io` (free but $66.70/yr renewal —
+   more than both .coms combined; only if a keyword landing ever ships).
+   Anything containing the trademarked phrase "75 hard" stays out:
+   UDRP bait (44Seven Media owns it).
 
 4. **Monetization model — decided Dec 2026, logged as D13**: the app is
    free; all sharing (photo, milestone, grid cards) sits behind a one-time

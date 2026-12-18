@@ -1,12 +1,13 @@
 # Hosting one-pager — owner actions
 
-Everything that needs the owner's hands: the domain purchase, the DNS
-attach at Vercel, the URL swap in the site, the App Store Connect
-privacy-policy URL, and the Search Console submission. Vercel itself is
-already configured (see below); nothing here needs the app repo.
+Everything that needs the owner's hands: the DNS attach at Vercel, the
+redirect, the App Store Connect privacy-policy URL, and the Search
+Console submission. **Domains purchased Dec 17, 2026** (see section 2);
+Vercel itself is already configured (see below); nothing here needs the
+app repo.
 
-Budget for all of it: **≤ $100/yr** (see the buy list). Time: about an
-hour, mostly waiting for DNS.
+Budget for all of it: **$23.80/yr** for the two domains (paid). Time:
+about an hour, mostly waiting for DNS.
 
 ## 1. Where the site lives now (context)
 
@@ -18,27 +19,25 @@ The Vercel project is already set up by the orchestrator:
   integration; **every push to `main` deploys automatically**.
 - Dashboard: start at <https://vercel.com/new> to see the project (or
   <https://vercel.com/dashboard> once signed in).
-- Until a domain is attached, the project's `*.vercel.app` URL is the
+- Until the domain is attached, the project's `*.vercel.app` URL is the
   temporary canonical address — share it, submit it, nothing blocks on
   the domain purchase.
 
-## 2. Domain purchase (owner)
+## 2. Domain purchase — **done Dec 17, 2026**
 
-Buy list, from [strategy-map.md](./strategy-map.md) open decision 3
-(scanned Dec 2026, registry-verified):
+Purchased (Vercel-verified pricing):
 
-| Domain                 | Role                          | Cost        |
-| ---------------------- | ----------------------------- | ----------- |
-| `hardline75.com`       | **canonical**                 | ~$12–15/yr  |
-| `hardlinetracker.com`  | 301 → canonical (SEO variant) | ~$12–15/yr  |
-| `hardline.fit`         | optional brand alt            | ~$30–40/yr  |
-| `75daychallenge.io`    | optional keyword landing      | ~$40/yr     |
+| Domain                | Role                          | Cost               |
+| --------------------- | ----------------------------- | ------------------ |
+| `hardline75.com`      | **canonical**                 | $11.90/yr paid     |
+| `hardlinetracker.com` | 301 → canonical (SEO variant) | $11.90/yr paid     |
 
-All in ≤ **$100/yr**. Registrar: whichever the owner already uses
-(Cloudflare Registrar, Namecheap, Porkbun — any works; the DNS steps
-below are the same shape).
+Skipped: `hardline.fit` (not carried by the Vercel check; only worth a
+registrar lookup if the brand alt matters later) and
+`75daychallenge.io` ($66.70/yr renewal — more than both .coms
+combined; revisit only if a keyword landing ships).
 
-Two cautions:
+Two standing cautions:
 
 - **`hardline.mx` is taken and expires 2027-11-20.** Do not build on
   it; if it matters later, a backorder watch is the owner's call.
@@ -46,9 +45,6 @@ Two cautions:
   free and was skipped on purpose: "75 hard" is trademarked by 44Seven
   Media and a matching domain is UDRP bait. Factual references in copy
   are fine; the domain is not.
-
-Plan: buy canonical first, attach it (section 3), then buy the 301
-variants — a domain can be added and redirected in Vercel at any time.
 
 ## 3. DNS attach at Vercel (owner)
 
@@ -79,23 +75,21 @@ Sanity check: `curl -I https://hardlinetracker.com` should answer
 `301` with `location: https://hardline75.com/`, and
 `curl -I https://www.hardline75.com` should answer `301` to the apex.
 
-## 4. Canonical + hreflang swap in `site/` (owner or any editor)
+## 4. Canonical + hreflang swap in `site/` — **not needed**
 
-The site is written domain-agnostic with `https://hardline75.com`
-placeholders. Once the real domain is decided, replace every
-occurrence:
+The site was written with `https://hardline75.com` placeholders, and
+`hardline75.com` is the purchased canonical — so no replacement is
+needed. Sanity-check once the domain resolves:
 
 ```bash
-grep -r 'hardline75.com' site/    # see what will change first
+curl -s https://hardline75.com/ | grep -o 'hardline75.com' | head -1
 ```
 
-Files carrying the placeholder: `index.html`, `compare.html`,
-`calculator.html` and the three `es/` twins (canonical + hreflang +
-JSON-LD `@id`/`url`), plus the machine-readable root files
-`sitemap.xml`, `llms.txt`, `pricing.txt` and `robots.txt` (Sitemap
-line). A find-and-replace across `site/` covers all of them; commit,
-push, and Vercel deploys the swap. If the final domain is not
-`hardline75.com`, the same replace applies with the actual domain.
+Every canonical, hreflang and JSON-LD `@id`/`url` in `index.html`,
+`compare.html`, `calculator.html`, the `es/` twins, `sitemap.xml`,
+`llms.txt`, `pricing.txt` and `robots.txt` already points at the right
+host. If the canonical ever changes, a find-and-replace across `site/`
+covers all of them.
 
 ## 5. App Store Connect privacy-policy URL (owner)
 
