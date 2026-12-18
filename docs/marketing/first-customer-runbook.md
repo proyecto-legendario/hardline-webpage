@@ -100,8 +100,11 @@ repo · **[app repo]** = work in the app repo.
 
 ### Jan 10 — first ASA read
 
-- **[owner]** Export the App Store Connect search-term report and
-  StoreKit revenue into this repo.
+- **[owner]** Run the exports: `npm run apple:asa-export` and
+  `npm run apple:asc-export` (owner-created keys; setup in
+  [`reports.md`](./reports.md)) — or export the App Store Connect
+  search-term report and StoreKit revenue by hand into
+  `docs/marketing/data/apple/`.
 - **[agent]** Analyzes the pasted reports, computes breakeven, flags the
   gate.
 

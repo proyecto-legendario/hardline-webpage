@@ -1,0 +1,20 @@
+{
+  "name": "hardline-webpage",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Marketing and landing home for Hardline — static site plus Apple Search Ads / App Store Connect export scripts.",
+  "scripts": {
+    "apple:asa-export": "tsx apple/asa.ts",
+    "apple:asc-export": "tsx apple/asc.ts",
+    "apple:gate": "tsx apple/gate.ts",
+    "check": "tsc --noEmit && jest"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

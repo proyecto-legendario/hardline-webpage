@@ -21,6 +21,12 @@ packages, and the static landing site live here.
   (measured demand, keyword tiers), plus
   [`first-customer-runbook.md`](./docs/marketing/first-customer-runbook.md)
   (the Dec 17 → Jan 15 launch checklist), plus raw trend exports in `data/`.
+- `apple/` — export scripts for the Apple APIs plus the gate math:
+  `apple:asa-export` / `apple:asc-export` / `apple:gate`; report files and
+  the key setup live in
+  [`docs/marketing/reports.md`](./docs/marketing/reports.md).
+- `.opencode/` — the repo's agent config; defines the `market` subagent
+  (read-only Apple data pulls, gate math, KPI drafts).
 - `.agents/product-marketing.md` — the product-marketing context doc;
   every other deliverable reads it.
 - `docs/plans/` — numbered plans for this repo, same conventions as the
