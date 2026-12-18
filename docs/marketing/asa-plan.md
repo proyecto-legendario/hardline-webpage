@@ -147,8 +147,9 @@ Agents may not touch the account.
 
 ## Open owner decisions
 
-1. Unlock price ($9.99–$14.99 suggested range) — set in App Store
-   Connect; changeable there at any time. Every net dollar moves the
-   breakeven CPI line proportionally.
+1. **Decided Dec 17, 2026 — $9.99.** The $12.99 figures elsewhere in
+   this doc stay as illustration only. Set in App Store Connect;
+   changeable there at any time. Every net dollar moves the breakeven
+   CPI line proportionally.
 2. Confirm the daily budgets in the pacing table above.
 3. Confirm `creator-en` stays excluded.

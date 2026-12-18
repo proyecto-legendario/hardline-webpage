@@ -176,8 +176,12 @@ conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
 
 ## Open owner decisions
 
-1. Price point within the $9.99–$14.99 range — set in App Store
-   Connect; changeable there at any time.
+1. **Decided Dec 17, 2026 — $9.99** (owner call; the "start high"
+   suggestion was not taken). Consequence logged in
+   [`first-customer-runbook.md`](./first-customer-runbook.md): breakeven
+   CPI at 15 % unlock conversion is $1.05 (30 % cut), tighter than the
+   $12.99 example. Changeable in App Store Connect at any time without
+   an app update.
 2. ASA daily budget for the peak window.
 3. Landing domain — scanned Dec 2026, registry-verified: **free** —
    `hardline75.com`, `hardlinetracker.com`, `hardline.fit`; taken —

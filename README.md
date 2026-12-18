@@ -18,7 +18,9 @@ packages, and the static landing site live here.
 - `docs/marketing/` — the living marketing docs:
   [`strategy-map.md`](./docs/marketing/strategy-map.md) (channels, money
   model, runway) and [`search-demand.md`](./docs/marketing/search-demand.md)
-  (measured demand, keyword tiers), plus raw trend exports in `data/`.
+  (measured demand, keyword tiers), plus
+  [`first-customer-runbook.md`](./docs/marketing/first-customer-runbook.md)
+  (the Dec 17 → Jan 15 launch checklist), plus raw trend exports in `data/`.
 - `.agents/product-marketing.md` — the product-marketing context doc;
   every other deliverable reads it.
 - `docs/plans/` — numbered plans for this repo, same conventions as the
