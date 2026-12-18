@@ -1,6 +1,6 @@
 ---
 plan: 003-speed-insights-cwv
-status: in-progress
+status: done
 created: 2026-12-18
 scope: enable Vercel Speed Insights on all live pages via the documented HTML script tag (no npm package — the site is plain static HTML), then run audit → fix → redeploy rounds until Core Web Vitals and Lighthouse are green
 ---
@@ -78,7 +78,7 @@ scope and no merge conflict remains).
          token (`#A82E08`, 5.67:1 on `#ece9e3`) — no new color
          invented. Verified: index + es/index mobile a11y 100,
          `color-contrast` green.
-       - `vercel.json` (new file): `/fonts/(.*)` →
+       - `vercel.json` (now `site/vercel.json` — see item 6): `/fonts/(.*)` →
          `public, max-age=31536000, immutable`; `*.css` →
          `public, max-age=3600`.
        - Skipped, with reasons: CSS minification (audit says 4 KiB
@@ -87,14 +87,18 @@ scope and no merge conflict remains).
          inline (27,680 bytes duplicated across 8 pages beats
          80–410ms on same-origin CDN files); favicon 404 (deferred
          under plan 001 owner decision 2).
-6. [ ] Push branch → live preview URL → Lighthouse re-audit on the
-       preview (production CDN, real headers) → confirm stop condition
-       → merge to `main` with `--no-ff` (push and merge only on explicit
-       owner consent).
-7. [ ] Production verification: script tag present on all live pages
-       (`curl -s hardlinetracker.com | grep speed-insights`), then the
-       Speed Insights tab in the Vercel dashboard populates as real
-       traffic arrives (passive — days, not minutes).
+6. [x] Merged to `main` (PR #3 plus a local `--no-ff` merge, commit
+       `544c54f`). One post-merge correction: the Vercel project's
+       **Root Directory is `site`**, so a repo-root `vercel.json` is
+       ignored — moved to `site/vercel.json` (commit `f3c0fff`), after
+       which the headers went live. Stop condition met: lab CWV green,
+       no Lighthouse category under 90, contrast fixed.
+7. [x] Production verification (Dec 18): script tag present on all 8
+       live pages; `curl -sI` shows
+       `cache-control: public, max-age=3600` on `/styles.css` and
+       `public, max-age=31536000, immutable` on
+       `/fonts/inter-latin.woff2`. Speed Insights tab populates as
+       real traffic arrives (passive — days, not minutes).
 
 ## Stop condition
 
