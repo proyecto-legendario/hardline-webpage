@@ -35,7 +35,7 @@ no analytics, no network except StoreKit.
 trial. One non-consumable lifetime unlock gates sharing — progress-photo,
 milestone and grid cards, and later duo challenges. Tracking, history,
 widgets and export/import stay free. Unlock price is an owner decision set
-in App Store Connect, suggested range **$9.99–$14.99**. The paywall fires at
+in App Store Connect: **US$10 (200 MXN in Mexico)**, decided 2026-12-17. The paywall fires at
 the moment of highest willingness to pay: showing off progress.
 
 ## Target Audience

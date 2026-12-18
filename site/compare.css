@@ -1,241 +1,106 @@
-/* Hardline compare page — Setenta5 palette: near-black canvas, orange
-   accent, Space Grotesk headlines, Inter body (fonts self-hosted, /fonts).
-   Self-contained: no shared stylesheet, no build step, no scripts. */
+/* Hardline compare pages (/compare.html, /es/compare.html). Builds on
+   base.css (fonts, tokens, header, footer). No scripts. */
 
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("fonts/inter-latin.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url("fonts/space-grotesk-latin.woff2") format("woff2");
-}
-
-:root {
-  color-scheme: dark;
-  --primary: #FF6A2B;
-  --primary-focus: #FF8A57;
-  --ink: #F4F4F5;
-  --ink-muted-80: #B4B4BC;
-  --ink-muted-48: #8E8E96;
-  --hairline: #26262C;
-  --canvas: #0D0D0F;
-  --parchment: #121215;
-  --card: #17171B;
-  --track: #26262C;
-  --nav-link: #C9C9CF;
-  --on-dark: #F4F4F5;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 17px;
-  line-height: 1.55;
-  letter-spacing: 0;
-  font-weight: 400;
-}
-
-.wrap {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 22px;
-}
-
-/* Skip link — hidden above the viewport edge, slides in on focus.
-   Movement rides transform (GPU), never the left/top layout props. */
-.skip-link {
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  transform: translateY(calc(-100% - 16px));
-  background: var(--canvas);
-  color: var(--primary);
-  padding: 8px 16px;
-  z-index: 10;
-  transition: transform 0.15s ease-out;
-}
-
-.skip-link:focus { transform: translateY(0); }
-
-/* Global nav */
-.global-nav {
-  background: var(--canvas);
-  border-bottom: 1px solid var(--hairline);
-  color: var(--on-dark);
-  font-size: 14px;
-  line-height: 56px;
-  height: 57px;
-}
-
-.global-nav .wrap {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.global-nav .brand {
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--on-dark);
-  text-decoration: none;
-}
-
-.global-nav a.link {
-  color: var(--nav-link);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.global-nav a.link[aria-current="page"] {
-  color: var(--on-dark);
-}
-
-.global-nav a.link:hover {
-  color: var(--on-dark);
-}
-
-.global-nav .spacer {
-  flex: 1;
-}
+main .wrap { max-width: 980px; }
 
 /* Hero */
-.hero {
-  padding: 80px 0 48px;
-}
+
+.hero { padding: 88px 0 48px; }
 
 .hero h1 {
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
-  font-size: clamp(34px, 6vw, 48px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  margin: 0 0 16px;
+  font-size: clamp(36px, 6vw, 60px);
+  letter-spacing: -0.045em;
+  margin: 0 0 20px;
 }
 
 .hero .lead {
-  font-size: clamp(21px, 3.4vw, 24px);
-  font-weight: 300;
+  font-size: clamp(19px, 2.6vw, 22px);
   line-height: 1.5;
-  letter-spacing: 0;
-  color: var(--ink-muted-80);
-  margin: 0 0 12px;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
   max-width: 46em;
 }
 
 .hero .dateline {
-  color: var(--ink-muted-48);
-  font-size: 14px;
-  letter-spacing: -0.224px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 /* Sections */
-section {
-  padding: 48px 0;
-}
+
+section { padding: 56px 0; }
 
 h2 {
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
-  font-size: clamp(28px, 4.5vw, 36px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0 0 10px;
+  font-size: clamp(28px, 4.2vw, 40px);
+  margin: 0 0 12px;
 }
 
 h3 {
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 21px;
-  font-weight: 700;
-  line-height: 1.19;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin: 0 0 8px;
 }
 
-p {
-  margin: 0 0 14px;
-}
-
-a {
-  color: var(--primary);
-}
-
-a:hover {
-  color: var(--primary-focus);
-}
-
 p a,
-li a {
-  text-decoration: none;
-}
+li a { text-decoration: none; }
 
 p a:hover,
-li a:hover {
-  text-decoration: underline;
-}
+li a:hover { text-decoration: underline; }
 
 .note {
-  color: var(--ink-muted-48);
+  color: var(--ink-muted);
   font-size: 14px;
-  letter-spacing: -0.224px;
-  line-height: 1.43;
+  line-height: 1.45;
 }
 
-/* Price table */
+/* Price table — ledger style */
+
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 8px 24px 16px;
 }
 
 table.prices {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
   font-size: 14px;
-  letter-spacing: -0.224px;
-  line-height: 1.43;
-  min-width: 720px;
+  line-height: 1.45;
 }
 
 table.prices caption {
   text-align: left;
-  color: var(--ink-muted-48);
-  font-size: 12px;
-  padding: 0 0 10px;
-  letter-spacing: -0.12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 16px 0 12px;
 }
 
 table.prices th,
 table.prices td {
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line);
   padding: 14px 16px 14px 0;
 }
 
 table.prices thead th {
-  color: var(--ink-muted-80);
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
   border-bottom: 1px solid var(--ink);
-  padding-bottom: 8px;
+  padding-bottom: 10px;
 }
 
 table.prices td.num,
@@ -252,104 +117,56 @@ table.prices td.app {
 table.prices td.app .sub {
   display: block;
   font-weight: 400;
-  color: var(--ink-muted-48);
+  color: var(--ink-muted);
   font-size: 12px;
   white-space: normal;
 }
 
-table.prices tbody tr.ours td {
-  background: var(--parchment);
-}
+table.prices tbody tr.ours td { background: var(--paper); }
 
 /* Cost bars */
+
 .runbar {
   display: block;
-  margin-top: 8px;
   width: 100%;
   max-width: 260px;
-  height: 10px;
-  background: var(--track);
-  border-radius: 9999px;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--line);
   overflow: hidden;
 }
 
 .runbar .fill {
   display: block;
   height: 100%;
-  background: var(--primary);
-  border-radius: 9999px;
+  border-radius: 999px;
+  background: var(--accent);
 }
 
-tr.ours .runbar .fill {
-  background: var(--ink);
-}
+.runbar .fill.muted { background: var(--ink-muted); }
+tr.ours .runbar { background: var(--surface-raised); }
+tr.ours .runbar .fill { background: var(--ink); }
 
-tr.ours .runbar {
-  background: var(--canvas);
-}
+/* Fact cards */
 
-.runbar .fill.muted {
-  background: #4A4A52;
-}
-
-/* Cards row (Hardline facts) */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 24px;
+  gap: 16px;
+  margin-top: 28px;
 }
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--hairline);
-  border-radius: 20px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
   padding: 28px;
 }
 
-.card h3 {
-  margin-top: 0;
-}
-
-.card p {
-  margin-bottom: 0;
-}
-
-/* Footer */
-footer {
-  background: var(--parchment);
-  border-top: 1px solid var(--hairline);
-  color: var(--ink-muted-80);
-  padding: 64px 0 40px;
-  font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: -0.12px;
-}
-
-footer .legal {
-  color: var(--ink-muted-48);
-  margin-top: 16px;
-}
-
-footer p {
-  margin-bottom: 8px;
-}
-
-footer a {
-  color: var(--ink-muted-80);
-}
+.card p { margin-bottom: 0; color: var(--ink-soft); overflow-wrap: anywhere; hyphens: auto; }
 
 @media (max-width: 640px) {
-  .hero {
-    padding: 56px 0 32px;
-  }
-
-  section {
-    padding: 32px 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skip-link { transition: none; }
-  .skip-link:focus { transform: none; }
+  .hero { padding: 56px 0 32px; }
+  section { padding: 36px 0; }
+  .table-scroll { padding: 4px 16px 12px; }
 }

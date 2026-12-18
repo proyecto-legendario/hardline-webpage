@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Muestra C · Mono atlético — Hardline</title>
+<link rel="stylesheet" href="mocks.css">
+<style>
+@font-face { font-family: "Inter"; font-weight: 400 700; font-display: swap; src: url("../../site/fonts/inter-latin.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 500 700; font-display: swap; src: url("../../site/fonts/space-grotesk-latin.woff2") format("woff2"); }
+
+:root {
+  --white: #FFFFFF;
+  --grey: #F2F2F2;
+  --black: #0A0A0A;
+  --ink-soft: #505050;
+  --ink-muted: #707070;
+  --line: #E1E1E1;
+  --streak: #FF4F12;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --m-bg: #FFFFFF; --m-surface: #F2F2F2; --m-text: #0A0A0A; --m-muted: #6B6B6B; --m-accent: #0A0A0A; --m-on-accent: #FFFFFF; --m-track: #E1E1E1; --m-border: #E1E1E1; --m-border-strong: #0A0A0A; --m-frame: #0A0A0A;
+  --heat-complete: #0A0A0A; --heat-partial: #9A9A9A; --heat-missed: #FF4F12; --heat-upcoming: #E6E6E6; --heat-today: #FF4F12;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: var(--black); background: var(--white); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; font-weight: 700; margin: 0; line-height: .9; letter-spacing: -0.03em; }
+p { margin: 0; }
+
+.nav .wrap { display: flex; align-items: center; height: 64px; gap: 28px; font-size: 14px; font-weight: 600; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 22px; text-transform: uppercase; letter-spacing: -0.02em; color: var(--black); text-decoration: none; margin-right: auto; }
+.nav a { color: var(--black); text-decoration: none; }
+.nav a.btn-dark { color: var(--white); }
+
+.btn { display: inline-block; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .12s ease-out, background-color .15s ease; }
+.btn:active { transform: scale(.97); }
+.btn-dark { background: var(--black); color: var(--white); }
+.btn-dark:hover { background: #333; }
+.btn-light { background: var(--white); color: var(--black); }
+.btn-outline { box-shadow: inset 0 0 0 1.5px var(--black); color: var(--black); }
+
+/* Hero */
+.hero { background: var(--grey); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; align-items: end; gap: 32px; min-height: 640px; padding-top: 72px; }
+.hero h1 { font-size: clamp(56px, 10vw, 148px); }
+.hero h1 span { color: var(--streak); }
+.hero .sub { font-size: 20px; max-width: 34ch; margin: 28px 0 32px; color: var(--ink-soft); }
+.hero .copy { padding-bottom: 72px; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .phone { width: 340px; justify-self: center; margin-bottom: -130px; }
+
+/* Stat band */
+.band { background: var(--black); color: var(--white); padding: 56px 0; }
+.band .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stat b { display: block; font-family: var(--display); font-size: 64px; line-height: 1; letter-spacing: -0.04em; }
+.stat b.hot { color: var(--streak); }
+.stat span { font-size: 14px; color: #A0A0A0; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+
+/* Feature cards */
+.features { padding: 104px 0; }
+.features h2 { font-size: clamp(44px, 6vw, 84px); margin-bottom: 48px; max-width: 12ch; }
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.card { background: var(--grey); padding: 32px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; grid-column: span 2; }
+.card--wide { grid-column: span 3; }
+.card--black { background: var(--black); color: var(--white); }
+.card--black p { color: #B0B0B0; }
+.card h3 { font-size: 34px; margin-bottom: 12px; }
+.card p { color: var(--ink-soft); font-size: 16px; max-width: 32ch; }
+.card__tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: auto; padding-bottom: 32px; }
+.bigword { font-family: var(--display); font-size: 92px; font-weight: 700; line-height: .85; letter-spacing: -0.05em; text-transform: uppercase; margin-bottom: 20px; }
+.bigword small { display: block; margin-top: 10px; font-size: 20px; letter-spacing: 0; color: var(--ink-muted); }
+
+/* Pricing */
+.pricing { padding: 0 0 104px; }
+.pricing h2 { font-size: clamp(44px, 6vw, 84px); margin-bottom: 40px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.plan { border: 1.5px solid var(--black); padding: 36px; }
+.plan--black { background: var(--black); color: var(--white); border-color: var(--black); }
+.plan h3 { font-size: 30px; }
+.plan .price { font-family: var(--display); font-size: 72px; font-weight: 700; letter-spacing: -0.05em; margin: 20px 0 8px; line-height: 1; }
+.plan .note { color: var(--ink-muted); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.plan--black .note { color: #A0A0A0; }
+.plan ul { margin: 28px 0 32px; padding: 0; list-style: none; font-weight: 500; }
+.plan li { padding: 12px 0; border-top: 1px solid var(--line); }
+.plan--black li { border-color: #2A2A2A; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .plans { grid-template-columns: 1fr; }
+  .hero .phone { margin-bottom: -60px; width: 280px; }
+  .band .wrap { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .card, .card--wide { grid-column: auto; }
+  .nav a:not(.brand):not(.btn) { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#">Hardline</a>
+  <a href="#">Funciones</a><a href="#">Cómo funciona</a><a href="#">Precio</a>
+  <a class="btn btn-dark" href="#" style="padding:10px 18px;font-size:14px">Descargar</a>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1 class="rise">Termina<br>la lista.<br><span>Mantén<br>la racha.</span></h1>
+        <p class="sub rise rise-2">El tracker para 75 Hard y retos parecidos. Sin cuenta, sin suscripción. Tus datos se quedan en tu teléfono.</p>
+        <div class="ctas rise rise-3">
+          <a class="btn btn-dark" href="#">Empieza tu Día 1</a>
+          <a class="btn btn-outline" href="#">Ver cómo funciona</a>
+        </div>
+      </div>
+      <div class="phone"><div class="phone__screen" data-mock="today"></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="stat"><b class="hot">75</b><span>Días. Sin excusas</span></div>
+      <div class="stat"><b>3</b><span>Niveles de rigor</span></div>
+      <div class="stat"><b>0</b><span>Datos recogidos</span></div>
+      <div class="stat"><b>0 €</b><span>Para seguir tu reto</span></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <h2>Todo lo que el reto exige.</h2>
+      <div class="cards">
+        <article class="card card--wide card--black">
+          <p class="card__tag">01 · Retos listos</p>
+          <div class="bigword">Hard<small>Medium · Soft</small></div>
+          <h3>Tú eliges el rigor</h3>
+          <p>75 Hard, Medium o Soft. Eliges qué tan estricto quieres que sea.</p>
+        </article>
+        <article class="card card--wide">
+          <p class="card__tag">02 · Checklist diario</p>
+          <div class="grid75" data-mock="grid" data-day="23" style="--g-gap:6px;--g-radius:0;margin-bottom:28px"></div>
+          <h3>Un toque. Día hecho.</h3>
+          <p>Marcas tus tareas en un toque. Cuando terminas la lista, el día queda completo.</p>
+        </article>
+        <article class="card">
+          <p class="card__tag">03 · Recordatorio</p>
+          <h3>Antes de fallar</h3>
+          <p>Te avisa antes de que acabe el día, solo si te falta algo.</p>
+        </article>
+        <article class="card">
+          <p class="card__tag">04 · Fotos</p>
+          <h3>Antes / después</h3>
+          <p>Ves tu cambio día a día. Las fotos no salen de tu iPhone.</p>
+        </article>
+        <article class="card card--black">
+          <p class="card__tag">05 · Widgets + Health</p>
+          <h3>Siempre a la vista</h3>
+          <p>Tu avance en inicio y bloqueo. Tus entrenos marcan la tarea solos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="wrap">
+      <h2>Gratis. De verdad.</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Gratis</h3><p class="price">0 €</p><p class="note">Para siempre</p>
+          <ul><li>Retos, checklist y recordatorios</li><li>Fotos, widgets y Apple Health</li><li>Historial, lectura y exportar</li><li>Tarjetas de hito</li></ul>
+          <a class="btn btn-dark" href="#">Empieza gratis</a>
+        </div>
+        <div class="plan plan--black">
+          <h3>De por vida</h3><p class="price">1 pago</p><p class="note">Sin suscripción · precio en la App Store</p>
+          <ul><li>Todo lo gratis</li><li>Comparte tu cuadrícula de progreso</li><li>Todos los diseños</li><li>Restaurable</li></ul>
+          <a class="btn btn-light" href="#">Desbloquear</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="mocks.js"></script>
+</body>
+</html>

@@ -14,8 +14,15 @@ packages, and the static landing site live here.
 - `site/` — the agent-ready static landing site (EN + ES). Hand-written
   HTML + CSS, vanilla JS for the finish-date calculator only. Machine
   readable files at the root: `llms.txt`, `pricing.txt`, `robots.txt`,
-  `sitemap.xml`. Deployed on Vercel.
+  `sitemap.xml`. Deployed on Vercel. `site/base.css` holds the shared
+  tokens, header and footer; the design system is [`DESIGN.md`](./DESIGN.md).
+- `docs/brand/brand-style.md` — the brand style on one page: look, voice,
+  "we'd say this, not that".
+- `design/samples/` — the three style directions the brand was chosen from
+  (not deployed; open `index.html` through a local server).
 - `docs/marketing/` — the living marketing docs:
+  [`feature-brief.md`](./docs/marketing/feature-brief.md) (the app's
+  features as landing input),
   [`strategy-map.md`](./docs/marketing/strategy-map.md) (channels, money
   model, runway) and [`search-demand.md`](./docs/marketing/search-demand.md)
   (measured demand, keyword tiers), plus

@@ -1,326 +1,187 @@
 ---
-version: 1
+version: 2
 name: Hardline-landing
-description: A dark, high-contrast landing for a 75 Hard tracker. Near-black canvas, one orange accent (#FF6A2B), Space Grotesk headlines with tight negative tracking, Inter body copy. Bands alternate canvas and a barely-raised surface; cards are flat dark tiles with a hairline border. No gradients, no drop-shadows, no product imagery.
-source: Palette and type taken from the "Setenta5 · Landing 75 Hard" mock (December 2026). Replaces the vendored Apple DESIGN.md the site used before.
+description: Paper and ink with ledger details. Warm paper canvas, ink type, one ember accent (#C8380B; #FF5A26 on dark). Night (#0B0B0C) tiles and bands set the rhythm. Inter for everything, bold with tight negative tracking; system mono for ledger labels (// EYEBROW, #01). Big rounded product tiles with HTML/CSS iPhone, grid and widget mocks.
+source: Chosen 2026-12-17 from three brand-style samples (design/samples/) — direction A "Paper and ink" with the ledger details of B. Colors are the app's "ember" theme (75-hard-challenge src/theme/presets.ts). Replaces the dark Setenta5 system (version 1). Voice and rationale in docs/brand/brand-style.md.
 
 colors:
-  accent: "#FF6A2B"
-  accent-hover: "#FF8A57"
-  on-accent: "#0D0D0F"
-  canvas: "#0D0D0F"
-  surface-raised: "#121215"
-  surface-card: "#17171B"
-  hairline: "#26262C"
-  control-line: "#3A3A42"
-  track: "#26262C"
-  bar-muted: "#4A4A52"
-  ink: "#F4F4F5"
-  ink-soft: "#B4B4BC"
-  ink-muted: "#8E8E96"
-  nav-link: "#C9C9CF"
+  paper: "#F4F2EE"
+  surface: "#FFFFFF"
+  surface-raised: "#ECE9E3"
+  line: "#E2DED6"
+  line-strong: "#CBC6BC"
+  ink: "#111111"
+  ink-soft: "#4A4743"
+  ink-muted: "#6B6762"
+  accent: "#C8380B"
+  accent-hover: "#A82E08"
+  on-accent: "#FFFFFF"
+  night: "#0B0B0C"
+  night-surface: "#161617"
+  night-raised: "#222224"
+  night-line: "#2A2A2D"
+  night-ink: "#F4F2EE"
+  night-soft: "#B9B5AE"
+  night-muted: "#8F8B85"
+  night-accent: "#FF5A26"
+  heat-complete: accent (night-accent on night)
+  heat-partial: "#F4A58A" (night: "#8A3A1E")
+  heat-upcoming: line (night: night-raised)
+  heat-today: ink ring (night: night-ink ring)
 
 typography:
-  display:
-    fontFamily: "Space Grotesk, Inter, system-ui, sans-serif"
-    weights: [500, 600, 700]
   text:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
     weights: [400, 500, 600, 700]
-  h1:
-    fontFamily: display
-    fontSize: "clamp(34px, 6vw, 56px)"
+  mono:
+    fontFamily: "ui-monospace, SF Mono, JetBrains Mono, Menlo, Consolas, monospace"
+    use: ledger labels only, 11–13px, uppercase, +0.04–0.06em
+  hero:
+    fontSize: "clamp(46px, 8.4vw, 96px)"
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: -0.03em
-  h2:
-    fontFamily: display
-    fontSize: "clamp(28px, 4vw, 40px)"
+    letterSpacing: -0.048em
+  section-h2:
+    fontSize: "clamp(34px, 4.6vw, 56px)"
     fontWeight: 700
     lineHeight: 1.05
-    letterSpacing: -0.02em
-  h3:
-    fontFamily: display
-    fontSize: 21px
+    letterSpacing: -0.035em
+  tile-h3:
+    fontSize: "clamp(30px, 3.8vw, 46px)"
     fontWeight: 700
-    lineHeight: 1.19
-    letterSpacing: -0.01em
-  stat-number:
-    fontFamily: display
-    fontSize: 40px
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: -0.02em
-    color: accent
-  brand:
-    fontFamily: display
-    fontSize: 22px
-    fontWeight: 700
-    letterSpacing: -0.01em
+    letterSpacing: -0.035em
   lede:
-    fontFamily: text
-    fontSize: 24px
-    lineHeight: 1.5
+    fontSize: "clamp(19px, 2.2vw, 23px)"
+    lineHeight: 1.45
   body:
-    fontFamily: text
     fontSize: 17px
-    fontWeight: 400
     lineHeight: 1.55
-    letterSpacing: 0
-  caption:
-    fontFamily: text
-    fontSize: 14px
-    lineHeight: 1.43
-  fine-print:
-    fontFamily: text
+  eyebrow:
+    fontFamily: mono
     fontSize: 12px
-    lineHeight: 1.43
-  button:
-    fontFamily: text
-    fontSize: 16px
-    fontWeight: 600
+    textTransform: uppercase
+    prefix: '"// " in accent'
 
 rounded:
+  tile: 28px
   card: 20px
-  pill: 9999px
+  small: 12px
+  pill: 999px
 
 spacing:
-  band-y: 80px
-  band-y-mobile: 48px
-  card-padding: 28px
-  grid-gap: 24px
-  container: 980px
+  section-y: 112px
+  section-y-mobile: 80px
+  tile-padding: 64px 56px
+  grid-gap: 16px
+  container: 1080px
+  gutter: 24px (20px ≤760px)
 
 components:
-  button-primary:
-    background: accent
-    color: on-accent
-    radius: pill
-    padding: 13px 24px
-    hover: accent-hover background
-    active: scale(0.95)
-  button-ghost:
-    background: transparent
-    color: ink
-    border: 1px solid control-line
-    radius: pill
-    hover: border ink-muted
-  text-link:
-    color: accent
-    hover: accent-hover
-  site-header:
-    background: canvas
-    border-bottom: 1px solid hairline
-    links: nav-link, hover/current ink
-  card:
-    background: surface-card
-    border: 1px solid hairline
-    radius: card
-    padding: card-padding
-  band-raised:
-    background: surface-raised
-  band-dark:
-    background: surface-card
-    border-block: 1px solid hairline
-  input:
-    background: surface-card
-    border: 1px solid control-line
-    radius: pill
-    height: 44px
-  progress-bar:
-    track: track
-    fill: accent
-    fill-ours: ink
-    fill-none: bar-muted
-  footer:
-    background: surface-raised
-    border-top: 1px solid hairline
-    color: ink-muted
+  site-header: sticky, paper at 85% + backdrop blur, line bottom border, brand mark + links + ink "Download" pill
+  button-primary: accent fill, on-accent text, pill, 14px 26px; on night → night-accent fill, night text
+  button-ghost: transparent, ink text, 1px line-strong inset ring
+  button-link: accent text with "→" that nudges 3px on hover
+  tile: surface (or night / surface-raised), radius tile, 2 columns → 1 at ≤820px
+  ledger: night-surface card, night-line border, mono header row, big number, 75-cell grid, legend, mono stat footer
+  plan: surface (free) and ink (paid) cards, dashed rows with mono ✓
+  faq: native <details>, line-strong dividers, mono "+" rotates to "×"
+  footer: line top border, brand + links row, disclaimer, mono meta line
 ---
 
 # Hardline landing — design system
 
 ## Overview
 
-The site is a dark, text-first marketing page. Every page is plain HTML that
-should still read correctly through `curl`. The style keeps that text
-legible and puts emphasis in one place: the orange accent marks what to click
-and the numbers that matter. Everything else stays in greys.
+The site is a calm, light page in the colors of the app's default "ember"
+theme: warm paper, ink type, one ember-orange accent. Dark "night" tiles and
+bands give the page its rhythm. Precision comes from small ledger details:
+mono labels (`// KEY FEATURES`, `#01 · DAILY CHECKLIST`), numbered steps, and
+the 75-day grid shown as a log of an attempt. Voice and the reasoning behind
+each choice: [`docs/brand/brand-style.md`](docs/brand/brand-style.md).
 
-Where it lives:
+Every page is plain HTML that still reads correctly through `curl`. Product
+mocks are decorative HTML/CSS marked `aria-hidden`.
 
-- `site/styles.css`: the home pages (`/`, `/es/`)
-- `site/compare.css`: the compare pages
-- inline `<style>` in `site/calculator.html` and `site/es/calculator.html`
+## Where it lives
 
-Each page sets its own CSS variables. Some variable names are left over from
-the earlier Apple system (`--blue`, `--parchment`) and now hold the values
-below. Keep the values in sync when one changes.
+| File | Holds |
+|---|---|
+| `site/base.css` | the only place tokens are defined; fonts, type, header, buttons, footer, `.night` helper |
+| `site/styles.css` | the home pages (`/`, `/es/`): hero, tiles, steps, ledger, pricing, FAQ, CTA, product mocks |
+| `site/compare.css` | the compare pages |
+| inline `<style>` in both `calculator.html` | the calculator form and result |
+
+Page styles use the tokens from `base.css` and never redefine them. The header
+and footer markup is identical on all six pages (only the language and
+`aria-current` differ); change one, change all six.
 
 ## Colors
 
-### Accent
+- **Accent** is the only hue. Use it for primary buttons, links, ledger labels
+  and the numbers that matter. On night surfaces use `night-accent`.
+- **Paper** surfaces: `paper` (page), `surface` (white tiles, plans, table),
+  `surface-raised` (alternate tile).
+- **Night** surfaces: `night` (tiles, the "why" band, the final CTA, the
+  calculator result), `night-surface` (cards on night).
+- **Text**: `ink` / `ink-soft` / `ink-muted` on paper; `night-ink` /
+  `night-soft` / `night-muted` on night.
 
-- **Accent** `#FF6A2B`: primary buttons, text links, stat numbers, the
-  calculator's finish date, cost bars.
-- **Accent hover** `#FF8A57`: hover on links and primary buttons; also the
-  focus-ring color.
-- Text on an accent fill uses the canvas color `#0D0D0F`, not white.
-
-Use only one accent. Never add a second hue for emphasis. The one exception is
-the blue `#4DA3FF` the source mock uses for a water-progress bar inside a
-phone mock. The site has no such mock, so it is not part of this system.
-
-### Surfaces
-
-| Token | Hex | Use |
-|---|---|---|
-| canvas | `#0D0D0F` | page background, header |
-| surface-raised | `#121215` | alternating bands, footer |
-| surface-card | `#17171B` | cards, plan tiles, inputs, the dark proof band |
-
-### Text
-
-| Token | Hex | Use |
-|---|---|---|
-| ink | `#F4F4F5` | headings, body |
-| ink-soft | `#B4B4BC` | ledes, card body, band intros |
-| ink-muted | `#8E8E96` | notes, captions, footer, dates |
-| nav-link | `#C9C9CF` | header links (hover / current page → ink) |
-
-All text tokens pass WCAG AA on canvas and surface-card. ink-muted is about
-6:1 on canvas.
-
-### Lines
-
-- **hairline** `#26262C`: card borders, section dividers, bar tracks.
-- **control-line** `#3A3A42`: ghost-button and input borders.
+Contrast, checked 2026-12-17 (WCAG AA, 4.5:1 for text): every text token
+passes on every surface it is used on. The tightest pairs are `ink-muted` on
+`surface-raised` (4.63:1) and `accent` on `paper` (4.66:1). Re-run the check
+when a color changes.
 
 ## Typography
 
-### Font families
-
-- **Space Grotesk** (500–700) for headlines, the logo and stat numbers.
-- **Inter** (400–700) for everything else.
-
-Both are self-hosted as variable Latin subsets in `site/fonts/`, with the
-license in `site/fonts/OFL.txt`. The Latin subset covers English and Spanish.
-Google Fonts is not used, so the site makes no third-party font requests
-(README rules). `font-display: swap`.
-
-The font file has no weight below 400. Any `font-weight: 300` left in the CSS
-(ledes) renders at 400.
-
-### Hierarchy
-
-| Role | Family | Size | Weight | Line height | Tracking |
-|---|---|---|---|---|---|
-| h1 | Space Grotesk | clamp(34px, 6vw, 56px) | 700 | 1.0 | -0.03em |
-| h2 | Space Grotesk | clamp(28px, 4vw, 40px) | 700 | 1.05 | -0.02em |
-| h3 | Space Grotesk | 21px | 700 | 1.19 | -0.01em |
-| Stat number | Space Grotesk | 40px | 700 | 1.05 | -0.02em |
-| Brand | Space Grotesk | 22px | 700 | — | -0.01em |
-| Lede | Inter | 24px | 400 | 1.5 | 0 |
-| Body | Inter | 17px | 400 | 1.55 | 0 |
-| Button | Inter | 16px | 600 | — | 0 |
-| Caption | Inter | 14px | 400 | 1.43 | 0 |
-| Fine print | Inter | 12px | 400 | 1.43 | 0 |
-
-### Principles
-
-- Headlines get tight negative tracking, and the bigger the size, the tighter.
-  Body text keeps normal tracking.
-- Use weight 700 for display text. Use weight 600 for Inter labels (buttons,
-  `dt`, table headers).
-- Never set body text in Space Grotesk.
+- **Inter** for everything, self-hosted (`site/fonts/inter-latin.woff2`,
+  OFL). Headings are 700 with tight negative tracking; the bigger the size,
+  the tighter. Body text keeps normal tracking.
+- **System mono** for ledger labels only: uppercase, 11–13px, slightly
+  tracked. Never set a sentence in mono.
+- `site/fonts/space-grotesk-latin.woff2` is no longer referenced (it was the
+  version 1 display face).
 
 ## Layout
 
-- Container: 980px max (680px on the calculator), with 24px side padding
-  (20px on mobile).
-- Bands: 80px vertical padding (48px at ≤640px); the hero is 96px / 80px.
-- Bands alternate canvas and surface-raised. The proof band uses
-  surface-card with hairline borders above and below.
-- Grid gap: 24px. Feature cards use 3 columns, 2 at ≤834px and 1 at ≤640px.
+- Container 1080px (980px on compare, 720px on the calculator), 24px gutters.
+- Sections 112px vertical (80px ≤820px). Section heads are two columns: label
+  and h2 on the left, a one-paragraph intro on the right.
+- Feature tiles: two columns (copy + art), `--flip` puts the art first; a
+  `tile-pair` row holds two single-column tiles. All stack at ≤820px.
 
-## Elevation & depth
+## Product mocks
 
-Flat. No box-shadows and no gradients. Surfaces are told apart only by the
-small step between `#0D0D0F`, `#121215` and `#17171B` plus a 1px hairline.
+Built in `styles.css`, themed by `.mock-light`, `.mock-dark` or any `.night`
+ancestor through `--m-*` and `--heat-*` variables that mirror the app theme:
 
-## Shapes
+- `.phone > .screen`: iPhone frame and the Today screen (day, ring, stats,
+  task list)
+- `.grid75`: 75 cells (`.c` complete, `.p` partial, `.t` today, empty =
+  upcoming)
+- `.widget`, `.notif`, `.levels`, `.photos`
 
-- Cards and plan tiles: 20px radius.
-- Buttons, inputs and cost bars: pill (9999px).
-
-## Components
-
-### Header
-
-Canvas background with a hairline bottom border. The brand is in Space
-Grotesk 700. Links are 14px nav-link grey and turn ink on hover or on the
-current page.
-
-### Buttons
-
-- **Primary**: accent fill with canvas-colored text, 16px/600, padding
-  13px 24px, pill. Hover → accent-hover.
-- **Ghost**: transparent with ink text and a control-line border. Hover → the
-  border lightens to ink-muted.
-- Both shrink to `scale(0.95)` on `:active` (120ms ease-out). This is
-  switched off under `prefers-reduced-motion`.
-
-### Cards
-
-surface-card fill, hairline border, 20px radius, 28px padding. Titles are h3
-in Space Grotesk; body text is 14px ink-soft.
-
-### Inputs
-
-44px tall pill with a surface-card fill and control-line border. The page sets
-`color-scheme: dark` so native date pickers render dark.
-
-### Cost bars (compare)
-
-Track `#26262C`, fill accent. The Hardline row's fill is ink. "No price"
-rows use `#4A4A52`.
-
-### Footer
-
-surface-raised background with a hairline top border. Text is 12px
-ink-muted.
-
-## Do's and don'ts
-
-### Do
-
-- Keep every color on a token above.
-- Use the accent for actions and key numbers only.
-- Keep the focus ring visible: 2px solid, accent-hover color, 2px offset.
-
-### Don't
-
-- Add shadows, gradients or glows.
-- Use white `#ffffff` or pure black `#000000`. Use ink and canvas instead.
-- Load fonts from a third-party CDN.
-- Introduce a light theme without redoing the contrast checks.
-
-## Responsive behavior
-
-| Breakpoint | Change |
-|---|---|
-| ≤834px | feature cards go to 2 columns |
-| ≤640px | single column for cards, plans and stats; bands at 48px; lede at 21px |
-
-Touch targets: buttons and inputs are at least 44px tall.
+They are the only place with drop shadows. Keep their content consistent:
+Attempt 2 of 75 Hard, Day 23, 3 of 6 tasks done, day ends at 01:00.
 
 ## Motion
 
-Motion is limited to small CSS transitions:
+- Hero entrance: one 0.8s rise, staggered; that's all.
+- Hover: color 150ms, button press `scale(0.97)`, link arrow nudge.
+- FAQ "+" rotates; the calculator `<details>` expands.
+- `prefers-reduced-motion: reduce` switches off every transition and
+  animation (`base.css`).
 
-- color changes on hover, 150ms
-- button press scale, 120ms
-- skip-link slide-in, 150ms
-- calculator `<details>` expand, 200ms
+## Do's and don'ts
 
-All of these are disabled under `prefers-reduced-motion: reduce`.
+**Do**
+
+- Keep every color on a token.
+- Use mono labels to mark structure (eyebrows, numbering, stats).
+- Keep the focus ring: 2px solid accent, 3px offset.
+
+**Don't**
+
+- Add a second accent hue, gradients on chrome, or glows.
+- Use stock photography or people; show the product.
+- Load fonts from a third-party CDN.
+- Use "75 Hard" beyond factual references.

@@ -1,0 +1,310 @@
+/* Hardline — shared base for every page: fonts, tokens, type, header,
+   buttons, footer. Page styles (styles.css, compare.css, the calculator's
+   inline <style>) build on these tokens and never redefine them.
+   Style: "paper and ink" with ledger details — see DESIGN.md. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+
+  /* Paper (default surfaces) — the app's "ember" light theme */
+  --paper: #F4F2EE;
+  --surface: #FFFFFF;
+  --surface-raised: #ECE9E3;
+  --line: #E2DED6;
+  --line-strong: #CBC6BC;
+  --ink: #111111;
+  --ink-soft: #4A4743;
+  --ink-muted: #6B6762;
+  --accent: #C8380B;
+  --accent-hover: #A82E08;
+  --on-accent: #FFFFFF;
+
+  /* Night (dark tiles and bands) — the app's "ember" dark theme */
+  --night: #0B0B0C;
+  --night-surface: #161617;
+  --night-raised: #222224;
+  --night-line: #2A2A2D;
+  --night-ink: #F4F2EE;
+  --night-soft: #B9B5AE;
+  --night-muted: #8F8B85;
+  --night-accent: #FF5A26;
+
+  /* Type */
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Shape and space */
+  --radius-tile: 28px;
+  --radius-card: 20px;
+  --radius-sm: 12px;
+  --container: 1080px;
+  --gutter: 24px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p { margin: 0 0 16px; }
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Ledger label: mono, uppercase, with an accent "//" */
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 16px;
+}
+
+.eyebrow::before {
+  content: "// ";
+  color: var(--accent);
+}
+
+.night .eyebrow { color: var(--night-muted); }
+.night .eyebrow::before { color: var(--night-accent); }
+
+/* Skip link — slides in on focus; movement rides transform */
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 20;
+  transform: translateY(calc(-100% - 16px));
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: transform 0.15s ease-out;
+}
+
+.skip-link:focus { transform: translateY(0); color: var(--paper); }
+
+/* Header — translucent paper, sticky */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(244 242 238 / 0.85);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 56px;
+  font-size: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.brand:hover { color: var(--ink); }
+
+/* The mark: one filled cell of the 75-day grid */
+.brand-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3.5px var(--paper), 0 0 0 1.5px var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { color: var(--ink); }
+
+.nav-cta {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.12s ease-out;
+}
+
+.nav-cta:hover { background: #2A2A2A; color: var(--paper); }
+.nav-cta:active { transform: scale(0.97); }
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease-out;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); }
+
+.btn-ghost {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.btn-ghost:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-muted); }
+
+.btn-link { color: var(--accent); padding-inline: 6px; }
+.btn-link::after { content: "→"; transition: transform 0.15s ease; }
+.btn-link:hover::after { transform: translateX(3px); }
+
+.night .btn-primary { background: var(--night-accent); color: var(--night); }
+.night .btn-primary:hover { background: #FF7A4D; color: var(--night); }
+.night .btn-ghost { color: var(--night-ink); box-shadow: inset 0 0 0 1px #3A3A3F; }
+.night .btn-link { color: var(--night-accent); }
+
+/* Night band helper */
+
+.night {
+  background: var(--night);
+  color: var(--night-ink);
+}
+
+.night a:not(.btn) { color: var(--night-accent); }
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 56px 0 40px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.footer-links a { color: var(--ink-soft); text-decoration: none; }
+.footer-links a:hover { color: var(--ink); }
+
+.site-footer p { max-width: 80ch; margin: 0 0 10px; }
+
+.site-footer .meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  :root { --gutter: 20px; }
+  .site-nav { height: auto; flex-wrap: wrap; row-gap: 0; padding-top: 10px; }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 0 12px;
+    scrollbar-width: none;
+  }
+  .nav-links a { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:active, .nav-cta:active { transform: none; }
+}
