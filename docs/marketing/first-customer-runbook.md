@@ -95,6 +95,9 @@ repo · **[app repo]** = work in the app repo.
 ### Dec 22–23
 
 - **[owner]** Submit for review. Apple review buffer: 24–48 h.
+  Privacy-policy URL in App Privacy:
+  `https://hardlinetracker.com/privacy.html` (ES twin:
+  `https://hardlinetracker.com/es/privacy.html`).
 
 ### On Ready for Sale
 

@@ -109,15 +109,14 @@ covers all of them.
 ## 5. App Store Connect privacy-policy URL (owner)
 
 App Store Connect → the app → **App Privacy** → the privacy policy URL
-field requires a live web URL. Fill it with the site's root on the
-Vercel domain (`https://<project>.vercel.app/` works today) or the
-bought domain's `/` once section 3 is done.
+field requires a live web URL. Fill it with the served policy page:
+`https://hardlinetracker.com/privacy.html` (ES twin:
+`https://hardlinetracker.com/es/privacy.html`).
 
-The policy text already exists: `docs/privacy-policy.md` in the app
-repo (`75-hard-challenge`). Serving it as a dedicated page
-(`site/privacy.html`) is **optional follow-up** — the site does not
-ship it today; until then the URL field gets the domain root and the
-policy lives in the app's metadata/repo.
+The policy text comes from `docs/privacy-policy.md` in the app repo
+(`75-hard-challenge`), adapted to the served pages. If the pages are
+ever removed, the URL field can fall back to the domain root — but
+keep the pages: review expects a policy URL that is the policy.
 
 ## 6. Search Console + Bing/Brave submission (owner)
 

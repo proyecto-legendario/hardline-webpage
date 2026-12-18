@@ -24,6 +24,10 @@ challenge; the trademark belongs to 44Seven Media.
 - [Calculadora (Spanish)](https://hardlinetracker.com/es/calculator.html): The
   same finish-date calculator in Spanish — native copy, not a machine
   translation.
+- [Privacy policy](https://hardlinetracker.com/privacy.html): What Hardline
+  collects (nothing), what stays on the device, and how to delete your data.
+- [Política de privacidad (Spanish)](https://hardlinetracker.com/es/privacy.html):
+  The same privacy policy in Spanish — native copy, not a machine translation.
 
 ## Pricing
 
