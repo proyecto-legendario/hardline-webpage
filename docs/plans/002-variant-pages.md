@@ -44,7 +44,7 @@ inside the homepage FAQ.
 
 Branch `feat/002-variant-pages` (worktree `../hardline-webpage-002`).
 
-1. [ ] `site/75-soft.html` — EN: what 75 Soft is (the community
+1. [x] `site/75-soft.html` — EN: what 75 Soft is (the community
        variant's rules vs Hard: same structure, softer passes — 80 %
        task completion counts the day, no reset, from the app's D09
        preset), who it fits, how Hardline tracks it (free, one-time
@@ -52,7 +52,7 @@ Branch `feat/002-variant-pages` (worktree `../hardline-webpage-002`).
        FAQPage + SoftwareApplication schema pointing at the app, same
        paper-ink design system (`base.css`), OG/Twitter cards if plan
        001 has landed (else bare, plan 001's sweep adds them).
-2. [ ] `site/75-medium.html` — EN: same shape; Medium = 3 forgiven
+2. [x] `site/75-medium.html` — EN: same shape; Medium = 3 forgiven
        misses then a 7-day rollback, from the D09 preset.
 3. [ ] `site/es/75-soft.html` + `site/es/75-medium.html` — native
        Spanish, D06 standard.
