@@ -136,3 +136,11 @@ This is checklist item 4 of the "Get real numbers" section in
 [search-demand.md](./search-demand.md); once Search Console has data,
 start reading the Generative AI performance report with the monthly
 AI prompt check.
+
+## 7. Speed Insights — **enabled, nothing to do**
+
+Every page carries the Vercel Speed Insights script
+(`/_vercel/speed-insights/script.js`), the same cookieless pattern as
+Web Analytics. Real-user Core Web Vitals (LCP, CLS, INP, TTFB) show up
+in the Vercel dashboard: project `hardline-webpage` → **Speed
+Insights** tab. Data populates as visitors arrive — days, not minutes.
