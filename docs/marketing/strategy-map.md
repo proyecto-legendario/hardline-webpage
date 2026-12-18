@@ -96,7 +96,7 @@ gantt
 | Channel            | Role                        | Cost            | Effort              |
 | ------------------ | --------------------------- | --------------- | ------------------- |
 | ASO                | every surface feeds it      | free            | one focused pass    |
-| Landing + llms.txt | **shipped** — live at `https://hardline-webpage.vercel.app` (domains purchased Dec 17, 2026: `hardline75.com` canonical, `hardlinetracker.com` 301 — DNS attach pending, see [`hosting.md`](./hosting.md)); repo: [`hardline-webpage`](https://github.com/proyecto-legendario/hardline-webpage); Vercel Web Analytics live | ~free (Vercel hobby) | biggest build unit — done |
+| Landing + llms.txt | **shipped** — live at `https://hardline-webpage.vercel.app` (domains purchased Dec 17, 2026: `hardlinetracker.com` canonical, `hardline75.com` 301 — DNS attach pending, see [`hosting.md`](./hosting.md)); repo: [`hardline-webpage`](https://github.com/proyecto-legendario/hardline-webpage); Vercel Web Analytics live | ~free (Vercel hobby) | biggest build unit — done |
 | Apple Search Ads   | the only paid channel       | $20–30/day      | low, after keywords |
 | r/75HARD           | AI corpus + direct installs | free            | 20 min/week floor   |
 | AI-answer presence | cited → recommended         | free            | monthly check       |
@@ -187,11 +187,11 @@ conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
    an app update.
 2. ASA daily budget for the peak window.
 3. Landing domain — **decided and purchased Dec 17, 2026**:
-   `hardline75.com` (canonical, $11.90/yr) and `hardlinetracker.com`
+   `hardlinetracker.com` (canonical, $11.90/yr) and `hardline75.com`
    (301 → canonical, $11.90/yr). Vercel-verified pricing; both live in
    the owner's account. Remaining owner steps in
    [`hosting.md`](./hosting.md): DNS attach, redirect, Search Console —
-   the site was built with `hardline75.com` placeholders, so no
+   the site was built with `hardlinetracker.com` placeholders, so no
    `site/` swap is needed. Skipped: `hardline.fit` (TLD not carried by
    the Vercel check; third-priority brand alt — registrar check only if
    wanted later) and `75daychallenge.io` (free but $66.70/yr renewal —

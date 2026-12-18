@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hardline75.com/sitemap.xml
+Sitemap: https://hardlinetracker.com/sitemap.xml

@@ -174,6 +174,6 @@ rate ("cited 3/5"). One run is an anecdote, not a measurement.
    [`https://hardline-webpage.vercel.app`](https://hardline-webpage.vercel.app)**
    — add the property (URL-prefix type works for a *.vercel.app host), submit
    `https://hardline-webpage.vercel.app/sitemap.xml`. **Domains purchased
-   Dec 17, 2026** — once `hardline75.com` is attached
+   Dec 17, 2026** — once `hardlinetracker.com` is attached
    ([`hosting.md`](./hosting.md) section 3), add the domain property and
    resubmit the sitemap at the new host.

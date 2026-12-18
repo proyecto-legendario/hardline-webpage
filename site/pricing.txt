@@ -21,9 +21,8 @@ free_forever:
 unlock:
   type: one-time non-consumable purchase
   gates: sharing the progress grid (all grid designs); photo and milestone cards stay free
-  price_usd: 10.00
-  price_mxn: 200.00
+  price_usd: 9.99
   price_note: set in App Store Connect; other storefronts show Apple's local equivalent
-  currency: USD (MXN in Mexico)
+  currency: USD
 
 disclaimer: Hardline is not affiliated with the 75 Hard challenge or with Andy Frisella / 44Seven Media.

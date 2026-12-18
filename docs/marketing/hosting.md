@@ -29,8 +29,8 @@ Purchased (Vercel-verified pricing):
 
 | Domain                | Role                          | Cost               |
 | --------------------- | ----------------------------- | ------------------ |
-| `hardline75.com`      | **canonical**                 | $11.90/yr paid     |
-| `hardlinetracker.com` | 301 → canonical (SEO variant) | $11.90/yr paid     |
+| `hardlinetracker.com` | **canonical**                 | $11.90/yr paid     |
+| `hardline75.com`      | 301 → canonical (SEO variant) | $11.90/yr paid     |
 
 Skipped: `hardline.fit` (not carried by the Vercel check; only worth a
 registrar lookup if the brand alt matters later) and
@@ -48,56 +48,56 @@ Two standing cautions:
 
 ## 3. DNS attach at Vercel — **domains attached Dec 17, 2026; DNS pending**
 
-Done via CLI Dec 17, 2026: `hardline75.com`, `www.hardline75.com`, and
-`hardlinetracker.com` (redirect, 301 → `hardline75.com`) are all attached
-to project `hardline-webpage`. **Registrar: Squarespace** — the remaining
-work is DNS records (or a nameserver swap) in the Squarespace panel; both
-domains currently still point at Squarespace's parked pages.
+Done via CLI Dec 17, 2026: `hardlinetracker.com` and
+`www.hardlinetracker.com` are attached to project `hardline-webpage` as
+the production domains, and `hardline75.com` + `www.hardline75.com`
+redirect to `hardlinetracker.com` with a **301** (owner call, Dec 17:
+the tracker domain is canonical — "75 hard tracker" is the noun
+searchers type). **Registrar: Squarespace** — the remaining work is DNS
+records (or a nameserver swap) in the Squarespace panel; both domains
+currently still point at Squarespace's parked pages.
 
-Vercel returned these exact records Dec 17 (rank-1 recommendation; if the
-dashboard shows different values later, the dashboard wins):
+Vercel returned these exact records Dec 17 (rank-1 recommendation; if
+the dashboard shows different values later, the dashboard wins):
 
-| Domain                | Record         | Name | Value                                  |
-| --------------------- | -------------- | ---- | -------------------------------------- |
-| `hardline75.com`      | `A`            | `@`  | `216.198.79.1`                         |
-| `hardline75.com`      | `A`            | `@`  | `64.29.17.1`                           |
-| `hardline75.com`      | `CNAME`        | `www`| `c10c9a0a3907b6ff.vercel-dns-017.com.`  |
-| `hardlinetracker.com` | `A`            | `@`  | `216.198.79.1`                         |
-| `hardlinetracker.com` | `A`            | `@`  | `64.29.17.1`                           |
+| Domain                    | Record  | Name  | Value                                  |
+| ------------------------- | ------- | ----- | -------------------------------------- |
+| `hardlinetracker.com`     | `A`     | `@`   | `216.198.79.1`                          |
+| `hardlinetracker.com`     | `A`     | `@`   | `64.29.17.1`                           |
+| `www.hardlinetracker.com` | `CNAME` | `www` | `c10c9a0a3907b6ff.vercel-dns-017.com.`  |
+| `hardline75.com`          | `A`     | `@`   | `216.198.79.1`                          |
+| `hardline75.com`          | `A`     | `@`   | `64.29.17.1`                           |
+| `www.hardline75.com`      | `CNAME` | `www` | `c10c9a0a3907b6ff.vercel-dns-017.com.`  |
 
 - Delete Squarespace's parked `A` records first (`198.49.23.144`,
   `198.49.23.145`, `198.185.159.144`, `198.185.159.145`) or they will
   conflict with the ones above.
-- `hardlinetracker.com` gets no `www` CNAME: the apex serves the 301
-  itself once traffic reaches Vercel.
-- **Alternative (one step instead of five):** change both domains'
+- The redirect domains get real records too — a 301 only fires once
+  traffic actually reaches Vercel.
+- **Alternative (one step instead of six):** change both domains'
   nameservers at Squarespace to `ns1.vercel-dns.com` /
-  `ns2.vercel-dns.com` — Vercel then manages the zone and serves
-  everything, including `www`. Pick this if the domains have no other
-  DNS uses.
+  `ns2.vercel-dns.com` — Vercel then manages both zones and serves
+  everything, including both `www`s. Pick this if the domains have no
+  other DNS uses.
 - After applying either path, verify:
-  `vercel domains verify hardline75.com` and
-  `vercel domains verify hardlinetracker.com` (or re-check in the
+  `vercel domains verify hardlinetracker.com` and
+  `vercel domains verify hardline75.com` (or re-check in the
   dashboard). Vercel issues the certificate automatically once the
   records answer.
 
-If adding records manually: in the Vercel dashboard, project
-`hardline-webpage` → **Settings → Domains** shows the same values — use
-what the dashboard displays. The historical apex IP `76.76.21.21` is the
-rank-2 fallback, not the first choice.
-
-Sanity check: `curl -I https://hardlinetracker.com` should answer
-`301` with `location: https://hardline75.com/`, and
-`curl -I https://www.hardline75.com` should answer `301` to the apex.
+Sanity check once DNS answers: `curl -I https://hardline75.com` should
+answer `301` with `location: https://hardlinetracker.com/`, and
+`curl -I https://www.hardlinetracker.com` should answer `301` to the
+apex.
 
 ## 4. Canonical + hreflang swap in `site/` — **not needed**
 
-The site was written with `https://hardline75.com` placeholders, and
-`hardline75.com` is the purchased canonical — so no replacement is
+The site was written with `https://hardlinetracker.com` placeholders, and
+`hardlinetracker.com` is the purchased canonical — so no replacement is
 needed. Sanity-check once the domain resolves:
 
 ```bash
-curl -s https://hardline75.com/ | grep -o 'hardline75.com' | head -1
+curl -s https://hardlinetracker.com/ | grep -o 'hardlinetracker.com' | head -1
 ```
 
 Every canonical, hreflang and JSON-LD `@id`/`url` in `index.html`,
@@ -124,9 +124,9 @@ policy lives in the app's metadata/repo.
 After the domain resolves:
 
 1. Add a property at <https://search.google.com/search-console>
-   (domain property on `hardline75.com` — verify via the registrar's
+   (domain property on `hardlinetracker.com` — verify via the registrar's
    DNS TXT record).
-2. Submit `https://hardline75.com/sitemap.xml` under **Sitemaps**.
+2. Submit `https://hardlinetracker.com/sitemap.xml` under **Sitemaps**.
 3. Submit the same sitemap to **Bing Webmaster Tools**
    (<https://www.bing.com/webmasters>) and index it into **Brave
    Search** (<https://search.brave.com/help/publishers-creators>):
