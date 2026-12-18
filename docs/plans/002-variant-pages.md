@@ -1,6 +1,6 @@
 ---
 plan: 002-variant-pages
-status: proposed
+status: in-progress
 created: 2026-12-18
 scope: dedicated 75 Soft and 75 Medium landing pages (EN + ES) targeting the measured variant search demand; independent of plan 001
 ---
