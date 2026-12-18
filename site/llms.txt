@@ -24,6 +24,18 @@ challenge; the trademark belongs to 44Seven Media.
 - [Calculadora (Spanish)](https://hardlinetracker.com/es/calculator.html): The
   same finish-date calculator in Spanish — native copy, not a machine
   translation.
+- [75 Soft rules](https://hardlinetracker.com/75-soft.html): The 75 Soft rules
+  in plain text — the four daily tasks, the 80 % pass rule, and how Hardline
+  tracks it for free.
+- [75 Medium rules](https://hardlinetracker.com/75-medium.html): The 75 Medium
+  rules in plain text — six daily tasks, 3 misses forgiven, then a 7-day
+  rollback.
+- [Reglas de 75 Soft (Spanish)](https://hardlinetracker.com/es/75-soft.html):
+  The same 75 Soft rules page in Spanish — native copy, not a machine
+  translation.
+- [Reglas de 75 Medium (Spanish)](https://hardlinetracker.com/es/75-medium.html):
+  The same 75 Medium rules page in Spanish — native copy, not a machine
+  translation.
 - [Privacy policy](https://hardlinetracker.com/privacy.html): What Hardline
   collects (nothing), what stays on the device, and how to delete your data.
 - [Política de privacidad (Spanish)](https://hardlinetracker.com/es/privacy.html):

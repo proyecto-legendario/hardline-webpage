@@ -136,7 +136,7 @@ Hard's volume, and the app ships both as first-class challenges.
 | Tier             | Terms                                                                          | Served by                 |
 | ---------------- | ------------------------------------------------------------------------------ | ------------------------- |
 | Direct           | `75 hard` · `75hard` · `75 hard app` · `75 hard challenge` · `75 hard tracker` | ASO, ASA exact            |
-| Variants         | `75 soft` · `75 medium` · `75 soft challenge` · `75 day challenge`             | ASO, ASA                  |
+| Variants         | `75 soft` · `75 medium` · `75 soft challenge` · `75 day challenge`             | ASO, ASA, landing variant pages (`75-soft.html`, `75-medium.html`) |
 | Creator          | `andy frisella`                                                                | ASA                       |
 | Competitor terms | `reset75` · `pure 75` · `her 75` · `75 hard official`                          | ASA conquesting           |
 | Free-intent      | `75 hard free` · `75 hard app free`                                            | ASA (trial answers it)    |
