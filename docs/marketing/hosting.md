@@ -46,30 +46,45 @@ Two standing cautions:
   Media and a matching domain is UDRP bait. Factual references in copy
   are fine; the domain is not.
 
-## 3. DNS attach at Vercel (owner)
+## 3. DNS attach at Vercel — **domains attached Dec 17, 2026; DNS pending**
 
-In the Vercel dashboard, project `hardline-webpage` → **Settings →
-Domains** → add `hardline75.com`, then add `www.hardline75.com`.
-Vercel walks through the records and **shows the exact values to copy —
-use what the dashboard displays, not the numbers below** (Vercel's
-anycast IP has been stable but is not contractual). The usual shape:
+Done via CLI Dec 17, 2026: `hardline75.com`, `www.hardline75.com`, and
+`hardlinetracker.com` (redirect, 301 → `hardline75.com`) are all attached
+to project `hardline-webpage`. **Registrar: Squarespace** — the remaining
+work is DNS records (or a nameserver swap) in the Squarespace panel; both
+domains currently still point at Squarespace's parked pages.
 
-- Apex: an `A` record pointing at Vercel's apex IP — historically
-  `76.76.21.21`.
-- `www`: a `CNAME` record pointing at Vercel (`cname.vercel-dns.com`).
+Vercel returned these exact records Dec 17 (rank-1 recommendation; if the
+dashboard shows different values later, the dashboard wins):
 
-Copy the records into the registrar's DNS panel, save, and wait
-(minutes to a couple of hours). Vercel marks the domain valid and
-issues its certificate automatically.
+| Domain                | Record         | Name | Value                                  |
+| --------------------- | -------------- | ---- | -------------------------------------- |
+| `hardline75.com`      | `A`            | `@`  | `216.198.79.1`                         |
+| `hardline75.com`      | `A`            | `@`  | `64.29.17.1`                           |
+| `hardline75.com`      | `CNAME`        | `www`| `c10c9a0a3907b6ff.vercel-dns-017.com.`  |
+| `hardlinetracker.com` | `A`            | `@`  | `216.198.79.1`                         |
+| `hardlinetracker.com` | `A`            | `@`  | `64.29.17.1`                           |
 
-**Redirect variants:** in the same Domains panel, add
-`hardlinetracker.com` (and each optional domain bought) to the project
-and set it to **redirect to `hardline75.com`** with a **301 (Moved
-Permanently)** — Vercel asks redirect vs. add per domain; pick
-redirect and the 301 option, not 302. Do this after the canonical is
-attached so the redirect target is live. If the canonical ends up
-being something other than `hardline75.com`, redirect to that instead
-and apply section 4 accordingly.
+- Delete Squarespace's parked `A` records first (`198.49.23.144`,
+  `198.49.23.145`, `198.185.159.144`, `198.185.159.145`) or they will
+  conflict with the ones above.
+- `hardlinetracker.com` gets no `www` CNAME: the apex serves the 301
+  itself once traffic reaches Vercel.
+- **Alternative (one step instead of five):** change both domains'
+  nameservers at Squarespace to `ns1.vercel-dns.com` /
+  `ns2.vercel-dns.com` — Vercel then manages the zone and serves
+  everything, including `www`. Pick this if the domains have no other
+  DNS uses.
+- After applying either path, verify:
+  `vercel domains verify hardline75.com` and
+  `vercel domains verify hardlinetracker.com` (or re-check in the
+  dashboard). Vercel issues the certificate automatically once the
+  records answer.
+
+If adding records manually: in the Vercel dashboard, project
+`hardline-webpage` → **Settings → Domains** shows the same values — use
+what the dashboard displays. The historical apex IP `76.76.21.21` is the
+rank-2 fallback, not the first choice.
 
 Sanity check: `curl -I https://hardlinetracker.com` should answer
 `301` with `location: https://hardline75.com/`, and
