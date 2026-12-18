@@ -141,6 +141,9 @@ conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
 - **Gate:** if unlock revenue < ASA spend across a full January–February
   cohort (~500 installs), cut spend and lean on ASO + organic + AI
   surfaces. Do not scale a losing number into the March decay.
+- The pull and the math are scripted: [`reports.md`](./reports.md) defines
+  the export files (`docs/marketing/data/apple/`), the owner key setup and
+  the gate computation the `market` subagent runs.
 - Unlock price is an owner decision ($9.99–$14.99 suggested): the free
   app changes the anchor — the unlock competes against "one month of the
   official app" ($4.99), not against $39.99/year. The considerations
@@ -168,8 +171,8 @@ conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
 | Metric                      | Target / check                      |
 | --------------------------- | ----------------------------------- |
 | Installs in Dec 26 – Jan 15 | the season's main harvest           |
-| Install → unlock conversion | measured per cohort, feeds the gate |
-| ASA CPI vs gate             | kill / scale at Jan 15              |
+| Install → unlock conversion | measured per cohort via [`reports.md`](./reports.md), feeds the gate |
+| ASA CPI vs gate             | kill / scale at Jan 15 — gate math in [`reports.md`](./reports.md) |
 | AI shortlist rate (monthly) | 10–15 prompts × 3–5 runs            |
 | Landing pageviews (Vercel Web Analytics) | monthly read alongside the AI-prompt check; hobby event cap — truncated beyond, accept |
 | App Store rating            | honest reviews only, never fake     |

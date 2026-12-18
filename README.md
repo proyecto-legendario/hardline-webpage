@@ -19,6 +19,12 @@ packages, and the static landing site live here.
   [`strategy-map.md`](./docs/marketing/strategy-map.md) (channels, money
   model, runway) and [`search-demand.md`](./docs/marketing/search-demand.md)
   (measured demand, keyword tiers), plus raw trend exports in `data/`.
+- `apple/` — export scripts for the Apple APIs plus the gate math:
+  `apple:asa-export` / `apple:asc-export` / `apple:gate`; report files and
+  the key setup live in
+  [`docs/marketing/reports.md`](./docs/marketing/reports.md).
+- `.opencode/` — the repo's agent config; defines the `market` subagent
+  (read-only Apple data pulls, gate math, KPI drafts).
 - `.agents/product-marketing.md` — the product-marketing context doc;
   every other deliverable reads it.
 - `docs/plans/` — numbered plans for this repo, same conventions as the

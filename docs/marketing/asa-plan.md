@@ -135,7 +135,8 @@ days after install. Weekly ROAS reads are meaningless.
 ## Measurement
 
 No third-party attribution exists (the app itself is analytics-free, D10).
-Truth comes from two reports the owner exports into this repo:
+Truth comes from two reports pulled by the export scripts in
+[`reports.md`](./reports.md) (owner keys, agent-run):
 
 1. **App Store Connect ASA search-term report** — popularity, taps, CPI
    per keyword.

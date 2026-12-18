@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "agents": {
+    "market": {
+      "description": "Weekly Apple ads read: ASA/ASC exports, breakeven gate math, kill/scale draft, KPI update, monthly AI-prompt check",
+      "mode": "subagent",
+      // Paid fallback: "opencode-go/glm-5.3-flash#high"
+      // Decision-day (Jan 15 kill/scale money read): "opencode-go/gpt-6-luna#high"
+      "model": "opencode-go/hy4-flash-free#high",
+      "steps": 12,
+      "system": "{file:prompts/market.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "docs/marketing/**", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "npm run apple:*", "effect": "allow" },
+        { "action": "shell", "resource": "git diff*", "effect": "allow" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "read", "resource": "*.env.example", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "deny" }
+      ]
+    }
+  }
+}
