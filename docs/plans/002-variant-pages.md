@@ -1,6 +1,6 @@
 ---
 plan: 002-variant-pages
-status: in-progress
+status: done
 created: 2026-12-18
 scope: dedicated 75 Soft and 75 Medium landing pages (EN + ES) targeting the measured variant search demand; independent of plan 001
 ---
@@ -54,17 +54,17 @@ Branch `feat/002-variant-pages` (worktree `../hardline-webpage-002`).
        001 has landed (else bare, plan 001's sweep adds them).
 2. [x] `site/75-medium.html` — EN: same shape; Medium = 3 forgiven
        misses then a 7-day rollback, from the D09 preset.
-3. [ ] `site/es/75-soft.html` + `site/es/75-medium.html` — native
+3. [x] `site/es/75-soft.html` + `site/es/75-medium.html` — native
        Spanish, D06 standard.
-4. [ ] `site/sitemap.xml` +4 URLs; `site/llms.txt` +4 page entries;
+4. [x] `site/sitemap.xml` +4 URLs; `site/llms.txt` +4 page entries;
        footer links on all pages; homepage FAQ answers link to the
        dedicated pages.
-5. [ ] `docs/marketing/search-demand.md`: keyword-tier table notes the
+5. [x] `docs/marketing/search-demand.md`: keyword-tier table notes the
        pages serving the Variants tier.
-6. [ ] Living docs refresh, same commit: `strategy-map.md` channels
+6. [x] Living docs refresh, same commit: `strategy-map.md` channels
        table row for the landing gains the variant pages;
        `search-demand.md` as in item 5.
-7. [ ] Deploy verification: 200 + canonical + hreflang on all four new
+7. [x] Deploy verification: 200 + canonical + hreflang on all four new
        URLs.
 
 ## Planned parallel split (after approval)
