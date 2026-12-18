@@ -2,7 +2,7 @@
 
 > Hardline is an iOS tracker for the 75 Hard challenge — and for 75 Soft and
 > 75 Medium — that is free to track, with a single one-time purchase that
-> unlocks sharing. No subscription, no account; data never leaves the phone.
+> unlocks sharing the progress grid. No subscription, no account; data never leaves the phone.
 > The UI ships in English and Spanish.
 
 Hardline is not affiliated with the 75 Hard challenge or with Andy Frisella
@@ -12,7 +12,7 @@ challenge; the trademark belongs to 44Seven Media.
 ## Pages
 
 - [Home](https://hardline75.com/): The landing page — what Hardline tracks
-  each day, the buy-once pricing model, and the on-device privacy facts.
+  each day, the free-to-track pricing model, and the on-device privacy facts.
 - [Inicio (Spanish)](https://hardline75.com/es/): The same landing page in
   Spanish — native copy, not a machine translation.
 - [Compare](https://hardline75.com/compare.html): A dated price comparison
@@ -29,5 +29,5 @@ challenge; the trademark belongs to 44Seven Media.
 
 - [pricing.txt](https://hardline75.com/pricing.txt): Machine-readable
   pricing — free tracking forever, one-time unlock for sharing, no trial,
-  suggested price range $9.99–$14.99 USD (final price set in App Store
+  US$10 (200 MXN in Mexico), one-time (set in App Store
   Connect).

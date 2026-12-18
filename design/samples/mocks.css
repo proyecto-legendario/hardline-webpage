@@ -1,0 +1,264 @@
+/* Shared product mocks for the brand-style samples: iPhone frame, Today
+   screen, 75-day grid, small widget. Pure CSS; each direction themes them
+   through the --m-* variables. States mirror the app's heat* tokens
+   (75-hard-challenge/src/theme/presets.ts). */
+
+.phone {
+  --m-radius: 46px;
+  position: relative;
+  width: 300px;
+  aspect-ratio: 9 / 19.5;
+  border-radius: var(--m-radius);
+  padding: 11px;
+  background: var(--m-frame, #1c1c1e);
+  box-shadow: inset 0 0 0 1px var(--m-frame-line, #3a3a3c);
+  flex: none;
+}
+
+.phone__screen {
+  position: relative;
+  height: 100%;
+  border-radius: calc(var(--m-radius) - 11px);
+  overflow: hidden;
+  background: var(--m-bg);
+  color: var(--m-text);
+  font-family: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  padding: 54px 18px 18px;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.phone__island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  translate: -50% 0;
+  width: 92px;
+  height: 27px;
+  border-radius: 999px;
+  background: #000;
+}
+
+.phone__status {
+  position: absolute;
+  top: 15px;
+  left: 30px;
+  right: 26px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Today screen */
+
+.today__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+  margin: 0 0 6px;
+}
+
+.today__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.today__day {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0;
+}
+
+.today__day small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--m-muted);
+  margin-top: 4px;
+}
+
+.ring {
+  --p: 60;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: conic-gradient(var(--m-accent) calc(var(--p) * 1%), var(--m-track) 0);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.ring::before {
+  content: attr(data-label);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--m-bg);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.today__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.today__stat {
+  background: var(--m-surface);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 9px;
+  color: var(--m-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.today__stat b {
+  display: block;
+  font-size: 18px;
+  color: var(--m-text);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--m-surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.task__box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--m-border-strong);
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.task--done .task__box {
+  background: var(--m-accent);
+  border-color: var(--m-accent);
+}
+
+.task--done .task__box::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: 2px solid var(--m-on-accent);
+  border-top: 0;
+  border-right: 0;
+  rotate: -45deg;
+  translate: 0 -1px;
+}
+
+.task--done .task__name { color: var(--m-muted); }
+
+.task__meta {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--m-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.task__bar {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  margin-top: 5px;
+  background: var(--m-track);
+  overflow: hidden;
+}
+
+.task__bar i {
+  display: block;
+  height: 100%;
+  width: var(--w, 50%);
+  background: var(--m-accent);
+}
+
+.task__body { flex: 1; }
+
+/* 75-day grid */
+
+.grid75 {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: var(--g-gap, 5px);
+  width: 100%;
+}
+
+.grid75 span {
+  aspect-ratio: 1;
+  border-radius: var(--g-radius, 4px);
+  background: var(--heat-upcoming);
+}
+
+.grid75 .c { background: var(--heat-complete); }
+.grid75 .p { background: var(--heat-partial); }
+.grid75 .m { background: var(--heat-missed); }
+.grid75 .t { background: transparent; box-shadow: inset 0 0 0 2px var(--heat-today); }
+
+/* Small widget */
+
+.widget {
+  width: 158px;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: var(--m-bg);
+  color: var(--m-text);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  box-shadow: inset 0 0 0 1px var(--m-border);
+}
+
+.widget__day {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.widget__label {
+  font-size: 11px;
+  color: var(--m-muted);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rise-2 { animation-delay: 0.08s; }
+  .rise-3 { animation-delay: 0.16s; }
+  @keyframes rise { from { opacity: 0; translate: 0 14px; } }
+}

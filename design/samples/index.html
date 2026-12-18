@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hardline · tres direcciones de estilo</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #e9e9ea; color: #111; }
+  header { padding: 20px 24px 8px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  header p { margin: 0; color: #555; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 16px 24px 24px; }
+  figure { margin: 0; }
+  figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  figcaption b { font-size: 16px; }
+  figcaption a { color: #C8380B; }
+  .frame { position: relative; height: 82vh; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgb(0 0 0 / .08), 0 8px 24px rgb(0 0 0 / .08); }
+  /* Render each sample at desktop width, scaled to the column. */
+  iframe { position: absolute; top: 0; left: 0; width: 1280px; height: calc(82vh / var(--s)); border: 0; transform: scale(var(--s)); transform-origin: 0 0; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hardline: tres direcciones de estilo</h1>
+  <p>Mismo contenido (feature brief), tres estilos. Abre cada una a pantalla completa para hacer scroll y verla en móvil.</p>
+</header>
+<div class="grid">
+  <figure><figcaption><b>A · Papel y tinta</b><a href="a-paper.html" target="_blank">Abrir ↗</a></figcaption><div class="frame"><iframe src="a-paper.html" title="Muestra A"></iframe></div></figure>
+  <figure><figcaption><b>B · Libro de registro</b><a href="b-ledger.html" target="_blank">Abrir ↗</a></figcaption><div class="frame"><iframe src="b-ledger.html" title="Muestra B"></iframe></div></figure>
+  <figure><figcaption><b>C · Mono atlético</b><a href="c-mono.html" target="_blank">Abrir ↗</a></figcaption><div class="frame"><iframe src="c-mono.html" title="Muestra C"></iframe></div></figure>
+</div>
+<script>
+  // Scale the 1280px-wide iframes to fit each column.
+  function fit() {
+    document.querySelectorAll('.frame').forEach(function (f) {
+      f.style.setProperty('--s', (f.clientWidth / 1280).toFixed(4));
+    });
+  }
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

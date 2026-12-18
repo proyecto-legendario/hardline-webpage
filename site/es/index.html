@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hardline — el rastreador de 75 Hard que compras una vez (iOS, sin suscripción)</title>
-  <meta name="description" content="Hardline es un rastreador de 75 Hard para iOS: cada tarea diaria, presets de dificultad Hard/Medium/Soft, cierre de día personalizado, intentos archivados y datos en el dispositivo. Rastrear es gratis para siempre; un solo pago desbloquea lo compartible. En inglés y español.">
+  <title>Hardline — el tracker de 75 Hard para iPhone. Gratis, sin suscripción, sin cuenta.</title>
+  <meta name="description" content="Hardline es un tracker para iPhone de 75 Hard y retos parecidos: checklist diario, reglas Hard/Medium/Soft, fin de día a tu medida, recordatorios, fotos de progreso, widgets y Apple Health. Gratis para siempre, sin cuenta y con tus datos en tu teléfono. Un pago único opcional para compartir tu cuadrícula de progreso. En español e inglés.">
+  <meta name="theme-color" content="#F4F2EE">
   <link rel="canonical" href="https://hardline75.com/es/">
   <link rel="alternate" hreflang="en" href="https://hardline75.com/">
   <link rel="alternate" hreflang="es" href="https://hardline75.com/es/">
   <link rel="alternate" hreflang="x-default" href="https://hardline75.com/">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../styles.css">
   <script type="application/ld+json">
   {
@@ -26,85 +29,50 @@
         "@id": "https://hardline75.com/#app",
         "name": "Hardline",
         "applicationCategory": "HealthApplication",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS 16.4 o posterior",
         "url": "https://hardline75.com/es/",
-        "description": "Rastreador de 75 Hard para iOS: cada tarea diaria, presets de dificultad Hard/Medium/Soft, cierre de día personalizado, intentos archivados y datos en el dispositivo. Rastrear es gratis para siempre; un solo pago desbloquea lo compartible. En inglés y español.",
+        "description": "Tracker para iPhone de 75 Hard y retos parecidos: checklist diario, reglas Hard/Medium/Soft, fin de día a tu medida, recordatorios, fotos de progreso, widgets y Apple Health. Gratis para siempre, sin cuenta, datos en el dispositivo. Un pago único opcional desbloquea compartir la cuadrícula de progreso. En español e inglés.",
         "inLanguage": "es",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-17",
         "publisher": { "@id": "https://hardline75.com/#org" },
         "offers": [
           {
             "@type": "Offer",
-            "name": "Rastreo gratis",
+            "name": "Seguimiento gratis",
             "price": "0",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock"
           },
           {
             "@type": "Offer",
-            "name": "Desbloqueo único (compartir)",
+            "name": "Desbloqueo de por vida (compartir la cuadrícula de progreso)",
             "category": "one-time",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "minPrice": 9.99,
-              "maxPrice": 14.99,
-              "priceCurrency": "USD"
-            }
+            "price": "10.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Desbloqueo de por vida (compartir la cuadrícula de progreso), México",
+            "category": "one-time",
+            "price": "200.00",
+            "priceCurrency": "MXN",
+            "eligibleRegion": { "@type": "Country", "name": "MX" }
           }
         ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Es gratis Hardline?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Rastrear es gratis para siempre: cada día del reto de 75 días, tu historial, los widgets y la exportación e importación. Compartir —tarjetas de foto de progreso, de hitos y de cuadrícula— se desbloquea con un solo pago, fijado en App Store Connect con un rango sugerido de $9.99–$14.99. Sin suscripción, sin período de prueba."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Necesito una cuenta?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Hardline no tiene cuenta, ni servidor, ni analítica. La única conexión que hace es la compra. Tus datos nunca salen de tu teléfono."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué pasa si fallo un día?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "En el preset Hard —el predeterminado para 75 Hard— cualquier fallo reinicia el reto en el Día 1. Cada intento anterior queda archivado, nunca eliminado, así que reiniciar conserva tu historial. Los presets Medium (3 fallos de gracia, retrocede 7 días) y Soft (80% de días aprobados) suavizan la regla si ese es el reto que elegiste."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Puedo elegir cuándo termina mi día?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. Eliges tu cierre de día entre las 21:00 y las 06:00, medianoche por defecto, para que una noche larga o un turno nocturno cuenten en el día que les corresponde."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Funciona Hardline sin conexión?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. El rastreo corre por completo en tu dispositivo; el reto en sí no necesita conexión."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Es Hardline la app oficial de 75 Hard?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Hardline es un rastreador independiente. No está afiliado a Andy Frisella ni a 44Seven Media, ni cuenta con su respaldo, y «75 hard» se usa aquí solo como referencia factual al reto."
-            }
-          }
+          { "@type": "Question", "name": "¿Es una suscripción?", "acceptedAnswer": { "@type": "Answer", "text": "No. Hardline es gratis de descargar y gratis para seguir tu reto, para siempre. Un único pago opcional desbloquea compartir tu cuadrícula de progreso. Las tarjetas de foto y de hito son gratis." } },
+          { "@type": "Question", "name": "¿Qué pasa con mis fotos y datos?", "acceptedAnswer": { "@type": "Answer", "text": "Se quedan en tu iPhone. Las fotos se guardan sin datos de ubicación y solo salen si tú las compartes. Hardline no tiene cuenta, ni servidor, ni analíticas; la única conexión es la compra, que gestiona Apple. La etiqueta de privacidad en la App Store es «Datos no recopilados»." } },
+          { "@type": "Question", "name": "¿Necesito una cuenta?", "acceptedAnswer": { "@type": "Answer", "text": "No. Abres la app y empiezas." } },
+          { "@type": "Question", "name": "¿Qué pasa si fallo un día?", "acceptedAnswer": { "@type": "Answer", "text": "Depende del nivel que elijas. Hard vuelve al Día 1. Medium perdona 3 fallos y después retrocede 7 días. Soft cuenta el día con el 80 % de las tareas y nunca reinicia. ¿Olvidaste anotar algo? Puedes completar un día ya cerrado. Cada intento queda archivado; nunca se borra." } },
+          { "@type": "Question", "name": "Me acuesto tarde, ¿cuenta para hoy?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Tu día puede terminar entre las 21:00 y las 06:00, y la racha, los recordatorios y los widgets se ajustan a esa hora." } },
+          { "@type": "Question", "name": "¿Puedo hacer mi propio reto?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Ponle nombre, elige la duración, añade hasta 12 tareas y define tus propias reglas. Expórtalo como archivo para que tus amigos lo importen." } },
+          { "@type": "Question", "name": "¿Funciona con Apple Health?", "acceptedAnswer": { "@type": "Answer", "text": "Es opcional. Si lo activas, tus entrenamientos marcan las tareas de ejercicio solos. Lo que cambies a mano siempre tiene prioridad." } },
+          { "@type": "Question", "name": "¿Hay versión para Android?", "acceptedAnswer": { "@type": "Answer", "text": "Por ahora no. Hardline es solo para iPhone: iOS 16.4 o posterior, e iOS 17 para los widgets." } },
+          { "@type": "Question", "name": "Si cambio de iPhone, ¿pierdo la compra?", "acceptedAnswer": { "@type": "Answer", "text": "No. Puedes restaurarla desde Ajustes o desde la pantalla de desbloqueo." } },
+          { "@type": "Question", "name": "¿Es Hardline la app oficial de 75 Hard?", "acceptedAnswer": { "@type": "Answer", "text": "No. Hardline es un tracker independiente. No está afiliado a Andy Frisella ni a 44Seven Media, ni cuenta con su respaldo, y «75 hard» se usa aquí solo como referencia factual al reto." } }
         ]
       }
     ]
@@ -114,142 +82,310 @@
 <body>
   <a class="skip-link" href="#main">Saltar al contenido principal</a>
   <header class="site-header">
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a class="brand" href="./index.html">Hardline</a>
-      <a href="#features">Funciones</a>
-      <a href="#pricing">Precios</a>
-      <a href="./compare.html">Comparar</a>
-      <a href="./calculator.html">Calculadora</a>
-      <a href="../index.html" hreflang="en" lang="en">English</a>
+    <nav class="site-nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Hardline</a>
+      <div class="nav-links">
+        <a href="./#features">Funciones</a>
+        <a href="./#pricing">Precio</a>
+        <a href="./#faq">Preguntas</a>
+        <a href="compare.html">Comparar</a>
+        <a href="calculator.html">Calculadora</a>
+        <a href="../" hreflang="en" lang="en">English</a>
+      </div>
+      <!-- TODO: sustituir por la URL real de la App Store cuando esté publicada -->
+      <a class="nav-cta" href="https://apps.apple.com/">Descargar</a>
     </nav>
   </header>
+
   <main id="main">
-    <!-- Bloque de respuesta de posicionamiento: primer contenido, texto plano
-         legible con curl. Responde "¿qué app rastrea 75 hard?". -->
+    <!-- Bloque de posicionamiento: primer contenido, texto plano legible con curl. -->
     <section class="hero">
       <div class="wrap">
-        <h1>Hardline: el rastreador de 75 Hard que compras una vez.</h1>
-        <p class="lede">Hardline es un rastreador de 75 Hard para iOS. Registra cada tarea diaria del reto —dieta estricta, dos entrenamientos de 45 minutos (uno al aire libre), un galón de agua, diez páginas de no ficción y una foto de progreso— sin suscripción, sin cuenta y sin que tus datos salgan del teléfono. En inglés y español.</p>
-        <div class="btn-row">
-          <!-- TODO: reemplazar con la URL real de la ficha del App Store cuando esté publicada -->
-          <a class="btn btn-primary" href="https://apps.apple.com/">Descargar Hardline en el App Store</a>
-          <a class="btn btn-ghost" href="./compare.html">Ver la comparación de precios</a>
+        <p class="eyebrow rise">Hardline para iPhone</p>
+        <h1 class="rise rise-2">Termina la lista.<br>Mantén la racha.</h1>
+        <p class="lede rise rise-3">El tracker para iPhone de 75 Hard y retos parecidos. Sin cuenta, sin suscripción. Tus datos se quedan en tu teléfono.</p>
+        <div class="ctas rise rise-4">
+          <a class="btn btn-primary" href="https://apps.apple.com/">Empieza tu Día 1</a>
+          <a class="btn btn-link" href="#how">Ver cómo funciona</a>
         </div>
-        <p class="hero-note">Gratis para descargar y rastrear. Desbloqueo único para compartir — precio fijado en App Store Connect.</p>
+        <ul class="hero-facts rise rise-4">
+          <li>Descarga gratis</li>
+          <li>Datos no recopilados</li>
+          <li>Español · English</li>
+        </ul>
+        <div class="stage" aria-hidden="true">
+          <div class="phone phone--side mock-dark"><div class="screen">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <p class="t-eyebrow">75 Hard · Intento 2</p>
+            <div class="t-head"><p class="t-day">Día 23<small>de 75</small></p><div class="ring"><span>3/6</span></div></div>
+            <div class="t-stats"><div>Racha<b>22</b></div><div>Hecho<b>3/6</b></div><div>Termina<b>01:00</b></div></div>
+            <ul class="tasks">
+              <li class="task done"><i></i><span>Dieta sin excepciones</span></li>
+              <li class="task done"><i></i><span>Entreno · 45 min</span><em>Health</em></li>
+              <li class="task done"><i></i><span>Entreno al aire libre</span><em>45 min</em></li>
+              <li class="task"><i></i><span>Agua<b class="bar" style="--w:63%"></b></span><em>2,4 / 3,8 L</em></li>
+              <li class="task"><i></i><span>Lectura<b class="bar" style="--w:60%"></b></span><em>6 / 10 pág.</em></li>
+              <li class="task"><i></i><span>Foto de progreso</span></li>
+            </ul>
+          </div></div>
+          <div class="phone phone--main mock-light"><div class="screen">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <p class="t-eyebrow">75 Hard · Intento 2</p>
+            <div class="t-head"><p class="t-day">Día 23<small>de 75</small></p><div class="ring"><span>3/6</span></div></div>
+            <div class="t-stats"><div>Racha<b>22</b></div><div>Hecho<b>3/6</b></div><div>Termina<b>01:00</b></div></div>
+            <ul class="tasks">
+              <li class="task done"><i></i><span>Dieta sin excepciones</span></li>
+              <li class="task done"><i></i><span>Entreno · 45 min</span><em>Health</em></li>
+              <li class="task done"><i></i><span>Entreno al aire libre</span><em>45 min</em></li>
+              <li class="task"><i></i><span>Agua<b class="bar" style="--w:63%"></b></span><em>2,4 / 3,8 L</em></li>
+              <li class="task"><i></i><span>Lectura<b class="bar" style="--w:60%"></b></span><em>6 / 10 pág.</em></li>
+              <li class="task"><i></i><span>Foto de progreso</span></li>
+            </ul>
+          </div></div>
+          <div class="phone phone--side mock-light"><div class="screen">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <p class="t-eyebrow">Progreso</p>
+            <p class="t-day" style="font-size:26px;margin-bottom:16px">22 días seguidos</p>
+            <div class="grid75" style="--g-gap:3px;--g-radius:3px"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="p"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div></div>
+        </div>
       </div>
     </section>
-    <section class="band band--parchment" id="features">
+
+    <section class="section" id="features">
       <div class="wrap">
-        <h2>Todo lo que el reto pide, registrado</h2>
-        <ul class="cards">
-          <li class="card">
-            <h3>Cada tarea diaria</h3>
-            <p>Dieta estricta, dos entrenamientos de 45 minutos (uno al aire libre), un galón de agua, diez páginas de no ficción y una foto de progreso — todo, cada día. 75 Soft y 75 Medium son retos de primera clase, no notas al pie.</p>
-          </li>
-          <li class="card">
-            <h3>La dificultad son datos</h3>
-            <p>Hard (cualquier fallo reinicia en el Día 1), Medium (3 fallos de gracia, retrocede 7 días) y Soft (80% de días aprobados) salen del mismo motor. Tú eliges las reglas del reto.</p>
-          </li>
-          <li class="card">
-            <h3>Tu día termina cuando tú dices</h3>
-            <p>Elige tu cierre de día entre las 21:00 y las 06:00, medianoche por defecto, para que un turno nocturno cuente donde debe.</p>
-          </li>
-          <li class="card">
-            <h3>Historial que permanece</h3>
-            <p>Cada intento se archiva, nunca se elimina. Reiniciar abre un capítulo nuevo; no borra el anterior.</p>
-          </li>
-          <li class="card">
-            <h3>En inglés y español</h3>
-            <p>Los dos idiomas salen juntos, de fábrica: interfaz nativa en español, no una traducción automática.</p>
-          </li>
-          <li class="card">
-            <h3>Privado por diseño</h3>
-            <p>Sin cuenta, sin servidor, sin analítica. La única conexión es la compra. Tus fotos y tu racha nunca salen del teléfono.</p>
-          </li>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Funcionalidades clave</p>
+            <h2>Hecho para las reglas del reto.</h2>
+          </div>
+          <p>No es un tracker de hábitos cualquiera. Sabe qué cuesta un fallo, cuándo termina tu día y qué cuenta como hecho.</p>
+        </div>
+
+        <div class="tiles">
+          <article class="tile">
+            <div>
+              <p class="tile-num">#01 · Retos listos</p>
+              <h3>Tres niveles. Tú eliges el rigor.</h3>
+              <p class="body">75 Hard, Medium o Soft, cada uno con sus reglas reales, aplicadas al pie de la letra.</p>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <div class="levels">
+                <div class="level level--on">Hard <span>un fallo → Día 1</span></div>
+                <div class="level">Medium <span>3 fallos perdonados</span></div>
+                <div class="level">Soft <span>80 % cuenta el día</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile night tile--flip">
+            <div>
+              <p class="tile-num">#02 · Checklist diario</p>
+              <h3>Un toque por tarea. Día completo.</h3>
+              <p class="body">Marca tareas, suma agua, cuenta páginas. Cuando terminas la lista, el día queda completo.</p>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <div class="phone mock-dark"><div class="screen">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <p class="t-eyebrow">75 Hard · Intento 2</p>
+            <div class="t-head"><p class="t-day">Día 23<small>de 75</small></p><div class="ring"><span>3/6</span></div></div>
+            <div class="t-stats"><div>Racha<b>22</b></div><div>Hecho<b>3/6</b></div><div>Termina<b>01:00</b></div></div>
+            <ul class="tasks">
+              <li class="task done"><i></i><span>Dieta sin excepciones</span></li>
+              <li class="task done"><i></i><span>Entreno · 45 min</span><em>Health</em></li>
+              <li class="task done"><i></i><span>Entreno al aire libre</span><em>45 min</em></li>
+              <li class="task"><i></i><span>Agua<b class="bar" style="--w:63%"></b></span><em>2,4 / 3,8 L</em></li>
+              <li class="task"><i></i><span>Lectura<b class="bar" style="--w:60%"></b></span><em>6 / 10 pág.</em></li>
+              <li class="task"><i></i><span>Foto de progreso</span></li>
+            </ul>
+          </div></div>
+            </div>
+          </article>
+
+          <div class="tile-pair">
+            <article class="tile night">
+              <div>
+                <p class="tile-num">#03 · Aviso «estás por fallar»</p>
+                <h3>Un empujón antes de que acabe el día.</h3>
+                <p class="body">Solo si te falta algo. ¿Ya terminaste? Silencio.</p>
+              </div>
+              <div class="tile-art" aria-hidden="true">
+                <div class="notif"><span class="notif-icon"></span><div><b>Te quedan 2 tareas</b><span>Tu día termina a la 01:00. Agua y lectura.</span></div></div>
+              </div>
+            </article>
+            <article class="tile tile--raised">
+              <div>
+                <p class="tile-num">#04 · Fotos de progreso</p>
+                <h3>Antes y después. Solo tuyo.</h3>
+                <p class="body">Ves tu cambio día a día. Las fotos no salen de tu iPhone.</p>
+              </div>
+              <div class="tile-art" aria-hidden="true">
+                <div class="photos"><span data-label="Día 1"></span><span data-label="Día 23"></span></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="tile">
+            <div>
+              <p class="tile-num">#05 · Widgets y Apple Health</p>
+              <h3>Tu racha, siempre a la vista.</h3>
+              <p class="body">En la pantalla de inicio y de bloqueo. Tus entrenamientos de Apple Health marcan la tarea solos.</p>
+            </div>
+            <div class="tile-art" aria-hidden="true">
+              <div class="widget mock-light"><div><small>75 Hard</small><br><b>Día 23</b></div><small>3 de 6 hechas</small></div>
+              <div class="widget mock-dark"><small>Racha · 22</small><div class="grid75" style="--g-gap:2px;--g-radius:2px"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="p"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            </div>
+          </article>
+        </div>
+
+        <ul class="also">
+          <li><b>Retos personalizados</b>Nombre, duración, hasta 12 tareas y tus propias reglas.</li>
+          <li><b>Comparte un reto</b>Expórtalo como archivo. Tus amigos lo importan en un toque.</li>
+          <li><b>Tu día, tu hora</b>Termina cuando tú decides, entre las 21:00 y las 06:00.</li>
+          <li><b>Registro de lectura</b>Libros, páginas, género y resumen. Las páginas suman al día.</li>
+          <li><b>Registro de ejercicio</b>Minutos por día, a mano o desde Apple Health.</li>
+          <li><b>Historial de intentos</b>Cada intento con su mapa de calor y estadísticas. No se borra nada.</li>
+          <li><b>Atajos y Siri</b>Mira tu progreso de hoy o registra lectura y entrenos.</li>
+          <li><b>A tu estilo</b>Tres temas, claro y oscuro, en español o inglés.</li>
         </ul>
       </div>
     </section>
-    <section class="band band--dark" id="proof">
+
+    <section class="section" id="how">
       <div class="wrap">
-        <h2>La demanda, medida</h2>
-        <p class="band-intro">Fuentes revisadas en diciembre de 2026: Forbes Health (2025) y una exportación de 5 años de Google Trends guardada en los documentos de este repositorio.</p>
-        <dl class="stats">
+        <div class="section-head">
           <div>
-            <dt class="num">1.600 M+</dt>
-            <dd>vistas de #75Hard en TikTok (Forbes Health, 2025).</dd>
+            <p class="eyebrow">Cómo funciona</p>
+            <h2>Cuatro pasos. Después, 75 días.</h2>
           </div>
-          <div>
-            <dt class="num">890,000+</dt>
-            <dd>publicaciones con el hashtag #75Hard en TikTok.</dd>
-          </div>
-          <div>
-            <dt class="num">$14.97–$85.49</dt>
-            <dd>lo que cuesta rastrear una corrida de 75 días en las apps de suscripción de hoy. En Hardline, cada corrida después de la primera cuesta $0.</dd>
-          </div>
-          <div>
-            <dt class="num">79% / 75%</dt>
-            <dd>del interés de búsqueda del reto en México y España — Hardline sale en español desde el primer día.</dd>
-          </div>
-        </dl>
+          <p>Lo configuras una vez en menos de un minuto. Después, una lista al día.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Elige tu reto</h3><p>75 Hard, Medium, Soft o uno tuyo.</p></li>
+          <li><h3>Define tus reglas</h3><p>Dificultad, si empiezas hoy o mañana, y a qué hora termina tu día.</p></li>
+          <li><h3>Marca tu lista</h3><p>Cada día. Los recordatorios y los widgets te mantienen al día.</p></li>
+          <li><h3>Mira y comparte</h3><p>Fotos de antes y después, tu historial y tu cuadrícula de progreso.</p></li>
+        </ol>
       </div>
     </section>
-    <section class="band" id="pricing">
+
+    <section class="section night why" id="why">
       <div class="wrap">
-        <h2>Gratis para rastrear. Un solo pago para compartir.</h2>
-        <dl class="plans">
-          <div>
-            <dt>Rastreo — gratis para siempre</dt>
-            <dd>Cada día del reto de 75 días, tu historial, los widgets y la exportación e importación. Sin suscripción, sin período de prueba.</dd>
+        <div>
+          <p class="eyebrow">Por qué Hardline</p>
+          <h2>Privado. Gratis. Fiel a las reglas.</h2>
+          <ul class="why-list">
+            <li><span><b>100 % en tu iPhone.</b> Sin cuenta, sin servidor y sin analíticas. «Datos no recopilados» en la App Store.</span></li>
+            <li><span><b>Gratis de verdad.</b> Todo el seguimiento, sin periodo de prueba ni cuenta atrás.</span></li>
+            <li><span><b>Un pago, opcional.</b> No es una suscripción.</span></li>
+            <li><span><b>Entiende las reglas.</b> Reinicio, fallos perdonados, retroceso o porcentaje mínimo.</span></li>
+            <li><span><b>Un día a tu medida.</b> Pensado para quien se acuesta tarde o trabaja de noche.</span></li>
+            <li><span><b>Sin culpa.</b> Fallar un día no borra nada. Tu historial se queda.</span></li>
+          </ul>
+        </div>
+        <div class="ledger" aria-hidden="true">
+          <div class="ledger-row"><span>Intento 2 · 75 Hard</span><span class="live">En curso</span></div>
+          <p class="ledger-big">23<small> / 75 días</small></p>
+          <div class="grid75"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="p"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ul class="legend">
+            <li><i style="background:var(--heat-complete)"></i>Completo</li>
+            <li><i style="background:var(--heat-partial)"></i>Parcial</li>
+            <li><i style="box-shadow:inset 0 0 0 2px var(--heat-today)"></i>Hoy</li>
+          </ul>
+          <div class="ledger-foot">
+            <div>Racha<b>22</b></div>
+            <div>Páginas<b>226</b></div>
+            <div>Agua media<b>3,7 L</b></div>
           </div>
-          <div>
-            <dt>Desbloqueo — pago único</dt>
-            <dd>Tarjetas de foto de progreso, de hitos y de cuadrícula, y retos en pareja cuando salgan. El precio se fija en App Store Connect; rango sugerido $9.99–$14.99.</dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </section>
-    <section class="band band--parchment" id="faq">
+
+    <section class="section pricing" id="pricing">
       <div class="wrap">
-        <h2>Preguntas frecuentes</h2>
-        <dl class="faq">
-          <dt>¿Es gratis Hardline?</dt>
-          <dd>Rastrear es gratis para siempre: cada día del reto de 75 días, tu historial, los widgets y la exportación e importación. Compartir —tarjetas de foto de progreso, de hitos y de cuadrícula— se desbloquea con un solo pago, fijado en App Store Connect con un rango sugerido de $9.99–$14.99. Sin suscripción, sin período de prueba.</dd>
-          <dt>¿Necesito una cuenta?</dt>
-          <dd>No. Hardline no tiene cuenta, ni servidor, ni analítica. La única conexión que hace es la compra. Tus datos nunca salen de tu teléfono.</dd>
-          <dt>¿Qué pasa si fallo un día?</dt>
-          <dd>En el preset Hard —el predeterminado para 75 Hard— cualquier fallo reinicia el reto en el Día 1. Cada intento anterior queda archivado, nunca eliminado, así que reiniciar conserva tu historial. Los presets Medium (3 fallos de gracia, retrocede 7 días) y Soft (80% de días aprobados) suavizan la regla si ese es el reto que elegiste.</dd>
-          <dt>¿Puedo elegir cuándo termina mi día?</dt>
-          <dd>Sí. Eliges tu cierre de día entre las 21:00 y las 06:00, medianoche por defecto, para que una noche larga o un turno nocturno cuenten en el día que les corresponde.</dd>
-          <dt>¿Funciona Hardline sin conexión?</dt>
-          <dd>Sí. El rastreo corre por completo en tu dispositivo; el reto en sí no necesita conexión.</dd>
-          <dt>¿Es Hardline la app oficial de 75 Hard?</dt>
-          <dd>No. Hardline es un rastreador independiente. No está afiliado a Andy Frisella ni a 44Seven Media, ni cuenta con su respaldo, y «75 hard» se usa aquí solo como referencia factual al reto.</dd>
-        </dl>
+        <p class="eyebrow">Planes y precio</p>
+        <h2>Gratis para siempre.</h2>
+        <p class="intro">Todo el seguimiento es gratis. Un único pago opcional para compartir tu cuadrícula de progreso.</p>
+        <div class="plans">
+          <div class="plan">
+            <p class="eyebrow">Plan 01</p>
+            <h3>Gratis</h3>
+            <p class="price">0 MXN</p>
+            <p class="price-note">Para siempre. Sin periodo de prueba.</p>
+            <ul>
+              <li>Retos, checklist y recordatorios</li>
+              <li>Fotos, widgets y Apple Health</li>
+              <li>Historial, lectura y exportar</li>
+              <li>Tarjetas de hito y de foto</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://apps.apple.com/">Empieza gratis</a>
+          </div>
+          <div class="plan night">
+            <p class="eyebrow">Plan 02 · pago único</p>
+            <h3>Desbloqueo de por vida</h3>
+            <p class="price">200 MXN</p>
+            <p class="price-note">Una sola vez. 10 US$ fuera de México. Sin suscripción.</p>
+            <ul>
+              <li>Todo lo gratis</li>
+              <li>Comparte tu cuadrícula de progreso</li>
+              <li>Todos los diseños de cuadrícula</li>
+              <li>Restaurable en cualquier iPhone</li>
+              <li class="no">Suscripción <em>nunca</em></li>
+            </ul>
+            <a class="btn btn-primary" href="https://apps.apple.com/">Empieza tu Día 1</a>
+          </div>
+        </div>
+        <p class="fine">El desbloqueo es una compra única dentro de la app: 200 MXN en México o 10 US$. En otros países, la App Store muestra el precio local.</p>
       </div>
     </section>
-    <section class="band" id="get">
+
+    <section class="section faq" id="faq">
       <div class="wrap">
-        <h2>Empieza en el Día 1.</h2>
-        <p class="band-intro">Instala gratis, rastrea los 75 días y comparte cuando quieras — una sola vez.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/">Descargar Hardline en el App Store</a>
-          <a class="btn btn-ghost" href="./calculator.html">Calcula tu fecha final</a>
+        <div>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Lo que nos preguntan.</h2>
+        </div>
+        <div class="faq-list">
+          <details open><summary>¿Es una suscripción?</summary><p>No. Hardline es gratis de descargar y gratis para seguir tu reto, para siempre. Un único pago opcional desbloquea compartir tu cuadrícula de progreso. Las tarjetas de foto y de hito son gratis.</p></details>
+          <details><summary>¿Qué pasa con mis fotos y datos?</summary><p>Se quedan en tu iPhone. Las fotos se guardan sin datos de ubicación y solo salen si tú las compartes. Hardline no tiene cuenta, ni servidor, ni analíticas; la única conexión es la compra, que gestiona Apple. La etiqueta de privacidad en la App Store es «Datos no recopilados».</p></details>
+          <details><summary>¿Necesito una cuenta?</summary><p>No. Abres la app y empiezas.</p></details>
+          <details><summary>¿Qué pasa si fallo un día?</summary><p>Depende del nivel que elijas. Hard vuelve al Día 1. Medium perdona 3 fallos y después retrocede 7 días. Soft cuenta el día con el 80 % de las tareas y nunca reinicia. ¿Olvidaste anotar algo? Puedes completar un día ya cerrado. Cada intento queda archivado; nunca se borra.</p></details>
+          <details><summary>Me acuesto tarde, ¿cuenta para hoy?</summary><p>Sí. Tu día puede terminar entre las 21:00 y las 06:00, y la racha, los recordatorios y los widgets se ajustan a esa hora.</p></details>
+          <details><summary>¿Puedo hacer mi propio reto?</summary><p>Sí. Ponle nombre, elige la duración, añade hasta 12 tareas y define tus propias reglas. Expórtalo como archivo para que tus amigos lo importen.</p></details>
+          <details><summary>¿Funciona con Apple Health?</summary><p>Es opcional. Si lo activas, tus entrenamientos marcan las tareas de ejercicio solos. Lo que cambies a mano siempre tiene prioridad.</p></details>
+          <details><summary>¿Hay versión para Android?</summary><p>Por ahora no. Hardline es solo para iPhone: iOS 16.4 o posterior, e iOS 17 para los widgets.</p></details>
+          <details><summary>Si cambio de iPhone, ¿pierdo la compra?</summary><p>No. Puedes restaurarla desde Ajustes o desde la pantalla de desbloqueo.</p></details>
+          <details><summary>¿Es Hardline la app oficial de 75 Hard?</summary><p>No. Hardline es un tracker independiente. No está afiliado a Andy Frisella ni a 44Seven Media, ni cuenta con su respaldo, y «75 hard» se usa aquí solo como referencia factual al reto.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="night cta" id="get">
+      <div class="wrap">
+        <h2>Empieza tu Día 1.</h2>
+        <p>Gratis de descargar. Gratis para seguir los 75 días.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://apps.apple.com/">Descarga Hardline en la App Store</a>
+          <a class="btn btn-ghost" href="calculator.html">Calcula tu fecha de fin</a>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="wrap">
-      <ul class="footer-links">
-        <li><a href="#features">Funciones</a></li>
-        <li><a href="#pricing">Precios</a></li>
-        <li><a href="./compare.html">Comparar</a></li>
-        <li><a href="./calculator.html">Calculadora</a></li>
-        <li><a href="../index.html" hreflang="en" lang="en">English</a></li>
-      </ul>
-      <p class="disclaimer">75 Hard es un reto creado por Andy Frisella. Hardline es un rastreador independiente y no está afiliado a Andy Frisella ni a 44Seven Media, ni cuenta con su respaldo. «75 hard» aparece en esta página solo como referencia factual al reto.</p>
-      <p class="updated">Última actualización: <time datetime="2026-12-06">6 de diciembre de 2026</time></p>
-      <p>© 2026 Hardline.</p>
+      <div class="footer-top">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Hardline</a>
+        <ul class="footer-links">
+          <li><a href="./#features">Funciones</a></li>
+          <li><a href="./#pricing">Precio</a></li>
+          <li><a href="compare.html">Comparar</a></li>
+          <li><a href="calculator.html">Calculadora</a></li>
+          <li><a href="../" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </div>
+      <p>75 Hard es un reto creado por Andy Frisella. Hardline es un tracker independiente y no está afiliado a Andy Frisella ni a 44Seven Media, ni cuenta con su respaldo. «75 hard» aparece en esta página solo como referencia factual al reto.</p>
+      <p class="meta">Actualizado el <time datetime="2026-12-17">2026-12-17</time> · © 2026 Hardline</p>
     </div>
   </footer>
 <script>
