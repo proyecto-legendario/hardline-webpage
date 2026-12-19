@@ -13,6 +13,10 @@
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "edit", "resource": "docs/marketing/**", "effect": "allow" },
+        // This repo's worktrees (one per plan; ../hardline-NNN-slug): same market
+        // scope, dual relative/absolute form.
+        { "action": "edit", "resource": "../hardline-*/docs/marketing/**", "effect": "allow" },
+        { "action": "edit", "resource": "/Users/luisjimenez/Documents/Projects/hardline-*/docs/marketing/**", "effect": "allow" },
         { "action": "shell", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "npm run apple:*", "effect": "allow" },
         { "action": "shell", "resource": "git diff*", "effect": "allow" },
