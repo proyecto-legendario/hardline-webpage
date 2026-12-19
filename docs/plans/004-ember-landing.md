@@ -15,7 +15,7 @@ Keep the existing headline shared by the App Store listing and the site.
 
 ## Commit checklist
 
-- [ ] Import the localized Today, Progress, strictness, day-end and widget
+- [x] Import the localized Today, Progress, strictness, day-end and widget
   captures from the app and its six-line icon. Keep images local. Document
   their source and avoid showing unrelated apps from the Home Screen.
 - [ ] Use ASCII Magic to render a text illustration from the Ember artwork.
