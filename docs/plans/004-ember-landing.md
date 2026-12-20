@@ -17,21 +17,20 @@ Keep the existing headline shared by the App Store listing and the site.
 
 - [x] Match the 75 Medium pages and machine-readable tracking and pricing
   summaries to the current challenge rules and purchase terms.
-
 - [x] Import the localized Today, Progress, strictness, day-end and widget
   captures from the app and its six-line icon. Keep images local. Document
   their source and avoid showing unrelated apps from the Home Screen.
 - [x] Use ASCII Magic to render a text illustration from the Ember artwork.
   Include generation instructions and license information.
-- [ ] Build the two home pages around the real checklist, the late night
+- [x] Build the two home pages around the real checklist, the late night
   cutoff, the 75-day grid and rules for misses. Keep #features, #how,
   #pricing, #faq and #get. Offer the existing calculator and a tour while
   the app listing URL is unknown. Show the US$9.99 grid sharing unlock
   separately from free tracking, photos and milestone cards.
-- [ ] Include a visible ASCII switch and shareable view in each language.
+- [x] Include a visible ASCII switch and shareable view in each language.
   Preserve the real screenshots and readable content. Keep one canonical
   URL for each language. Avoid runtime dependencies and external fonts.
-- [ ] Check page titles, descriptions, language links, screenshot URLs,
+- [x] Check page titles, descriptions, language links, screenshot URLs,
   FAQ and SoftwareApplication structured data, sitemap, pricing and
   llms.txt against visible content. Refresh design and project docs.
 - [ ] Run npm run check, verify local links, structured data, image sizes,
