@@ -15,6 +15,9 @@ Keep the existing headline shared by the App Store listing and the site.
 
 ## Commit checklist
 
+- [x] Match the 75 Medium pages and machine-readable tracking and pricing
+  summaries to the current challenge rules and purchase terms.
+
 - [x] Import the localized Today, Progress, strictness, day-end and widget
   captures from the app and its six-line icon. Keep images local. Document
   their source and avoid showing unrelated apps from the Home Screen.
