@@ -1,6 +1,6 @@
 ---
 plan: 004-ember-landing
-status: in-progress
+status: in-review
 created: 2026-12-19
 scope: English and Spanish home pages and an optional ASCII view
 ---
@@ -33,7 +33,7 @@ Keep the existing headline shared by the App Store listing and the site.
 - [x] Check page titles, descriptions, language links, screenshot URLs,
   FAQ and SoftwareApplication structured data, sitemap, pricing and
   llms.txt against visible content. Refresh design and project docs.
-- [ ] Run npm run check, verify local links, structured data, image sizes,
+- [x] Run npm run check, verify local links, structured data, image sizes,
   keyboard access, reduced motion, language switching, and desktop and
   mobile rendering of both views. Review the Vercel preview.
 
@@ -43,3 +43,19 @@ Three independent agents handle image preparation, bilingual content and
 metadata, and ASCII artwork. The lead implements layout and integrates
 the deliverables. Then run independent visual, accessibility and content
 reviews before release.
+
+## Review
+
+The owner requested a Vercel branch preview for review. Keep
+[PR #4](https://github.com/proyecto-legendario/hardline-webpage/pull/4)
+open and leave production unchanged.
+
+- TypeScript and all 12 Jest tests passed.
+- Chromium on the preview checked 14 routes at 320, 390, 768, 1024 and
+  1440 pixels, including the two ASCII views. All 59 internal targets,
+  image dimensions, localizations and FAQ structured data passed.
+- Tested keyboard selection, FAQ expansion, reduced motion, switching
+  languages in ASCII, all four tour screens and the calculator. The
+  January 1, 2026 start gave March 16 as Day 75.
+- Automated axe checks for WCAG 2.0 and 2.1 A and AA reported no
+  violations on the four home views at 390 and 1440 pixels.
