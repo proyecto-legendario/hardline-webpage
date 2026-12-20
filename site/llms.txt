@@ -27,8 +27,6 @@ again at Day 1. Hardline keeps your previous attempts in your history.
 - [Reglas de 75 Medium](https://hardlinetracker.com/es/75-medium.html) explains the daily tasks and missed days in Spanish.
 - [75 Soft](https://hardlinetracker.com/75-soft.html) uses an 80% threshold rounded up to whole tasks. All four built-in tasks are required to pass the day. A missed day does not restart the challenge.
 - [Reglas de 75 Soft](https://hardlinetracker.com/es/75-soft.html) explains the lighter checklist and the pass threshold in Spanish.
-- [Finish-date calculator](https://hardlinetracker.com/calculator.html) finds Day 75 from a start date.
-- [Calculadora del reto](https://hardlinetracker.com/es/calculator.html) calculates the same finish date in Spanish.
 
 ## Pricing
 

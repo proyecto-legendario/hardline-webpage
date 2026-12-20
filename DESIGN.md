@@ -50,12 +50,11 @@ spacing:
 
 components:
   site-header: "Sticky header with app icon, navigation and language link"
-  hero: "Six tracks, Today screenshot and links to the app tour and calculator"
+  hero: "Six tracks, Today screenshot and a link to the app tour"
   tour: "Native radio controls select a screenshot and its caption"
   rules: "Definition list of missed-day rules beside the difficulty screen"
   pricing: "Free tracking and one optional purchase"
   faq: "Native details and summary elements"
-  finish: "Link to the finish-date calculator"
 ---
 
 # Hardline landing design
@@ -101,7 +100,7 @@ and footer. Keep the header in sync across all 12 pages. The six-line
    cards are free. Sharing the grid costs US$9.99 once in the US. Keep
    the [pricing summary](site/pricing.txt) and software offers in sync.
 5. Use native `<details>` for `#faq`. Match visible answers to the
-   localized FAQ structured data. End at `#get` with the calculator.
+   localized FAQ structured data.
 
 Use [localized simulator captures](docs/ember-images.md) with descriptive
 alt text, intrinsic dimensions and the correct aspect ratio. Prioritize
