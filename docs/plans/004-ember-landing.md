@@ -1,8 +1,8 @@
 ---
 plan: 004-ember-landing
-status: in-review
+status: done
 created: 2026-12-19
-scope: English and Spanish home pages and an optional ASCII view
+scope: English and Spanish home pages
 ---
 
 # 004 — Ember landing
@@ -46,9 +46,10 @@ reviews before release.
 
 ## Review
 
-The owner requested a Vercel branch preview for review. Keep
-[PR #4](https://github.com/proyecto-legendario/hardline-webpage/pull/4)
-open and leave production unchanged.
+- [x] After preview review, remove the ASCII variant, generator and view switch.
+  Ship only the English and Spanish Ember pages per owner approval.
+
+Initial preview checks
 
 - TypeScript and all 12 Jest tests passed.
 - Chromium on the preview checked 14 routes at 320, 390, 768, 1024 and

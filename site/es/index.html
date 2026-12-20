@@ -18,12 +18,6 @@
   <link rel="alternate" hreflang="es" href="https://hardlinetracker.com/es/">
   <link rel="alternate" hreflang="x-default" href="https://hardlinetracker.com/">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    if (new URLSearchParams(location.search).get("view") === "ascii") {
-      document.documentElement.classList.add("ascii");
-      document.querySelector('meta[name="theme-color"]').content = "#0B0B0C";
-    }
-  </script>
   <link rel="stylesheet" href="/base.css">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
@@ -151,8 +145,6 @@
         <a href="/es/calculator.html">Calculadora</a>
       </div>
       <a class="locale" href="/" hreflang="en" lang="en"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a>
-      <a class="nav-cta" href="/es/?view=ascii" aria-label="Vista ASCII"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l7 7-7 7m10 0h8"/></svg>ASCII</a>
-      <a class="nav-cta standard-view" href="/es/">Normal</a>
     </nav>
   </header>
 
@@ -171,7 +163,6 @@
         <div class="hero-device">
           <span class="phone"><img src="/images/es-today-light.png" alt="Día 21 en Hardline. Dieta y entrenamiento al aire libre completados. Quedan cuatro tareas." width="1320" height="2868" fetchpriority="high"></span>
         </div>
-        <div class="ascii-mark" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -278,11 +269,6 @@
       <p class="meta">Actualizado el <time datetime="2026-12-19">2026-12-19</time> · © 2026 Hardline</p>
     </div>
   </footer>
-<script>
-  if (document.documentElement.classList.contains("ascii")) {
-    for (const link of document.querySelectorAll("a[hreflang], .brand")) link.search = "?view=ascii";
-  }
-</script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>

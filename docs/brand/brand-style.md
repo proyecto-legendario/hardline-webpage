@@ -10,11 +10,9 @@ for the shared styles and components.
 - Start with warm paper and ink. Use ember orange for actions and progress.
   The two lit tracks in the hero correspond to the two finished tasks.
 - Use bold Inter headings, short labels and 14px button corners. Keep
-  sentences in a readable face and reserve monospace for short labels
-  and ASCII artwork.
+  sentences in a readable face and reserve monospace for short labels.
 - Show [real app screens](../ember-images.md) in the reader’s language.
   Stay with one attempt from Today through Progress and the widget.
-  Keep the optional ASCII view dark and the screenshots easy to read.
 
 ## Voice
 

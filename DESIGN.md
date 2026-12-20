@@ -1,7 +1,7 @@
 ---
 version: 3
 name: Hardline-landing
-description: "Hardline for iPhone in English and Spanish. Ember paper and ink, six progress tracks, localized app screenshots and an optional dark ASCII view."
+description: "Hardline for iPhone in English and Spanish. Ember paper and ink, six progress tracks, localized app screenshots."
 source: "App Ember theme in src/theme/presets.ts and simulator captures from app PR #26 at e697db2."
 
 colors:
@@ -31,14 +31,13 @@ typography:
     weights: [400, 500, 600, 650, 700]
   mono:
     fontFamily: "ui-monospace, SF Mono, JetBrains Mono, Menlo, Consolas, monospace"
-    use: "Short labels and ASCII artwork"
+    use: "Short labels"
   body:
     fontSize: 17px
     lineHeight: 1.55
 
 rounded:
   button: 14px
-  view-switch: 10px
   icon: 8px
   tile: 28px
   card: 20px
@@ -50,7 +49,7 @@ spacing:
   gutter: "24px, 20px at 920px and below, 14px at 365px and below"
 
 components:
-  site-header: "Sticky header with app icon, navigation, language link and ASCII view switch"
+  site-header: "Sticky header with app icon, navigation and language link"
   hero: "Six tracks, Today screenshot and links to the app tour and calculator"
   tour: "Native radio controls select a screenshot and its caption"
   rules: "Definition list of missed-day rules beside the difficulty screen"
@@ -70,7 +69,6 @@ for voice and product claims.
 [base.css](site/base.css) defines the palette, typography, buttons, header
 and footer. Keep the header in sync across all 12 pages. The six-line
 [app icon](site/images/icon.svg) appears beside the Hardline wordmark.
-Every header links to the ASCII home in the current language.
 
 - Use ink on warm paper and switch to light text on night surfaces.
   Use ember for actions and progress, with the brighter accent on night.
@@ -108,14 +106,3 @@ Every header links to the ASCII home in the current language.
 Use [localized simulator captures](docs/ember-images.md) with descriptive
 alt text, intrinsic dimensions and the correct aspect ratio. Prioritize
 the hero image and lazy-load the rest. Keep the core copy in HTML.
-
-## ASCII view
-
-Open `/?view=ascii` or `/es/?view=ascii`. A small inline script reads the
-query before styling the page. The language switch preserves this view.
-Each language keeps its standard canonical URL. The screenshots, tour
-and product details remain available in both views.
-
-Use the [generated mark and grid](scripts/ascii/README.md) on dark
-surfaces. These decorative SVGs are static and use local monospace fonts.
-The ASCII Magic dependency stays in the generator.

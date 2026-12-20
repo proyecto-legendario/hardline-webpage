@@ -10,23 +10,17 @@ This repo holds the landing site and marketing work for
 
 ## Preview the site
 
-[PR #4](https://github.com/proyecto-legendario/hardline-webpage/pull/4)
-links to the Ember preview. To run it locally, serve the static files from
+To run it locally, serve the static files from
 the repository root on a port reserved for this worktree.
 
 ```sh
 python3 -m http.server 8004 --directory site
 ```
 
-| Language | Standard | ASCII |
-|---|---|---|
-| English | [Home](http://localhost:8004/) | [ASCII home](http://localhost:8004/?view=ascii) |
-| Spanish | [Home](http://localhost:8004/es/) | [ASCII home](http://localhost:8004/es/?view=ascii) |
+Open the [English](http://localhost:8004/) or [Spanish](http://localhost:8004/es/) home page.
 
 The 12 pages cover the home page, calculator, comparison, 75 Medium,
-75 Soft and privacy in both languages. Each header links to its language's
-ASCII home. A small inline script reads `?view=ascii` and keeps the view
-when switching languages. The tour uses native radio controls and CSS.
+75 Soft and privacy in both languages. The tour uses native radio controls and CSS.
 The calculator uses vanilla JavaScript.
 
 ## Layout
@@ -35,8 +29,7 @@ The calculator uses vanilla JavaScript.
   files (`llms.txt`, `pricing.txt`, `robots.txt` and `sitemap.xml`).
   See [design system](DESIGN.md) and [brand voice](docs/brand/brand-style.md).
 - See the [app image guide](docs/ember-images.md) for the localized
-  screenshots, widget crops and six-line icon. The [ASCII guide](scripts/ascii/README.md)
-  explains how to regenerate both SVGs.
+  screenshots, widget crops and six-line icon.
 - `design/samples/` holds the original brand explorations.
 - [Product context](.agents/product-marketing.md) informs the marketing
   [feature brief](docs/marketing/feature-brief.md),
