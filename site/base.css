@@ -1,6 +1,5 @@
 /* Hardline — shared base for every page: fonts, tokens, type, header,
-   buttons, footer. Page styles (styles.css, compare.css, the calculator's
-   inline <style>) build on these tokens and never redefine them.
+   buttons, footer. Page styles build on these tokens and never redefine them.
    Style: "paper and ink" with ledger details — see DESIGN.md. */
 
 @font-face {

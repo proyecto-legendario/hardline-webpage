@@ -19,9 +19,8 @@ python3 -m http.server 8004 --directory site
 
 Open the [English](http://localhost:8004/) or [Spanish](http://localhost:8004/es/) home page.
 
-The 12 pages cover the home page, calculator, comparison, 75 Medium,
-75 Soft and privacy in both languages. The tour uses native radio controls and CSS.
-The calculator uses vanilla JavaScript.
+The 10 pages cover the home page, comparison, 75 Medium, 75 Soft and
+privacy in both languages. The tour uses native radio controls and CSS.
 
 ## Layout
 

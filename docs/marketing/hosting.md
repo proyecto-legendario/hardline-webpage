@@ -101,7 +101,7 @@ curl -s https://hardlinetracker.com/ | grep -o 'hardlinetracker.com' | head -1
 ```
 
 Every canonical, hreflang and JSON-LD `@id`/`url` in `index.html`,
-`compare.html`, `calculator.html`, the `es/` twins, `sitemap.xml`,
+`compare.html`, the `es/` twins, `sitemap.xml`,
 `llms.txt`, `pricing.txt` and `robots.txt` already points at the right
 host. If the canonical ever changes, a find-and-replace across `site/`
 covers all of them.
