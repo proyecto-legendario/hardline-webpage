@@ -67,6 +67,26 @@
   background: url("/images/tracks.svg") center / 100% 100% no-repeat;
 }
 
+.hero-orange {
+  position: absolute;
+  inset: 0 -900%;
+  pointer-events: none;
+}
+.hero-orange::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/tracks-orange.svg") center / 100% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-orange { animation: reveal-hero-tracks 1.65s ease-out both; }
+}
+@keyframes reveal-hero-tracks {
+  from { clip-path: inset(0 calc(50% + 80vw) 0 0); }
+  to { clip-path: inset(0 max(0px, calc(50% - 60vw)) 0 0); }
+}
+
 .phone {
   position: relative;
   display: block;
@@ -281,8 +301,20 @@ details p { color: var(--ink-soft); margin-bottom: 24px; }
     width: 100vw;
     height: 7.53%;
     background: repeating-linear-gradient(transparent 0 66.667%, var(--paper) 66.667% 100%) 0 0 / 100% 16.667%,
-                linear-gradient(var(--accent) 33.333%, var(--line) 33.333%);
+                linear-gradient(transparent 33.333%, var(--line) 33.333%);
     z-index: -1;
+  }
+  .hero-orange::before { clip-path: inset(0 0 0 50%); }
+  .hero-orange::after {
+    content: "";
+    position: absolute;
+    top: 23.85%;
+    right: calc(50% + 100% / 38);
+    width: 100vw;
+    height: 7.53%;
+    background: repeating-linear-gradient(transparent 0 66.667%, var(--paper) 66.667% 100%) 0 0 / 100% 16.667%,
+                linear-gradient(var(--accent) 33.333%, transparent 33.333%);
+    clip-path: inset(0 0 66.667% 0);
   }
   .rules, .split { padding-block: 70px; grid-template-columns: 1fr; gap: 32px; }
   .rules > div:first-child { grid-column: 1; }

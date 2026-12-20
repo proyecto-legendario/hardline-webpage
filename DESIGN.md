@@ -83,10 +83,11 @@ and footer. Keep the header in sync across all 12 pages. The six-line
 [styles.css](site/styles.css) serves both [English](site/index.html) and
 [Spanish](site/es/index.html). Keep these section anchors stable.
 
-1. Start with the daily checklist. The six tracks in
-   `site/images/tracks.svg` align with the task marks on Today. The two
-   active tracks match the outdoor workout and diet on Day 21.
-   Keep both actions visible and the phone legible.
+1. Start with the daily checklist. The neutral tracks in `site/images/tracks.svg`
+   and the two orange tracks in `site/images/tracks-orange.svg` align with the
+   task marks on Today. The orange tracks match the outdoor workout and diet
+   on Day 21 and sweep in from left to right once on page load. Show the
+   completed tracks immediately when reduced motion is requested.
 2. In the tour (`#features`, `#how`), native radio controls switch between
    Today, Progress, Day end and Widget. Start on Progress, with 20 days
    complete and Day 21 partly filled. The day ends at 1 a.m. Use the
