@@ -1,49 +1,41 @@
 # Hardline
 
-> Hardline is an iOS tracker for the 75 Hard challenge — and for 75 Soft and
-> 75 Medium — that is free to track, with a single one-time purchase that
-> unlocks sharing the progress grid. No subscription, no account; data never leaves the phone.
-> The UI ships in English and Spanish.
+> Hardline is a free iPhone tracker for 75 Hard, 75 Medium, 75 Soft and
+> custom challenges. It works offline in English and Spanish without a
+> Hardline account. Your history and progress photos stay on your iPhone
+> unless you choose to share them.
 
-Hardline is not affiliated with the 75 Hard challenge or with Andy Frisella
-/ 44Seven Media. "75 Hard" appears here only as the factual name of the
-challenge; the trademark belongs to 44Seven Media.
+Hardline is an independent app. Andy Frisella created the 75 Hard challenge.
+Hardline has no affiliation with or endorsement from Andy Frisella or
+44Seven Media.
 
-## Pages
+## Tracking
 
-- [Home](https://hardlinetracker.com/): The landing page — what Hardline tracks
-  each day, the free-to-track pricing model, and the on-device privacy facts.
-- [Inicio (Spanish)](https://hardlinetracker.com/es/): The same landing page in
-  Spanish — native copy, not a machine translation.
-- [Compare](https://hardlinetracker.com/compare.html): A dated price comparison
-  against the official 75 Hard app and subscription trackers (Dec 2026).
-- [Comparar (Spanish)](https://hardlinetracker.com/es/compare.html): The same
-  price comparison in Spanish — native copy, not a machine translation.
-- [Finish-date calculator](https://hardlinetracker.com/calculator.html): A tool
-  that computes the date a 75 Hard run finishes based on the start date.
-- [Calculadora (Spanish)](https://hardlinetracker.com/es/calculator.html): The
-  same finish-date calculator in Spanish — native copy, not a machine
-  translation.
-- [75 Soft rules](https://hardlinetracker.com/75-soft.html): The 75 Soft rules
-  in plain text — the four daily tasks, the 80 % pass rule, and how Hardline
-  tracks it for free.
-- [75 Medium rules](https://hardlinetracker.com/75-medium.html): The 75 Medium
-  rules in plain text — six daily tasks, 3 misses forgiven, then a 7-day
-  rollback.
-- [Reglas de 75 Soft (Spanish)](https://hardlinetracker.com/es/75-soft.html):
-  The same 75 Soft rules page in Spanish — native copy, not a machine
-  translation.
-- [Reglas de 75 Medium (Spanish)](https://hardlinetracker.com/es/75-medium.html):
-  The same 75 Medium rules page in Spanish — native copy, not a machine
-  translation.
-- [Privacy policy](https://hardlinetracker.com/privacy.html): What Hardline
-  collects (nothing), what stays on the device, and how to delete your data.
-- [Política de privacidad (Spanish)](https://hardlinetracker.com/es/privacy.html):
-  The same privacy policy in Spanish — native copy, not a machine translation.
+- [Hardline for iPhone](https://hardlinetracker.com/) shows the daily checklist, progress grid and reminders. Choose when your day ends in hourly steps from 9 p.m. to 6 a.m.
+- [Hardline en español](https://hardlinetracker.com/es/) explains the checklist, day end and attempt history in Spanish.
+- [Privacy policy](https://hardlinetracker.com/privacy.html) covers local storage, photo location data and optional read-only access to Apple Health workouts.
+- [Política de privacidad](https://hardlinetracker.com/es/privacy.html) explains the same controls in Spanish.
+
+## Challenge rules
+
+Hardline’s 75 Hard checklist has six tasks. Track your diet, two 45-minute
+workouts (one outdoors), a gallon of water, ten pages of nonfiction and
+a progress photo. With the default Hard rules, a missed task means starting
+again at Day 1. Hardline keeps your previous attempts in your history.
+
+- [75 Medium](https://hardlinetracker.com/75-medium.html) has four required tasks and an optional photo. The default rules forgive three missed days. Each later miss sets you back up to seven days.
+- [Reglas de 75 Medium](https://hardlinetracker.com/es/75-medium.html) explains the daily tasks and missed days in Spanish.
+- [75 Soft](https://hardlinetracker.com/75-soft.html) uses an 80% threshold rounded up to whole tasks. All four built-in tasks are required to pass the day. A missed day does not restart the challenge.
+- [Reglas de 75 Soft](https://hardlinetracker.com/es/75-soft.html) explains the lighter checklist and the pass threshold in Spanish.
+- [Finish-date calculator](https://hardlinetracker.com/calculator.html) finds Day 75 from a start date.
+- [Calculadora del reto](https://hardlinetracker.com/es/calculator.html) calculates the same finish date in Spanish.
 
 ## Pricing
 
-- [pricing.txt](https://hardlinetracker.com/pricing.txt): Machine-readable
-  pricing — free tracking forever, one-time unlock for sharing, no trial,
-  US$9.99, one-time (local App Store prices elsewhere; set in App Store
-  Connect).
+Tracking, viewing your progress grid and sharing photos or milestone cards
+are free. Sharing the progress grid costs US$9.99 once in the United States.
+Other countries use local App Store prices. Hardline has no subscription.
+
+- [Pricing details](https://hardlinetracker.com/pricing.txt) lists free features and the optional purchase.
+- [Compare tracker prices](https://hardlinetracker.com/compare.html) compares the cost of a 75-day challenge using December 2026 App Store prices.
+- [Comparar precios](https://hardlinetracker.com/es/compare.html) gives the December 2026 price comparison in Spanish.

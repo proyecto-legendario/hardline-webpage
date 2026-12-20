@@ -1,28 +1,31 @@
-# Hardline pricing — machine-readable summary (D13 money model)
-# Last updated: 2026-12-17
-# Sources: docs/marketing/strategy-map.md; plan 011:
-# https://github.com/proyecto-legendario/75-hard-challenge (docs/plans/011-hardline-webpage.md)
+# Hardline pricing (app decision D14)
+# Last updated: 2026-12-19
+# https://hardlinetracker.com/#pricing
+# https://hardlinetracker.com/es/#pricing
 
-product: Hardline (iOS app, 75 Hard tracker)
-model: free-to-track, paid-sharing
+product: Hardline
+platform: iPhone
+model: free tracking with optional progress grid sharing
 subscription: none
 trial: none
 account_required: false
-data_storage: on-device only
+data_storage: on device
 
 free_forever:
-  - daily tracking of all challenge tasks
-  - streaks, history and archived attempts
-  - widgets
-  - export/import
-  - reminders, progress photos, Apple Health, reading and workout logs
-  - milestone and progress-photo share cards
+  - daily tracking for 75 Hard, 75 Medium, 75 Soft and custom challenges
+  - streaks, progress grid and archived attempts
+  - reminders and widgets
+  - challenge file export and import
+  - progress photos and before-and-after comparisons
+  - reading and workout logs, including optional Apple Health workouts
+  - sharing photos and milestone cards
 
 unlock:
   type: one-time non-consumable purchase
-  gates: sharing the progress grid (all grid designs); photo and milestone cards stay free
+  gates: sharing the progress grid in any design
   price_usd: 9.99
-  price_note: set in App Store Connect; other storefronts show Apple's local equivalent
+  price_note: Other countries use local App Store prices.
   currency: USD
+  restore: available with the same Apple Account
 
-disclaimer: Hardline is not affiliated with the 75 Hard challenge or with Andy Frisella / 44Seven Media.
+disclaimer: Hardline is an independent tracker with no affiliation with or endorsement from Andy Frisella or 44Seven Media.
