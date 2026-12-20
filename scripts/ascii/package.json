@@ -1,0 +1,10 @@
+{
+  "name": "hardline-ascii",
+  "private": true,
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "ascii-magic-art": "1.1.0"
+  }
+}

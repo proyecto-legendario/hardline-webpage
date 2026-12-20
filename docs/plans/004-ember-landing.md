@@ -18,7 +18,7 @@ Keep the existing headline shared by the App Store listing and the site.
 - [x] Import the localized Today, Progress, strictness, day-end and widget
   captures from the app and its six-line icon. Keep images local. Document
   their source and avoid showing unrelated apps from the Home Screen.
-- [ ] Use ASCII Magic to render a text illustration from the Ember artwork.
+- [x] Use ASCII Magic to render a text illustration from the Ember artwork.
   Include generation instructions and license information.
 - [ ] Build the two home pages around the real checklist, the late night
   cutoff, the 75-day grid and rules for misses. Keep #features, #how,
