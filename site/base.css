@@ -325,3 +325,5 @@ a:hover { color: var(--accent-hover); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .btn:active { transform: none; }
 }
+
+a[href^="mailto:"] { overflow-wrap: anywhere; }
