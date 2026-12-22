@@ -370,3 +370,5 @@ details p { color: var(--ink-soft); margin-bottom: 24px; }
   .screens input:checked ~ .caption { min-height: 11em; }
   summary { font-size: 17px; }
 }
+
+#support { padding-top: 0; }
