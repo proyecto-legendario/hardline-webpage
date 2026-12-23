@@ -35,16 +35,19 @@ xychart-beta
     title "Cost to track one 75-day run, USD (listings checked Dec 2026)"
     x-axis [Hardline, Official, BeHard, Coty, Reset75, Her 75]
     y-axis "USD, one 75-day run" 0 --> 100
-    bar [14.99, 14.97, 32.48, 42.69, 53.39, 85.49]
+    bar [0, 14.97, 38.97, 43.89, 54.89, 87.89]
 ```
 
-Assumptions behind the bars: 75 days ≈ 10.7 weeks; weekly apps charged at
-10.7 × the weekly rate (Reset75 $4.99/wk, Coty $3.99/wk, Her 75 $7.99/wk);
-BeHard 2.5 × $12.99/mo; official app 3 × $4.99/mo; Hardline one-time
-$14.99, the top of its suggested $9.99–$14.99 range (final price set in
-App Store Connect) — and **every run after the first is $0**, which none
-of the bars show. Official wins a single run on price; the wedge against
-it is no subscription, no account, on-device data, and Spanish UI.
+The chart assumes a new subscription begins on Day 1 and stays active for
+75 consecutive days. Three monthly payments cover that period on the
+official app ($4.99/month) and BeHard ($12.99/month). Eleven weekly
+payments cover it on Coty ($3.99/week), Reset75 (from $4.99/week) and
+Her 75 ($7.99/week). Figures use the December 2026 US list prices and
+exclude taxes, free trials and discounts. An existing subscriber can use
+the time left in a paid period before another renewal is due.
+
+Hardline tracking costs $0 from the first day of every attempt. Only
+sharing the progress grid costs US$9.99 once in the US.
 
 ## Seasonality (measured)
 
