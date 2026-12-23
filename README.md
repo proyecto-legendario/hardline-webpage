@@ -45,7 +45,7 @@ privacy in both languages. The tour uses native radio controls and CSS.
 ## Deploying
 
 Vercel publishes `site/` directly for the
-[hardline-webpage project](https://hardline-webpage.vercel.app).
+[production site](https://hardlinetracker.com/).
 Feature branch pushes create public previews and post links to PRs.
 Pushing `main` deploys production. The owner manages domains, DNS and the
 App Store privacy-policy URL. See [hosting](docs/marketing/hosting.md).
