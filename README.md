@@ -1,9 +1,7 @@
 # hardline-webpage
 
 **Hardline** tracks 75 Hard, 75 Medium, 75 Soft and custom challenges on
-iPhone in English and Spanish. Tracking is free and requires no account or
-subscription. Sharing the progress grid costs US$9.99 once in the US.
-The App Store shows local prices elsewhere.
+iPhone in English and Spanish. All features are free, including progress grid sharing. No account is required.
 
 This repo holds the landing site and marketing work for
 [Hardline for iOS](https://github.com/proyecto-legendario/75-hard-challenge).

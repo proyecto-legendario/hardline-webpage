@@ -1,20 +1,19 @@
 # Product Marketing Context — Hardline
 
-**Document version:** v1
-**Last updated:** 2026-12-06
+**Document version:** v2
+**Last updated:** 2026-12-25
 
 Context doc for every marketing deliverable in this repo (landing copy, ASO
 packages, ad drafts, compare pages). Sources of truth:
 [`docs/marketing/strategy-map.md`](../docs/marketing/strategy-map.md)
-(positioning, channels, money model, gates) and
+(positioning, channels, launch metrics) and
 [`docs/marketing/search-demand.md`](../docs/marketing/search-demand.md)
 (measured demand, keywords, seasonality). Product decisions D03, D06, D09,
-D10, D11, D13 live in the app repo's `docs/decisions.md`.
+D10 and D11 live in the app repo's `docs/decisions.md`.
 
 ## Product Overview
 
-**One-liner:** Hardline — the 75 Hard tracker you buy once. No subscription,
-no account, no data leaves the phone. English and Spanish.
+**One-liner:** Hardline is a free iPhone tracker for 75 Hard and its variants. Track each day, keep every attempt and share your progress in English or Spanish.
 
 **What it does:** Tracks every daily task of the 75 Hard challenge — strict
 diet, two 45-minute workouts (one outdoors), a gallon of water, ten pages of
@@ -28,27 +27,21 @@ so night-shift days count where they should.
 **Product category:** iOS habit/fitness tracker. The shelf it sits on is the
 search phrase people actually type: "75 hard tracker" / "75 hard app".
 
-**Product type:** Consumer iOS app (Expo dev build, App Store). No backend,
-no analytics, no network except StoreKit.
+**Product type:** Consumer iOS app with on-device challenge storage. The
+app has no account, backend or in-app analytics.
 
-**Business model (D13, decided 2026-12-05):** the app is free forever, no
-trial. One non-consumable lifetime unlock gates sharing — progress-photo,
-milestone and grid cards, and later duo challenges. Tracking, history,
-widgets and export/import stay free. Unlock price is an owner decision set
-in App Store Connect: **US$10 (200 MXN in Mexico)**, decided 2026-12-17. The paywall fires at
-the moment of highest willingness to pay: showing off progress.
+**Release model:** All tracking and sharing features are free, including
+the progress grid. See website plan 009 and app plan 039.
 
 ## Target Audience
 
 **Target companies:** n/a (B2C). People running or about to start 75 Hard
 and its variants, on iPhone.
 
-**Decision-makers:** the individual doing the challenge. Zero approval
-chain; the purchase is a one-time, <$15 discretionary spend.
+**Decision-maker:** The individual doing the challenge.
 
-**Primary use case:** keep 75 straight days of strict tasks honest — know
-exactly what passed, what missed, and what happens next after a miss —
-without renting the tracker.
+**Primary use case:** Keep 75 straight days of tasks honest and see what
+passed, what missed and what happens next.
 
 **Jobs to be done:**
 
@@ -99,12 +92,11 @@ archives every attempt, so a restart is a new chapter, not an erasure.
 
 ## Competitive Landscape
 
-**Direct:** same shelf, same problem.
+**Direct:** App Store competitors and prices observed in December 2026.
 
 - **Official 75 Hard app** ($4.99/mo, $39.99/yr) — strongest brand, but the
-  subscription switch created a documented backlash in r/75HARD (Mar 2025)
-  and left the "no subscription, one-time" gap open. Wins a single run on
-  price; loses on every run after the first and on accounts/privacy.
+  subscription switch drew complaints in r/75HARD (Mar 2025) and appears
+  in searches for "75 hard app without subscription".
 - **Reset75** (from $4.99/wk → ~$53.39 per run) — runs SEO content
   (`reset75.com/compare`); weekly billing is the weakness.
 - **BeHard** ($12.99/mo → ~$32.48 per run) — monthly, mid-priced; still a
@@ -112,8 +104,8 @@ archives every attempt, so a restart is a new chapter, not an erasure.
 - **Her 75** ($7.99/wk → ~$85.49 per run) — women-focused angle; the most
   expensive way to track one run.
 - **Pure 75** — the only competitor already attacking one-time pricing.
-  Our edge over it: free core (tracking costs nothing at all), bilingual
-  UI, and data-driven difficulty rather than a fixed preset.
+  Hardline offers free tracking and sharing, bilingual UI and configurable
+  difficulty.
 - **Coty** ($3.99/wk → ~$42.69 per run) — cheapest weekly rate, worst
   total per run at 10.7 weeks.
 
@@ -127,48 +119,23 @@ streaks, and can't be cited by AI answers as a recommendation.
 
 ## Differentiation
 
-**Key differentiators:**
-
-1. **One-time unlock, free tracking forever.** Nobody else gives the whole
-   tracker away and charges once, only for sharing. Only Pure 75 is
-   one-time at all.
-2. **On-device, no account.** No backend, no sync, no analytics; data
-   never leaves the phone (D10). The privacy line is a product fact, not
-   marketing.
-3. **Bilingual by design.** Spanish and English UI ship together (D06),
-   backed by measured demand: Mexico 79 % and Spain 75 % Hard share, on
-   par with the US (79 %).
-4. **Data-driven difficulty.** Hard (strict restart, default for 75 Hard),
-   Medium (3 grace misses, 7-day rollback), Soft (80 % pass ratio) from
-   the same engine (D09) — plus a custom day end (21:00–06:00, D11).
-5. **Every run after the first is $0.** The structural difference from
-   every subscription competitor; none of their pricing charts show it.
-
-**How we do it differently:** the paywall sits at sharing, not at
-tracking. A user never loses their streak, photos or history to a payment
-wall — they pay once, when they want to show the work off.
-
-**Why that's better:** it matches the challenge's economics (restarts are
-normal, so per-run billing is hostile) and the audience's mood (documented
-fatigue with the official app's subscription).
-
-**Why customers choose us:** buy-once price, privacy, Spanish UI, honest
-variant support — each is a measurable gap against the named competitors.
+1. **Free through every attempt.** Tracking, photos, history, widgets,
+   and sharing are included.
+2. **On-device, no account.** The app stores challenge data locally.
+   Sharing and export are user-initiated.
+3. **Bilingual by design.** English and Spanish ship together.
+4. **Challenge presets and custom rules.** Hard restarts after a miss,
+   Medium gives three grace misses then a seven-day rollback, and Soft
+   counts days at 80%. The user picks when the day ends (21:00–06:00).
 
 ## Objections
 
-| Objection                                          | Response                                                                                                                                                                                     |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "The official app is cheaper for one run."         | True on one run. Every run after the first is $0 here; and you keep no account, your data never leaves the phone, and the app speaks Spanish. The anchor is "one month of the official app". |
-| "Why pay at all? There are free trackers."         | Tracking stays free forever here too. The unlock buys only the share cards — photo, milestone, grid — and later duo challenges.                                                              |
-| "Do I need an account? What happens to my photos?" | No account. No network except the purchase itself. Everything lives on your phone (D10).                                                                                                     |
-| "Is a restart the end?"                            | No — attempts are archived, never deleted. A miss on Hard restarts at Day 1 by rule; your history is kept, and Medium/Soft presets soften the rule if that's the challenge you chose.        |
-
-**Anti-persona:** anyone who wants cloud sync, social/team accountability,
-or to run the official program's own content and coaching. Also Android
-users (iOS only). Free riders who want clean branded cards without paying —
-the watermark-hybrid model was considered and declined (D13): free users do
-not generate branded share cards.
+| Objection | Response |
+| --- | --- |
+| How much does Hardline cost? | The app and all of its features are free. |
+| Do I need an account? | Open the app and start. |
+| What happens to my photos? | They stay on your iPhone unless you share or export them. |
+| What happens when I restart? | The restart applies the challenge rules and archives your attempt. |
 
 ## Switching Dynamics
 
@@ -176,16 +143,13 @@ not generate branded share cards.
 a public complaint thread; weekly-billing surprises ($4.99/wk reads small,
 is ~$53/run); privacy worry about photos in an account.
 
-**Pull:** buy once and own it; free tracking; bilingual UI; archived
-restarts; the day ends when you say it does.
+**Pull:** Free tracking and sharing, bilingual UI, archived attempts and a custom day end.
 
 **Habit:** mid-run users won't switch mid-run — the switching moments are
 Day 1 (January), the February restart, and the moment a subscription
 renews.
 
-**Anxiety:** "pay again mid-challenge?" (that's why tracking is free);
-"will this app still exist?" (a one-time purchase with no server costs has
-no reason to die); "is my data safe?" (on-device answer is verifiable).
+**Anxiety:** Losing history after a restart, missing a day on an odd schedule and keeping photos private.
 
 ## Customer Language
 
@@ -201,9 +165,7 @@ in r/75HARD.
 - "app para el reto 75 hard"
 - subscription complaints about the official app in r/75HARD (Mar 2025)
 
-**Words to use:** buy once, one-time, free to track, no subscription, no
-account, offline, on your phone, tracker, streak, Day 1, restart,
-archived. Spanish: un solo pago, sin suscripción, sin cuenta, offline.
+**Words to use:** free, checklist, on your iPhone, streak, Day 1, archived attempts. Spanish: gratis, sin cuenta, lista diaria, racha, historial.
 
 **Words to avoid:** "75 hard" as our brand, slogan or domain — only as a
 factual reference to the challenge (trademark owned by 44Seven Media);
@@ -220,17 +182,16 @@ Frisella / 44Seven Media.
 | 75 Medium   | Community middle variant (~10 % of Hard's volume); first-class preset here.   |
 | Pass / miss | A day that met the challenge's rules / a day that did not.                    |
 | Day end     | The user's chosen logical midnight (21:00–06:00) that closes the day (D11).   |
-| Unlock      | The one-time non-consumable purchase that enables sharing (D13).              |
-| Share card  | Progress-photo, milestone or grid card the unlock enables.                    |
+| Share card  | Progress-photo, milestone or grid card the user can share.                    |
 | Streak      | Consecutive passing days, derived from the engine; shown per attempt.         |
 
 ## Brand Voice
 
 | Attribute                | Means                                                        | Doesn't mean                                         | Example line                                                                  |
 | ------------------------ | ------------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Factual                  | Numbers and dates beat adjectives; competitors named openly. | Cold, or bashing competitors.                        | "one 75-day run costs $42–85 on weekly-billed apps; $0 after the first here." |
-| Plain                    | Short sentences, common words, no hype.                      | Simpleminded or sloppy.                              | "No subscription, no account, no data leaves the phone."                      |
-| Private by default       | Privacy stated as a fact, verifiable in the product.         | Fear-mongering about other apps.                     | "Your data never leaves your phone."                                          |
+| Factual                  | Numbers and dates beat adjectives; competitors named openly. | Cold, or bashing competitors.                        | "one 75-day run costs $42–85 on weekly-billed apps; every Hardline attempt is free." |
+| Plain                    | Short sentences, common words, no hype.                      | Simpleminded or sloppy.                              | "Everything is included. Start without an account."                      |
+| Private by default       | Privacy stated as a fact, verifiable in the product.         | Fear-mongering about other apps.                     | "Your progress stays on your iPhone unless you share it."                                          |
 | Respectful of effort     | The challenge is hard; restarts are normal, never shamed.    | Softening the rules or the strict rule itself.       | "Attempts are archived, never deleted."                                       |
 | One voice, two languages | Spanish is a native voice, not a translated afterthought.    | Machine-translated ES or English-only "coming soon". | "English and Spanish, out of the box."                                        |
 
@@ -244,12 +205,10 @@ Frisella / 44Seven Media.
 - Social (Reddit floor): a real user's voice; competitors included; never
   sells — it exists so AI answers can cite us.
 
-**Terms we own:** Hardline, "buy once", "free to track", "no data leaves
-the phone".
+**Brand terms:** Hardline, daily checklist, progress grid, archived attempts.
 
-**Never use (and why):** "75 hard" as slogan/domain (44Seven Media owns
-the trademark — UDRP bait); "official" anywhere near us (we are not);
-"subscription" except in negation; "free trial" (D13 removed trials).
+Use challenge names only as factual references. Hardline’s messaging avoids
+promises about future pricing or affiliation with the official challenge.
 
 ## Proof Points
 
@@ -263,8 +222,7 @@ the trademark — UDRP bait); "official" anywhere near us (we are not);
 - Geography: Mexico 79 % / Spain 75 % Hard share, level with the US (79 %)
   — the bilingual wedge is measured.
 - Cost to track one 75-day run, per app-store listings checked Dec 2026:
-  $14.97 (official, 3 months) to $85.49 (Her 75); Hardline's second run
-  onward costs $0.
+  $14.97 (official, 3 months) to $85.49 (Her 75); Every Hardline run is free.
 
 **Customers:** none public yet (pre-launch).
 
@@ -275,80 +233,23 @@ instead (the KPI table tracks rating, never fake).
 
 | Theme             | Proof                                                                        |
 | ----------------- | ---------------------------------------------------------------------------- |
-| Buy once          | D13 model; competitor pricing table; only Pure 75 shares the one-time model. |
-| Private           | D10 architecture: no backend, no analytics, network only for StoreKit.       |
+| Free              | Tracking and every sharing format are included.                              |
+| Private           | On-device storage, no account and no in-app analytics.       |
 | Bilingual         | D06 ships EN + ES from day one; MX/ES measured demand.                       |
 | Honest difficulty | D09 presets from one engine; attempts archived, never deleted; D11 day end.  |
 
 ## Goals
 
-**Business goal:** flow installs through the Dec 26 – mid-January window
-(the season's main harvest) and convert a measurable share of each cohort
-to the one-time unlock, at an ad spend the money model can pay back.
-
-**Conversion action:** install (free) → unlock, which fires at the first
-share attempt — often days after install, so conversion is measured per
-full cohort, never at a deadline.
-
-**Current metrics:** pre-launch; none live yet. KPI targets from
-`strategy-map.md`: installs Dec 26 – Jan 15; install → unlock conversion
-per cohort; ASA CPI vs the breakeven gate; monthly AI shortlist rate
-(10–15 prompts × 3–5 runs); honest App Store rating.
+Grow first-time downloads, measure product page conversion and review
+feedback by storefront. See the [strategy map](../docs/marketing/strategy-map.md)
+for launch metrics.
 
 ## Paid Ads
 
-One paid channel only: **Apple Search Ads (ASA)** — ads inside App Store
-search results, bought per keyword, highest intent available (the searcher
-is already in the store).
-
-**Target CPA / ROAS:** breakeven CPI = `net × u`, where net = unlock price
-× 0.7 (30 % Apple cut; × 0.85 under the Small Business Program) and u =
-install → unlock conversion of the full cohort. Example: $12.99 unlock at
-15 % unlock conversion → CPI ≤ $1.36. Every dollar of net revenue raises
-the affordable-CPI line proportionally.
-
-**Hard floor (kill gate):** if unlock revenue < ASA spend across the full
-January–February cohort (~500 installs), cut the budget and lean on ASO +
-organic + AI surfaces. Do not scale a losing number into the March decay.
-Kill/scale read lands Jan 15; ASA first read Jan 10.
-
-**Monthly budget and pacing:** $20–30/day, exact-match keywords only.
-Pacing follows the measured curve: ramp from mid-December (interest
-already 90), push hard Dec 26 – March, baseline April–September, dark
-October–November (measured trough 43–53) unless the CPI gate says
-otherwise.
-
-**Conversions that count:**
-
-| Action          | Means                         | Value                        | Feeds bidding?                             |
-| --------------- | ----------------------------- | ---------------------------- | ------------------------------------------ |
-| Install         | ASA tap → App Store install   | feeds the cohort denominator | yes (ASA post-install reports)             |
-| Unlock purchase | first share attempt → paywall | the revenue event            | measured per cohort; no trial exists (D13) |
-
-**Known tracking weaknesses:** unlock lags install by days (share happens
-mid-challenge), so weekly ROAS reads are meaningless — judge full cohorts.
-No third-party attribution exists (and the app itself is analytics-free);
-truth comes from App Store Connect's search-term report plus StoreKit
-revenue. Spanish ad groups (MX, ES storefronts) are the cheaper, open
-segment.
-
-**Good install vs. cheap install:** a good install converts to an unlock
-inside the cohort window; a cheap install that never shares is worth
-nothing. Judge by cohort unlock revenue, not by CPI alone.
-
-**Campaigns (draft convention, none live yet):** `[tier]-[language]` per
-the keyword tiers in `search-demand.md` — `direct-en`, `direct-es`,
-`variants-en` (75 soft / 75 medium), `competitor-en` (conquesting:
-`reset75`, `pure 75`, `her 75`, `75 hard official`), `freeintent-en`,
-`creator-en` (`andy frisella`).
-
-**Agent may:** read reports pasted into this repo, draft keywords, ad
-groups, negatives and copy, compute the breakeven line, flag when the gate
-trips, recommend kill/scale.
-
-**Agent may not (without approval):** touch the ASA account in any way —
-no logins, no budget changes, no bids, no pausing or launching, no
-creative publication. All account actions are the owner's.
+Launch is organic. [Apple Ads campaign options](../docs/marketing/asa-plan.md)
+are draft only and require separate spend approval. Report acquisition costs
+and first-time downloads where available. Paid sharing revenue is absent
+from the free release.
 
 ## Learnings
 
@@ -360,6 +261,8 @@ first, ~20 active entries max._
 |      |          |          |            |        |
 
 ## Changelog
+
+- v2 (2026-12-25) — Free release positioning, localized launch copy and acquisition reporting.
 
 - v1 (2026-12-06) — Initial context: positioning, audience, competitor
   landscape, differentiation, D13 money model, customer-language proxies,

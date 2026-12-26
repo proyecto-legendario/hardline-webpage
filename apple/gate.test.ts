@@ -1,6 +1,7 @@
 import {
   breakevenCpi,
   buildDraft,
+  buildFreeReleaseReport,
   gateStatus,
   netRevenue,
   observedUnlockRate,
@@ -34,19 +35,19 @@ describe("observedUnlockRate", () => {
 });
 
 describe("gateStatus", () => {
-  it("kills a losing cohort (unlock revenue < ASA spend)", () => {
-    expect(gateStatus(5, 30)).toBe("kill");
+  it("reports a shortfall when proceeds fall below spend", () => {
+    expect(gateStatus(5, 30)).toBe("shortfall");
   });
-  it("scales when unlock revenue covers ASA spend", () => {
-    expect(gateStatus(30, 30)).toBe("scale");
+  it("reports coverage when unlock revenue covers ASA spend", () => {
+    expect(gateStatus(30, 30)).toBe("covered");
   });
-  it("scales when unlock revenue exceeds ASA spend", () => {
-    expect(gateStatus(31, 30)).toBe("scale");
+  it("reports coverage when unlock revenue exceeds ASA spend", () => {
+    expect(gateStatus(31, 30)).toBe("covered");
   });
 });
 
 describe("buildDraft", () => {
-  it("states the breakeven line and the gate in plain numbers", () => {
+  it("states historical breakeven and coverage in plain numbers", () => {
     const draft = buildDraft({
       price: 12.99,
       smallBusiness: false,
@@ -58,10 +59,10 @@ describe("buildDraft", () => {
     });
     expect(draft).toContain("breakeven CPI at u = 15.0%: $1.36");
     expect(draft).toContain("actual CPI $0.28");
-    expect(draft).toContain("unlock revenue $18.2 vs ASA spend $34.1 → kill");
+    expect(draft).toContain("unlock revenue $18.2 vs ASA spend $34.1 → shortfall");
   });
 
-  it("kills the cohort when spend outpaces unlock revenue", () => {
+  it("reports a shortfall without a spend instruction", () => {
     const draft = buildDraft({
       price: 12.99,
       smallBusiness: false,
@@ -71,8 +72,8 @@ describe("buildDraft", () => {
       iapUnits: 4,
       unlockRevenue: 8.7,
     });
-    expect(draft).toContain("→ kill");
-    expect(draft).toContain("cut spend");
+    expect(draft).toContain("→ shortfall");
+    expect(draft).not.toContain("draft:");
   });
 
   it("degrades gracefully when reports are missing", () => {
@@ -85,7 +86,26 @@ describe("buildDraft", () => {
       iapUnits: null,
       unlockRevenue: null,
     });
-    expect(draft).toContain("no u (pass --u or export both reports)");
-    expect(draft).not.toContain("gate:");
+    expect(draft).toContain("no u (pass --u or provide both historical report paths)");
+    expect(draft).not.toContain("historical coverage:");
+  });
+});
+
+describe("buildFreeReleaseReport", () => {
+  it("summarizes paid acquisition without applying the historical unlock model", () => {
+    const report = buildFreeReleaseReport({ spend: 34.1, installs: 120 });
+
+    expect(report).toContain("Reported spend: 34.1 (account currency)");
+    expect(report).toContain("Reported installs: 120");
+    expect(report).toContain("Reported cost per install: 0.28 (account currency)");
+    expect(report).not.toMatch(/unlock|breakeven|scale|kill/);
+  });
+
+  it("does not infer an install cost from a zero denominator", () => {
+    expect(buildFreeReleaseReport({ spend: 10, installs: 0 })).toContain("unavailable with zero installs");
+  });
+
+  it("distinguishes a missing export from zero installs", () => {
+    expect(buildFreeReleaseReport(null)).toContain("No Apple Ads export found");
   });
 });

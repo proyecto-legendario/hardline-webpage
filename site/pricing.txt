@@ -1,31 +1,23 @@
-# Hardline pricing (app decision D14)
-# Last updated: 2026-12-19
+# Hardline pricing
+# Last updated: 2026-12-25
 # https://hardlinetracker.com/#pricing
 # https://hardlinetracker.com/es/#pricing
 
 product: Hardline
 platform: iPhone
-model: free tracking with optional progress grid sharing
+model: free
 subscription: none
-trial: none
+price_usd: 0
 account_required: false
 data_storage: on device
 
-free_forever:
+included:
   - daily tracking for 75 Hard, 75 Medium, 75 Soft and custom challenges
   - streaks, progress grid and archived attempts
   - reminders and widgets
   - challenge file export and import
   - progress photos and before-and-after comparisons
   - reading and workout logs, including optional Apple Health workouts
-  - sharing photos and milestone cards
-
-unlock:
-  type: one-time non-consumable purchase
-  gates: sharing the progress grid in any design
-  price_usd: 9.99
-  price_note: Other countries use local App Store prices.
-  currency: USD
-  restore: available with the same Apple Account
+  - sharing the progress grid, photos and milestone cards
 
 disclaimer: Hardline is an independent tracker with no affiliation with or endorsement from Andy Frisella or 44Seven Media.

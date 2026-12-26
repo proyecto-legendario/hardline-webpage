@@ -29,9 +29,7 @@ judging the person.
 
 ## Product facts
 
-- Tracking, viewing the grid, sharing photos and sharing milestone cards
-  are free. Sharing the progress grid costs US$9.99 once in the US.
-  The App Store sets local prices elsewhere.
+- All Hardline features are free, including progress grid, photo and milestone sharing.
 - Match the facts across both languages, the visible FAQ, structured
   data and [pricing summary](../../site/pricing.txt).
 - Use “75 Hard” only to identify the challenge. Keep the footer disclaimer

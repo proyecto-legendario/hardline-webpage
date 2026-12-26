@@ -1,10 +1,6 @@
-# Reports, gate math and key setup — Apple APIs
+# Read-only reports and key setup — Apple APIs
 
-Where the Apple data lives, how the gate is computed, and how the owner
-creates the credentials. Companion docs: [`strategy-map.md`](./strategy-map.md)
-(money model, KPIs) and [`asa-plan.md`](./asa-plan.md) (campaign structure).
-The `market` subagent pulls spend and revenue through local export scripts
-defined here; every write action on the accounts stays with the owner.
+Export discovery and acquisition data for the free release. See the [Apple Ads draft](./asa-plan.md) for the optional test and [launch metrics](./strategy-map.md) for the organic launch.
 
 ## Report files
 
@@ -14,26 +10,20 @@ overwrites its own date, nothing else.
 
 | File                        | Produced by              | Contents                                            |
 | --------------------------- | ------------------------ | --------------------------------------------------- |
-| `asa-YYYY-MM-DD.json`       | `npm run apple:asa-export` | ASA campaigns report for one day: spend, taps, impressions per ad group, plus the search-term report (per-keyword CPI) |
+| `asa-YYYY-MM-DD.json`       | `npm run apple:asa-export` | Apple Ads report for one day, including ad group and search-term activity |
 | `asc-sales-YYYY-MM.json`    | `npm run apple:asc-export` | App Store Connect sales report for one month: downloads and IAP units/proceeds |
 
-`npm run apple:gate` reads both directories, computes the breakeven CPI
-and the gate status below, and prints a kill/scale draft in plain numbers.
+Run `npm run apple:gate` for the latest available Apple Ads export's spend,
+installs and CPI. It is a read-only report without budget recommendations.
+For archived results, use
+`npm run apple:gate -- --historical --asa-report path/to/asa.json --asc-report path/to/asc.json`.
+Verify the app, reporting window and USD spend before comparing those exports.
+The free build has zero direct purchase proceeds.
 
-## Gate math
-
-The rule, verbatim from [`strategy-map.md`](./strategy-map.md) — this is
-the decision rule, not a suggestion:
-
-> **Gate:** if unlock revenue < ASA spend across a full January–February
-> cohort (~500 installs), cut spend and lean on ASO + organic + AI
-> surfaces. Do not scale a losing number into the March decay.
-
-- **Breakeven CPI** = `net × u`, where net = unlock price × 0.7 (× 0.85
-  under the Small Business Program) and u = install → unlock conversion
-  of the full cohort. Example: $12.99 unlock at 15 % → CPI ≤ $1.36.
-- Judge full cohorts, never weekly reads: the paywall fires at the first
-  share attempt, often days after install.
+For any future approved test, evaluate first-time tap-through downloads and
+cost per first-time download in Apple Ads. Keep redownloads and view-through
+metrics separate. Aggregate App Store Connect results have a different
+attribution basis. See [test evaluation](./asa-plan.md#evaluation-after-separate-spend-approval).
 
 ## Owner key-creation steps (one-time, owner-only)
 
@@ -84,16 +74,14 @@ The `market` subagent (`.opencode/prompts/market.md`, permissions in
 - Runs `npm run apple:asa-export`, `npm run apple:asc-export` and
   `npm run apple:gate` — the only shell it is allowed.
 - Reads `docs/marketing/**` and edits only `docs/marketing/**` (KPI
-  updates, kill/scale drafts).
+  updates and analysis).
 - Denied, verbatim: **no ASA/ASC writes, no publishing, no key creation,
   never read or print `*.env*` or secrets, no subagents.**
 
 Every write action — budgets, bids, keyword adds, listing changes — is an
 owner action in the ASA dashboard and App Store Connect (`asa-plan.md`).
 
-## No keys yet
+## Missing data and credentials
 
-The ASA account and the App Store Connect app record do not exist until
-the app ships (plan 008). Until then the scripts find no keys, print the
-owner setup steps above and **exit 0** — no error, no retry loop. Keys
-are created once the accounts exist, after launch.
+When keys or reports are absent, use the owner setup above where authorized.
+Treat absent or suppressed report rows as missing evidence.

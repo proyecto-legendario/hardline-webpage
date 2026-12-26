@@ -28,7 +28,7 @@
 | 1   | Retos listos en 3 niveles           | 75 Hard, Medium o Soft. Eliges qué tan estricto quieres que sea.                                  | target        | `src/challenges/templates/*.json`, README     |
 | 2   | Tu checklist diario                 | Marcas tus tareas en un toque. Cuando terminas la lista, el día queda completo.                   | check-square  | `src/app/(tabs)/today.tsx`, UC-2/3            |
 | 3   | Recordatorio "estás por fallar"     | Te avisa antes de que acabe el día, solo si te falta algo.                                        | bell          | `settings/reminders.tsx`, onboarding paso 4   |
-| 4   | Fotos de progreso con antes/después | Ves tu cambio día a día. Las fotos no salen de tu iPhone.                                         | camera        | `photos/compare.tsx`, UC-10                   |
+| 4   | Fotos de progreso con antes/después | Ves tu cambio día a día. Las fotos se quedan en tu iPhone hasta que tú las compartes.                                         | camera        | `photos/compare.tsx`, UC-10                   |
 | 5   | Widgets y Apple Health              | Ves tu avance desde la pantalla de inicio o de bloqueo. Tus entrenamientos marcan la tarea solos. | smartphone    | `targets/widget/`, `settings/health.tsx`      |
 
 **Resto de funcionalidades:**
@@ -54,22 +54,20 @@
 ## Diferenciadores
 
 - **100 % local:** sin cuenta, sin servidor y sin analíticas. En la App Store figura como "Data Not Collected".
-- **Gratis para siempre:** todo el seguimiento es gratis, sin periodo de prueba ni cuenta atrás.
-- **Pago único y opcional:** no es una suscripción.
+- **Gratis:** incluye todo el seguimiento y las opciones para compartir.
+- **Comparte tu progreso:** incluye tarjetas de hitos, fotos y la cuadrícula.
 - **Entiende las reglas del reto:** reinicio, fallos perdonados, retroceso de días o porcentaje mínimo.
 - **Día flexible:** pensado para quien se acuesta tarde o trabaja de noche.
 - **Sin culpa:** fallar no borra nada. Tu historial se conserva.
 
-## Planes y precio (→ pricing)
+## Precio
 
-| Gratis                                                                                                 | Desbloqueo de por vida                                                                      |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Retos, checklist, recordatorios, fotos, widgets, Health, historial, lectura, exportar, tarjetas de hito | Todo lo gratis + **compartir la cuadrícula de progreso** en redes, con todos sus diseños    |
-| 0 MXN                                                                                                  | Pago único, **200 MXN / 10 US$** · sin suscripción · restaurable                        |
+Hardline es gratis. Incluye el seguimiento de todos tus retos y todas las
+opciones para compartir, incluida la cuadrícula de progreso.
 
 ## FAQ (→ objeciones)
 
-- **¿Es una suscripción?** No. Es gratis, y hay un único pago opcional.
+- **¿Cuánto cuesta Hardline?** Es gratis, incluida la cuadrícula para compartir.
 - **¿Qué pasa con mis fotos y datos?** Se quedan en tu iPhone, y la app borra la ubicación de las fotos. Solo salen si tú los compartes.
 - **¿Necesito una cuenta?** No. Abres la app y empiezas.
 - **¿Qué pasa si fallo un día?** Depende del nivel. Hard vuelve al Día 1, Medium perdona 3 fallos y Soft nunca reinicia. Además, puedes registrar un día que olvidaste anotar.
@@ -77,7 +75,6 @@
 - **¿Puedo hacer mi propio reto?** Sí, con hasta 12 tareas y tus propias reglas.
 - **¿Hay versión para Android?** No, por ahora solo iPhone (iOS 16.4+, widgets desde iOS 17).
 - **¿Funciona con Apple Health?** Es opcional. Si lo activas, tus entrenamientos marcan la tarea solos, y lo que cambies a mano siempre tiene prioridad.
-- **Si cambio de iPhone, ¿pierdo la compra?** No, puedes restaurarla. [SUPUESTO: los datos del reto no se sincronizan solos entre dispositivos]
 
 ## CTA
 
@@ -86,10 +83,8 @@
 
 ## Supuestos sin confirmar
 
-1. ~~**Precio**~~ — confirmado el 2026-12-17: **200 MXN o 10 US$**.
-2. **Datos al cambiar de iPhone:** no encontré sincronización con iCloud, así que asumo que el historial no se migra solo. Confirmar si la copia de seguridad de iOS lo cubre.
-3. **Disponibilidad en la App Store:** la app no está publicada todavía. StoreKit, HealthKit, notificaciones y widgets aún no se han probado en un dispositivo real (`known-limitations.md`).
-4. **Uso de "75 Hard" en la landing:** es una marca registrada de su creador (`known-limitations.md` #18). Conviene revisar si puede ir en el titular o solo como descriptor ("para retos tipo 75 Hard").
-5. **En Family Sharing:** el desbloqueo puede compartirse con la familia o no (está marcado como opcional).
-6. **El nombre "Hardline":** figura como provisional en la documentación.
-7. **El titular, el CTA y los iconos:** son propuestas, no copy existente de la app.
+1. **Datos al cambiar de iPhone:** no encontré sincronización con iCloud, así que asumo que el historial no se migra solo. Confirmar si la copia de seguridad de iOS lo cubre.
+2. **Disponibilidad en la App Store:** la app no está publicada todavía. Confirma el estado de distribución antes de habilitar la descarga.
+3. **Uso de "75 Hard" en la landing:** es una marca registrada de su creador (`known-limitations.md` #18). Conviene revisar si puede ir en el titular o solo como descriptor ("para retos tipo 75 Hard").
+4. **El nombre "Hardline":** figura como provisional en la documentación.
+5. **El titular, el CTA y los iconos:** son propuestas, no copy existente de la app.

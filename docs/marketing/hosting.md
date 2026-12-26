@@ -26,6 +26,17 @@ The policy text comes from `docs/privacy-policy.md` in the app repo
 ever removed, the URL field can fall back to the domain root — but
 keep the pages: review expects a policy URL that is the policy.
 
+## Free App Store release
+
+Use the localized homepages for marketing and support. Before app submission,
+verify the production privacy pages describe on-device storage, optional
+Apple Health access and user-initiated sharing. Website analytics are
+documented separately on each policy page.
+
+The landing links to its app tour until the free iOS listing is available.
+After publication, verify the product page in the target storefronts and
+add direct App Store download links to the English and Spanish homepages.
+
 ## Search Console and search submissions
 
 Google Search Console verification and sitemap submission have not been
