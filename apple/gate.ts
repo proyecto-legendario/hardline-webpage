@@ -1,18 +1,12 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 
-// Breakeven CPI and the unlock-revenue gate (D13) — the math from
-// docs/marketing/strategy-map.md and docs/marketing/asa-plan.md:
+// The retired D13 unlock-revenue model is retained for historical analysis:
 //
 //   net revenue        = unlock price × 0.7 (30% Apple cut)
 //                        or × 0.85 (15% under the Small Business Program)
 //   breakeven CPI      = net × u          (u = install → unlock conversion)
-//   gate               = unlock revenue vs ASA spend across a full cohort
-//                        ("if unlock revenue < ASA spend … cut spend")
-//
-// The pure functions are jest-tested; the CLI at the bottom reads the
-// exported reports under docs/marketing/data/apple/ and prints the
-// kill/scale draft in plain numbers.
+//   coverage           = unlock revenue vs ASA spend for the same cohort
 
 export type AppleCut = 0.7 | 0.85;
 
@@ -36,14 +30,14 @@ export function observedUnlockRate(
   return installs > 0 ? iapUnits / installs : null;
 }
 
-export type GateStatus = "scale" | "kill";
+export type GateStatus = "covered" | "shortfall";
 
-/** The D13 gate: unlock revenue < ASA spend across the cohort → kill. */
+/** Historical comparison of unlock proceeds and spend for a matching cohort. */
 export function gateStatus(
   unlockRevenue: number,
   asaSpend: number,
 ): GateStatus {
-  return unlockRevenue >= asaSpend ? "scale" : "kill";
+  return unlockRevenue >= asaSpend ? "covered" : "shortfall";
 }
 
 export interface DraftInput {
@@ -69,10 +63,10 @@ export function buildDraft(input: DraftInput): string {
     ? "Small Business Program 15%"
     : "Apple cut 30%";
   const lines: string[] = [];
-  lines.push("Hardline cohort draft — breakeven CPI = net × u (plan 013 gate)");
+  lines.push("Historical unlock model — breakeven CPI = net × u");
   lines.push(`unlock price: $${round2(input.price)} → net $${netRevenue(input.price, cut)} (${cutLabel})`);
   if (input.unlockRate === null) {
-    lines.push("breakeven CPI: unknown — no u (pass --u or export both reports)");
+    lines.push("breakeven CPI: unknown — no u (pass --u or provide both historical report paths)");
   } else {
     lines.push(`breakeven CPI at u = ${(input.unlockRate * 100).toFixed(1)}%: $${breakevenCpi(netRevenue(input.price, cut), input.unlockRate)}`);
   }
@@ -96,20 +90,34 @@ export function buildDraft(input: DraftInput): string {
     lines.push(`measured u: ${(measured * 100).toFixed(1)}%`);
   }
   if (input.unlockRevenue === null) {
-    lines.push("unlock revenue: no USD proceeds in the ASC export (convert or extend gate.ts)");
+    lines.push("unlock revenue: no USD proceeds in the ASC export");
   }
   if (input.unlockRevenue !== null && input.asaSpend !== null) {
     lines.push(
-      `gate: unlock revenue $${round2(input.unlockRevenue)} vs ASA spend $${round2(input.asaSpend)} → ${gateStatus(input.unlockRevenue, input.asaSpend)}`,
+      `historical coverage: unlock revenue $${round2(input.unlockRevenue)} vs ASA spend $${round2(input.asaSpend)} → ${gateStatus(input.unlockRevenue, input.asaSpend)}`,
     );
-    if (gateStatus(input.unlockRevenue, input.asaSpend) === "kill") {
-      lines.push("draft: cut spend, lean on ASO + organic + AI surfaces; do not scale into the March decay.");
-    } else {
-      lines.push("draft: gate holds — move budget toward the best-unlocking ad groups (never Oct–Nov dark).");
-    }
   } else if (input.unlockRevenue !== null) {
-    lines.push(`unlock revenue: $${round2(input.unlockRevenue)} — missing ASA spend for the gate`);
+    lines.push(`unlock revenue: $${round2(input.unlockRevenue)} — missing ASA spend for the comparison`);
   }
+  return lines.join("\n");
+}
+
+export function buildFreeReleaseReport(
+  asa: { spend: number; installs: number } | null,
+): string {
+  const heading = "Hardline free release. Apple Ads reporting only.";
+  if (asa === null) {
+    return `${heading}\nNo Apple Ads export found. Run npm run apple:asa-export if reporting access is available.`;
+  }
+  const lines = [
+    heading,
+    "Totals cover all campaigns in the export.",
+    `Reported spend: ${round2(asa.spend)} (account currency)`,
+    `Reported installs: ${asa.installs}`,
+    asa.installs > 0
+      ? `Reported cost per install: ${round2(asa.spend / asa.installs)} (account currency)`
+      : "Reported cost per install: unavailable with zero installs",
+  ];
   return lines.join("\n");
 }
 
@@ -119,7 +127,11 @@ export function buildDraft(input: DraftInput): string {
 function argValue(flag: string): string | undefined {
   const index = process.argv.indexOf(flag);
   if (index === -1) return undefined;
-  return process.argv[index + 1];
+  const value = process.argv[index + 1];
+  if (value === undefined || value.startsWith("--")) {
+    throw new Error(`Missing value for ${flag}`);
+  }
+  return value;
 }
 
 function hasFlag(flag: string): boolean {
@@ -131,9 +143,7 @@ interface GateFiles {
   asc: { units: number; usdProceeds: number | null; currencies: string[] } | null;
 }
 
-function readGateFiles(dataDir: string): GateFiles {
-  const asaFile = latestMatch(dataDir, /^asa-\d{4}-\d{2}-\d{2}\.json$/);
-  const ascFile = latestMatch(dataDir, /^asc-sales-\d{4}-\d{2}\.json$/);
+function readGateFiles(asaFile: string | undefined, ascFile: string | undefined): GateFiles {
   return { asa: asaFile ? readAsa(asaFile) : null, asc: ascFile ? readAsc(ascFile) : null };
 }
 
@@ -191,18 +201,23 @@ function readAsc(path: string): { units: number; usdProceeds: number | null; cur
 
 async function cli(): Promise<void> {
   const dataDir = path.resolve(process.cwd(), "docs/marketing/data/apple");
-  // Owner decision Dec 17, 2026 (first-customer-runbook.md): unlock is
-  // $9.99. Override with --price if App Store Connect ever changes it.
+  if (!hasFlag("--historical")) {
+    const asaFile = latestMatch(dataDir, /^asa-\d{4}-\d{2}-\d{2}\.json$/);
+    console.log(buildFreeReleaseReport(asaFile === null ? null : readAsa(asaFile)));
+    if (asaFile !== null) console.log(`Source: ${path.relative(process.cwd(), asaFile)}`);
+    return;
+  }
+
+  // The retired offer was proposed at $9.99.
   const price = Number(argValue("--price") ?? 9.99);
   const smallBusiness = hasFlag("--small-business");
   const flagU = argValue("--u");
 
-  const files = readGateFiles(dataDir);
-  if (files.asa === null && files.asc === null) {
-    console.log(
-      `No exported reports in docs/marketing/data/apple/ yet.\nRun: npm run apple:asa-export and npm run apple:asc-export\n(owner-created keys required — setup steps in docs/marketing/reports.md)`,
-    );
-    return;
+  const asaFile = argValue("--asa-report");
+  const ascFile = argValue("--asc-report");
+  const files = readGateFiles(asaFile, ascFile);
+  if (files.asa !== null && files.asc !== null) {
+    console.log("Historical comparison assumes matching app, reporting windows, and USD spend. Verify those inputs before interpreting the totals.");
   }
 
   const installs = files.asa?.installs ?? null;
@@ -226,7 +241,7 @@ async function cli(): Promise<void> {
     }),
   );
   if (files.asc !== null && files.asc.usdProceeds === null) {
-    console.log(`note: ASC proceeds are in ${files.asc.currencies.join(", ") || "no currency rows"} — not USD, gate comparison skipped`);
+    console.log(`note: ASC proceeds are in ${files.asc.currencies.join(", ") || "no currency rows"} — no USD proceeds available for comparison`);
   }
 }
 

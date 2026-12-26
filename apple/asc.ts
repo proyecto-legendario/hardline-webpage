@@ -161,8 +161,8 @@ interface ProceedRow {
   units: number;
 }
 
-/** The unlock is a non-consumable IAP: product types like 1T/2T/7T (one-time
- * IAP), 1F (free subscriptions), 1U (paid subscriptions). Pure app rows are
+/** IAP product types include 1T/2T/7T (one-time IAP), 1F (free
+ * subscriptions), and 1U (paid subscriptions). Pure app rows are
  * 1/2/7 (iPhone/iPad/universal); 3/9 updates carry no proceeds. */
 function isIapRow(type: string): boolean {
   return /[TFU]$/.test(type);
@@ -251,7 +251,6 @@ async function main(): Promise<void> {
     month,
     appUnits,
     iap: {
-      // the one-time unlock is the only IAP; every row here is unlock revenue
       units: iap.reduce((sum, row) => sum + row.units, 0),
       proceeds: iap.map((row) => ({ currency: row.currency, amount: Math.round(row.amount * 100) / 100, units: row.units })),
     },

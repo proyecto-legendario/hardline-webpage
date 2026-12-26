@@ -1,206 +1,37 @@
-# Go-to-market strategy map
+# Go-to-market strategy
 
-Visual summary of how Hardline gets discovered, installed and paid for.
-Companion doc: [`search-demand.md`](./search-demand.md) (what demand looks
-like and the keyword tiers). Both are living docs — update when evidence
-changes.
+Hardline is a free iPhone tracker for 75 Hard, 75 Medium, 75 Soft and custom
+challenges. Track every attempt and share photo cards, milestones and the
+progress grid. The app works in English and Spanish without an account.
+Challenge data stays on the device unless the user chooses to share or export.
 
-**Positioning (the whole pitch in one line):** the 75 Hard tracker you buy
-once. No subscription, no account, no data leaves the phone. English and
-Spanish.
+## Where people discover Hardline
 
-**Deliberately skipped:** TikTok and Instagram organic content, and YouTube
-(owner call, Dec 2026). Demand is search-driven, so we buy intent instead
-of riding the trend. One exception kept, because it feeds AI answers, not
-"social": **Reddit** — the floor below.
+| Surface | Role | Launch check |
+| --- | --- | --- |
+| App Store search | Catch challenge and tracker intent | Publish the [localized listing](./aso-listing.md) and screenshots that show how the app works |
+| Web search | Explain rules, restarts, variants and cost | Keep English and Spanish landing pages, comparison, guides, pricing and support accurate |
+| AI answers | Supply first-party product facts | Keep schema, `llms.txt`, `pricing.txt` and dated guidance consistent with the release |
+| Community | Answer relevant challenge-tracking questions | Disclose the relationship when mentioning Hardline and follow community rules |
+| Apple Ads | Optional acquisition experiment | Keep the [campaign draft](./asa-plan.md) for separate budget approval |
 
-The Reddit floor (~20 min/week): answer questions and
-app-recommendation threads in r/75HARD as a real user. Mention Hardline
-only when it honestly fits — what it costs, what it lacks, competitors
-included. The community smells marketing from far away and bans it. The
-point is to exist in the threads AI answers cite, not to advertise.
+The historical Google Trends curve puts the peak around January and
+shows sustained interest through March. Use
+[search-demand.md](./search-demand.md) to prioritize launch updates and
+Spanish coverage. The curve is a proxy for interest across the web.
 
-## Demand → surfaces → conversion
+## What to measure
 
-```mermaid
-flowchart LR
-    subgraph D["Where demand shows up"]
-        AS["App Store search\n'75 hard' + variants"]
-        G["Google\n'best 75 hard app'"]
-        AI["AI answers\nChatGPT, Perplexity,\nAI Overviews"]
-        R["Reddit\nr/75HARD app-rec threads"]
-    end
+| Metric | Source | Interpretation |
+| --- | --- | --- |
+| First-time downloads | App Store Connect | Report by storefront and source where available |
+| Product page conversion | App Store Connect | Compare equivalent sources and dates when testing creative |
+| Site-to-store clicks | Existing Vercel Web Analytics | Leading signal once the verified download links are enabled |
+| Retention | App Store Connect, where available | Use Apple’s reported cohorts and note coverage |
+| Ratings and reviews | App Store Connect | Follow themes in genuine reviews |
+| AI shortlist rate | Monthly prompt sample | Record the prompt, storefront and mentions over repeated runs |
 
-    subgraph S["Owned + earned surfaces"]
-        ASO["ASO listing\nkeywords, screenshots,\nratings"]
-        L["Landing page\nserver-rendered,\nllms.txt, pricing.txt,\ncalculator, compare pages"]
-        ASA["Apple Search Ads\nexact-match,\ncompetitor + Spanish terms"]
-    end
-
-    subgraph C["Funnel"]
-        I["Install\n(free tracking)"]
-        U["Unlock-conversion\nper install cohort"]
-        P["One-time unlock\n(sharing)"]
-    end
-
-    AS --> ASO --> I
-    AS --> ASA --> I
-    G --> L --> I
-    AI --> L
-    AI --> ASO
-    R --> ASO
-    R --> L
-    I --> U --> P
-```
-
-Two different AI games, both played:
-
-- **Cited** — our pages get quoted. We control this: answer blocks,
-  `llms.txt`, `pricing.txt`, dated content, schema.
-- **Recommended** — we make the shortlist for "what app tracks 75 hard".
-  Needs third-party consensus: App Store ratings, Reddit. Owned
-  content alone cannot buy this.
-
-## Runway to the January window
-
-The one date that matters: installs must be flowing by **Dec 26**. The
-measured curve (worldwide Google Trends, 5-year average, Jan = 100 in
-[`search-demand.md`](./search-demand.md)) says the heavy season runs
-**Dec (90) → Mar (88)** with the summit Dec 26 – mid-January, and the
-trough is October – November (43–53). January 2026 measured ~29 % below
-January 2025 — the viral peak has passed; plan budget on the 5-year shape,
-not the best year.
-
-```mermaid
-gantt
-    title Dec 2026 → Mar 2027
-    dateFormat YYYY-MM-DD
-    axisFormat %b %d
-
-    section Ship before peak
-    ASO keywords + screenshots          :a1, 2026-12-04, 8d
-    Landing page + llms.txt + calculator :a2, 2026-12-08, 12d
-
-    section Heavy season (Dec 26 – Mar 15, measured)
-    Apple Search Ads live                 :b1, 2026-12-26, 79d
-    Reddit participation (continuous)     :b2, 2026-12-26, 38d
-
-    section Read and decide
-    ASA first read (CPA, unlock conv.)    :c1, 2027-01-10, 5d
-    Kill / scale decision                 :milestone, 2027-01-15, 0d
-    Monthly AI prompt check               :c2, 2027-01-15, 7d
-```
-
-## Channels
-
-| Channel            | Role                        | Cost            | Effort              |
-| ------------------ | --------------------------- | --------------- | ------------------- |
-| ASO                | every surface feeds it      | free            | one focused pass    |
-| Landing + llms.txt | **shipped** — live at `https://hardline-webpage.vercel.app` (domains purchased Dec 17, 2026: `hardlinetracker.com` canonical, `hardline75.com` 301 — DNS attach pending, see [`hosting.md`](./hosting.md)); repo: [`hardline-webpage`](https://github.com/proyecto-legendario/hardline-webpage); Vercel Web Analytics live; dedicated 75 Soft / 75 Medium pages (EN + ES) shipped Dec 18, 2026 | ~free (Vercel hobby) | biggest build unit — done |
-| Apple Search Ads   | the only paid channel       | $20–30/day      | low, after keywords |
-| r/75HARD           | AI corpus + direct installs | free            | 20 min/week floor   |
-| AI-answer presence | cited → recommended         | free            | monthly check       |
-
-## Money model and the one gate
-
-**ASA = Apple Search Ads**: the ads shown inside App Store search results,
-bought per keyword. Highest-intent channel there is — the searcher is
-already in the store with a thumb on Install.
-
-**Model (D13, decided Dec 2026): the app is free; a one-time
-non-consumable unlock pays for sharing** — photo, milestone and grid
-cards — and later, when it ships, duo challenges. Tracking is free
-forever. Revenue math:
-
-```
-unlock price            set in App Store Connect ($9.99–$14.99 suggested)
-Apple cut               30 % (15 % under the Small Business Program)
-net revenue             price × 0.7 (or × 0.85)
-
-install → unlock        u   (unknown — measure over a full cohort in January)
-breakeven CPI           net × u
-example $12.99, u = 15 %  → CPI ≤ $1.36
-```
-
-- Run ASA at $20–30/day exact-match; measure unlocks per install cohort —
-  the paywall fires at the first share attempt, often days after install —
-  not at an arbitrary trial deadline.
-
-```mermaid
-xychart-beta
-    title "Max profitable ASA CPI by install→unlock conversion ($12.99 unlock, 30 % cut)"
-    x-axis ["5%", "10%", "15%", "20%", "25%", "30%", "35%", "40%"]
-    y-axis "Max CPI (USD)" 0 --> 4
-    line [0.45, 0.91, 1.36, 1.82, 2.27, 2.73, 3.18, 3.64]
-```
-
-Every point on the line is `net × u`: the ad spend per install must stay
-under it or the January cohort loses money. Example: at 15 % unlock
-conversion and a $12.99 unlock, an install above ~$1.36 never pays back.
-
-- **Gate:** if unlock revenue < ASA spend across a full January–February
-  cohort (~500 installs), cut spend and lean on ASO + organic + AI
-  surfaces. Do not scale a losing number into the March decay.
-- The pull and the math are scripted: [`reports.md`](./reports.md) defines
-  the export files (`docs/marketing/data/apple/`), the owner key setup and
-  the gate computation the `market` subagent runs.
-- Unlock price is an owner decision ($9.99–$14.99 suggested): the free
-  app changes the anchor — the unlock competes against "one month of the
-  official app" ($4.99), not against $39.99/year. The considerations
-  below apply to whatever number ships.
-
-  Within the $9.99–$14.99 range, the considerations:
-
-  - **Anchor**: the free app changes the anchor — the unlock competes
-    against "one month of the official app" ($4.99), not against
-    $39.99/year. Even $14.99 once reads cheaper than three months of it.
-  - **Apple's cut**: 30 %, or 15 % under the App Store Small Business
-    Program (under $1 M/yr). Net: $6.99–$10.49 at 30 %, $8.49–$12.74 at
-    15 %.
-  - **ASA headroom**: every net dollar raises the max-profitable-CPI line
-    proportionally — $14.99 buys ~50 % more installs than $9.99 at the
-    same unlock conversion.
-  - **Direction of change**: raising later is safe (a non-consumable
-    purchase stays with existing buyers); cutting later reads as a fire
-    sale. When unsure, start high.
-  - **Reversibility**: App Store Connect changes the price without an app
-    update, so January's measured conversion can correct it within days.
-
-## KPIs
-
-| Metric                      | Target / check                      |
-| --------------------------- | ----------------------------------- |
-| Installs in Dec 26 – Jan 15 | the season's main harvest           |
-| Install → unlock conversion | measured per cohort via [`reports.md`](./reports.md), feeds the gate |
-| ASA CPI vs gate             | kill / scale at Jan 15 — gate math in [`reports.md`](./reports.md) |
-| AI shortlist rate (monthly) | 10–15 prompts × 3–5 runs            |
-| Landing pageviews (Vercel Web Analytics) | monthly read alongside the AI-prompt check; hobby event cap — truncated beyond, accept |
-| App Store rating            | honest reviews only, never fake     |
-
-## Open owner decisions
-
-1. **Decided Dec 17, 2026 — $9.99** (owner call; the "start high"
-   suggestion was not taken). Consequence logged in
-   [`first-customer-runbook.md`](./first-customer-runbook.md): breakeven
-   CPI at 15 % unlock conversion is $1.05 (30 % cut), tighter than the
-   $12.99 example. Changeable in App Store Connect at any time without
-   an app update.
-2. ASA daily budget for the peak window.
-3. Landing domain — **decided and purchased Dec 17, 2026**:
-   `hardlinetracker.com` (canonical, $11.90/yr) and `hardline75.com`
-   (301 → canonical, $11.90/yr). Vercel-verified pricing; both live in
-   the owner's account. Remaining owner steps in
-   [`hosting.md`](./hosting.md): DNS attach, redirect, Search Console —
-   the site was built with `hardlinetracker.com` placeholders, so no
-   `site/` swap is needed. Skipped: `hardline.fit` (TLD not carried by
-   the Vercel check; third-priority brand alt — registrar check only if
-   wanted later) and `75daychallenge.io` (free but $66.70/yr renewal —
-   more than both .coms combined; only if a keyword landing ever ships).
-   Anything containing the trademarked phrase "75 hard" stays out:
-   UDRP bait (44Seven Media owns it).
-
-4. **Monetization model — decided Dec 2026, logged as D13**: the app is
-   free; all sharing (photo, milestone, grid cards) sits behind a one-time
-   unlock; duo challenges join the same unlock when a later plan ships
-   them. The money model above already reflects it. Implementation plan:
-   [`docs/plans/008-free-core-paid-sharing.md`](../plans/008-free-core-paid-sharing.md).
+Plan 009 supersedes the previous paid-sharing pitch on the website. Launch
+measurement uses existing platform reports. See the
+[release runbook](./first-customer-runbook.md) for order of operations and
+[hosting notes](./hosting.md) for the canonical domain and policies.

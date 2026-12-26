@@ -25,8 +25,8 @@ Trends worldwide export (Dec 5, 2021 – Dec 5, 2026)** — source CSVs in
 | Competitor pricing               | Reset75 from $4.99/wk · Her 75 $7.99/wk · BeHard $12.99/mo                                                         | app store listings, checked Dec 2026 |
 
 Read: competitors spend on content marketing because volume exists; the
-official app's subscription switch left a "no subscription, one-time" gap
-that only one competitor (Pure 75) is attacking.
+official app’s subscription switch drew complaints. Hardline’s free release
+addresses the cost of both first attempts and restarts.
 
 ### What a 75-day run costs per app
 
@@ -46,8 +46,7 @@ Her 75 ($7.99/week). Figures use the December 2026 US list prices and
 exclude taxes, free trials and discounts. An existing subscriber can use
 the time left in a paid period before another renewal is due.
 
-Hardline tracking costs $0 from the first day of every attempt. Only
-sharing the progress grid costs US$9.99 once in the US.
+Hardline is free from the first day of every attempt, including progress-grid sharing.
 
 ## Seasonality (measured)
 
@@ -70,7 +69,7 @@ xychart-beta
 | March             | 88                   | second wave — much stronger than guessed   |
 | April             | 82                   | slow decay                                 |
 | May – September   | 62 – 72              | baseline                                   |
-| October, November | 53, 43               | the trough: worst conversion, cheapest ads |
+| October, November | 53, 43               | lowest search interest |
 | December          | 90                   | planning searches; ramps late in the month |
 
 Measured facts (weekly 0–100 index, monthly means): all-time peak
@@ -79,10 +78,9 @@ the peak, still the year's top month by far. Earlier Januarys: 23.2 (2022),
 21.0 (2023), 31.5 (2024). The trend grew through 2024–25 and is holding,
 not collapsing.
 
-Budget rule from this curve: ramp spend from mid-December (interest is
-already at 90), push hard Dec 26 – March (Jan 100, Mar 88), step down to
-baseline April – September, and go dark October – November — the measured
-trough (43–53), unless the CPI gate says otherwise.
+Use the high-interest window to prioritize the organic launch. The trend index
+informs keyword hypotheses. Any future paid test requires a separately approved
+budget and current App Store data.
 
 ## Variant demand (measured)
 
@@ -92,7 +90,7 @@ relative to 75 hard:
 | Term        | 5-y mean | Peak | Read                                                   |
 | ----------- | -------- | ---- | ------------------------------------------------------ |
 | `75 hard`   | 20.5     | 100  | the flagship                                           |
-| `75 soft`   | 4.9      | 25   | ~24 % of Hard's volume — real demand, own ASA ad group |
+| `75 soft`   | 4.9      | 25   | ~24 % of Hard’s volume in the three-term export |
 | `75 medium` | 2.0      | 14   | ~10 % of Hard's volume                                 |
 
 Soft and Medium are not footnotes: combined they are roughly a third of
@@ -119,8 +117,7 @@ Hard's volume, and the app ships both as first-class challenges.
 | Germany        | 68 %            |
 
 - **Mexico (79 %) and Spain (75 %) rank with the US** — the bilingual
-  wedge is measured, not a guess. ASA Spanish ad groups target MX and ES
-  storefronts.
+  demand supports localized listings for MX and ES storefronts.
 - Outliers worth one look later: Turkey is the soft-heavy market
   (75 soft 41 % vs 75 hard 49 %); Indonesia is medium-heavy
   (75 medium 49 %).
@@ -129,7 +126,7 @@ Hard's volume, and the app ships both as first-class challenges.
 
 | Destination | What they type                             | What serves it               |
 | ----------- | ------------------------------------------ | ---------------------------- |
-| App Store   | "75 hard", "75 soft", "75 hard app"        | ASO + Apple Search Ads       |
+| App Store   | "75 hard", "75 soft", "75 hard app"        | ASO and optional Apple Ads       |
 | Google      | "best 75 hard app", "75 hard app free"     | landing + compare pages      |
 | AI answers  | "what app tracks 75 hard" (conversational) | llms.txt, consensus surfaces |
 | Reddit      | "app recommendations?" threads             | authentic participation      |
@@ -138,12 +135,12 @@ Hard's volume, and the app ships both as first-class challenges.
 
 | Tier             | Terms                                                                          | Served by                 |
 | ---------------- | ------------------------------------------------------------------------------ | ------------------------- |
-| Direct           | `75 hard` · `75hard` · `75 hard app` · `75 hard challenge` · `75 hard tracker` | ASO, ASA exact            |
-| Variants         | `75 soft` · `75 medium` · `75 soft challenge` · `75 day challenge`             | ASO, ASA, landing variant pages (`75-soft.html`, `75-medium.html`) |
-| Creator          | `andy frisella`                                                                | ASA                       |
-| Competitor terms | `reset75` · `pure 75` · `her 75` · `75 hard official`                          | ASA conquesting           |
-| Free-intent      | `75 hard free` · `75 hard app free`                                            | ASA (trial answers it)    |
-| Spanish          | `75 hard español` · `desafío 75 días` · `reto 75` · `75 suave`                 | ASO + ASA (cheaper, open) |
+| Direct           | `75 hard` · `75hard` · `75 hard app` · `75 hard challenge` · `75 hard tracker` | ASO, optional Apple Ads            |
+| Variants         | `75 soft` · `75 medium` · `75 soft challenge` · `75 day challenge`             | ASO, optional Apple Ads, landing variant pages (`75-soft.html`, `75-medium.html`) |
+| Creator          | `andy frisella`                                                                | Research only             |
+| Competitor terms | `reset75` · `pure 75` · `her 75` · `75 hard official`                          | Research only             |
+| Free-intent      | `75 hard free` · `75 hard app free`                                            | Free landing and optional Apple Ads    |
+| Spanish          | `75 hard español` · `desafío 75 días` · `reto 75` · `75 suave`                 | Localized ASO and optional Apple Ads |
 | AI prompts       | see portfolio below                                                            | landing + consensus       |
 
 Spanish set is the underserved segment: bilingual UI (D06) already ships;
@@ -169,8 +166,8 @@ rate ("cited 3/5"). One run is an anecdote, not a measurement.
    month-of-year profile shifts as the trend ages (Jan 2026 was already
    ~29 % below Jan 2025).
 2. Ahrefs/Semrush free keyword check: monthly volumes for the direct tier.
-3. Once ASA runs: App Store Connect search-term report = real popularity
-   scores per keyword.
+3. If an approved test runs, review Apple Ads search terms and first-time
+   downloads by storefront.
 4. Once the landing is live: Search Console (submit to Bing and Brave too —
    ChatGPT and Claude search those indexes) + the Generative AI performance
    report. **Live since Dec 2026 at

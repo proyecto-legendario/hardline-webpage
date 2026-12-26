@@ -30,10 +30,8 @@ again at Day 1. Hardline keeps your previous attempts in your history.
 
 ## Pricing
 
-Tracking, viewing your progress grid and sharing photos or milestone cards
-are free. Sharing the progress grid costs US$9.99 once in the United States.
-Other countries use local App Store prices. Hardline has no subscription.
+Hardline is free. Tracking, progress grid sharing, photos and milestone cards are included.
 
-- [Pricing details](https://hardlinetracker.com/pricing.txt) lists free features and the optional purchase.
+- [Pricing details](https://hardlinetracker.com/pricing.txt) lists the features included in the free app.
 - [Compare tracker prices](https://hardlinetracker.com/compare.html) compares the cost of a 75-day challenge using December 2026 App Store prices.
 - [Comparar precios](https://hardlinetracker.com/es/compare.html) gives the December 2026 price comparison in Spanish.
