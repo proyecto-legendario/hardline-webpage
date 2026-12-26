@@ -1,7 +1,7 @@
 ---
 plan: 009-free-app-store-release
 title: Align the Hardline website with the free app
-status: in-progress
+status: deployed
 created: 2026-12-25
 ---
 
@@ -27,7 +27,9 @@ Review the changes before merging. App submission is tracked in app plan 039.
       the free release. Preserve historical export and analysis capability.
 - [x] Run `npm run check`, check mobile and desktop layouts and crawl both
       locales. All 15 tests and 10 pages at 390px and 1440px passed.
-- [ ] Push the feature branch, merge with `--no-ff`, push main and verify
-      production on `https://hardlinetracker.com`.
+- [x] Pushed the feature branch and merged to main with `--no-ff` at
+      `bf31703`. Verified all ten HTML pages plus `pricing.txt` and
+      `llms.txt` on `https://hardlinetracker.com` against the merged files.
 - [ ] Once Apple publishes the free app, verify the public listing and add
-      direct download links to both homepages in a follow-up.
+      direct download links to both homepages in a follow-up. The US, MX
+      and ES App Store URLs returned HTTP 404 during deployment verification.
